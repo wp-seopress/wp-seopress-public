@@ -215,12 +215,13 @@ class JS extends Minify
         // closing the regex)
         // then also ignore bare `/` inside `[]`, where they don't need to be
         // escaped: anything inside `[]` can be ignored safely
-        $pattern = '\/(?!\*)(?:[^\[\/\\\\\\n\r]++|(?:\\\\.)++|(?:\[(?:[^\]\\\\\\n\r]++|(?:\\\\.)++)++\])++)++\/[gimuy]*';
+        // finally, match optional JavaScript regex flags
+        $pattern = '\/(?!\*)(?:[^\[\/\\\\\\n\r]++|(?:\\\\.)++|(?:\[(?:[^\]\\\\\\n\r]++|(?:\\\\.)++)++\])++)++\/[dgimsuvy]*';
         // a regular expression can only be followed by a few operators or some
         // of the RegExp methods (a `\` followed by a variable or value is
         // likely part of a division, not a regex)
         $keywords = array('do', 'in', 'new', 'else', 'throw', 'yield', 'delete', 'return', 'typeof');
-        $before = '(^|[=:,;\+\-\*\?\/\}\(\{\[&\|!]|' . implode('|', $keywords) . ')\s*';
+        $before = '(^|=>|[=:,;\+\-\*\?\/\}\(\{\[&\|!]|' . implode('|', $keywords) . ')\s*';
         $propertiesAndMethods = array(
             // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp#Properties_2
             'constructor',
@@ -240,7 +241,8 @@ class JS extends Minify
         );
         $delimiters = array_fill(0, count($propertiesAndMethods), '/');
         $propertiesAndMethods = array_map('preg_quote', $propertiesAndMethods, $delimiters);
-        $after = '(?=\s*([\.,;:\)\}&\|+]|\/\/|$|\.(' . implode('|', $propertiesAndMethods) . ')))';
+        $implodePropertiesAndMethod = implode('|', $propertiesAndMethods);
+        $after = '(?=\s*([\.,;:\)\}\]&\|+]|\/\/|$|\.(' . $implodePropertiesAndMethod . ')))';
         $this->registerPattern('/' . $before . '\K' . $pattern . $after . '/', $callback);
         // regular expressions following a `)` are rather annoying to detect...
         // quite often, `/` after `)` is a division operator & if it happens to
@@ -254,7 +256,7 @@ class JS extends Minify
         // if a regex following `)` is not followed by `.<property or method>`,
         // it's quite likely not a regex
         $before = '\)\s*';
-        $after = '(?=\s*\.(' . implode('|', $propertiesAndMethods) . '))';
+        $after = '(?=\s*\.(' . $implodePropertiesAndMethod . '))';
         $this->registerPattern('/' . $before . '\K' . $pattern . $after . '/', $callback);
         // 1 more edge case: a regex can be followed by a lot more operators or
         // keywords if there's a newline (ASI) in between, where the operator

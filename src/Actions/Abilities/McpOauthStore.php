@@ -265,6 +265,18 @@ class McpOauthStore {
 	const MAX_TOKENS_PER_USER = 25;
 
 	/**
+	 * How many distinct clients an account that cannot manage the site may
+	 * keep connected at once. Connecting another one disconnects the client
+	 * it used least recently, so a few low-trust accounts cannot reserve the
+	 * client registry.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @var int
+	 */
+	const MAX_CLIENTS_PER_ACCOUNT = 3;
+
+	/**
 	 * How long an unused client registration is kept before it can be pruned.
 	 *
 	 * @var int
@@ -389,18 +401,92 @@ class McpOauthStore {
 			$clients = self::get_clients();
 			if ( ! isset( $clients[ $client['client_id'] ] ) && count( $clients ) >= self::MAX_CLIENTS ) {
 				$pending = array_filter( $clients, function ( $entry ) { return empty( $entry['last_used'] ); } );
-				if ( empty( $pending ) ) {
-					return false;
+				if ( ! empty( $pending ) ) {
+					// An unapproved registration cannot reserve a slot indefinitely:
+					// the oldest pending client goes first.
+					uasort( $pending, function ( $a, $b ) { return $a['created'] <=> $b['created']; } );
+					unset( $clients[ key( $pending ) ] );
+				} else {
+					$evictable = self::evictable_client( $clients );
+					if ( null === $evictable ) {
+						return false;
+					}
+					unset( $clients[ $evictable ] );
 				}
-				// An unapproved registration cannot reserve a slot indefinitely.
-				// Evict only the oldest pending client, never an approved client.
-				uasort( $pending, function ( $a, $b ) { return $a['created'] <=> $b['created']; } );
-				unset( $clients[ key( $pending ) ] );
 			}
 			$clients[ $client['client_id'] ] = $client;
 			self::save_clients( $clients );
 			return true;
 		} );
+	}
+
+	/**
+	 * The approved client to give up when the registry is full.
+	 *
+	 * A client no administrator is connected through can be reclaimed: one no
+	 * account holds a live connection on any more (its owners were deleted)
+	 * first, then the one used least recently. Its connections stop at their
+	 * next refresh. A client an administrator holds is never evicted, so a
+	 * full registry cannot keep the site's operators from connecting.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array $clients The registry, keyed by client id.
+	 *
+	 * @return string|null The client id, or null when every client is held by an administrator.
+	 */
+	private static function evictable_client( $clients ) {
+		global $wpdb;
+
+		$held_by_manager = array();
+		$held            = array();
+
+		// Read fresh under the registry lock: a cached copy could hide a connection.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = $wpdb->get_results(
+			$wpdb->prepare( "SELECT user_id, meta_value FROM {$wpdb->usermeta} WHERE meta_key = %s", self::TOKENS_META_KEY )
+		);
+
+		foreach ( (array) $rows as $row ) {
+			$records = maybe_unserialize( $row->meta_value );
+			$manager = user_can( (int) $row->user_id, 'manage_options' );
+
+			foreach ( is_array( $records ) ? $records : array() as $record ) {
+				if ( ! isset( $record['client_id'], $record['refresh_expires'] ) || (int) $record['refresh_expires'] <= time() ) {
+					continue;
+				}
+
+				$held[ (string) $record['client_id'] ] = true;
+
+				if ( $manager ) {
+					$held_by_manager[ (string) $record['client_id'] ] = true;
+				}
+			}
+		}
+
+		$candidates = array();
+
+		foreach ( $clients as $client_id => $client ) {
+			$client_id = (string) $client_id;
+
+			if ( isset( $held_by_manager[ $client_id ] ) ) {
+				continue;
+			}
+
+			$candidates[ $client_id ] = array(
+				isset( $held[ $client_id ] ) ? 1 : 0,
+				isset( $client['last_used'] ) ? (int) $client['last_used'] : 0,
+			);
+		}
+
+		if ( empty( $candidates ) ) {
+			return null;
+		}
+
+		// Ascending on ( held, last_used ): orphans first, then the least recently used.
+		asort( $candidates );
+
+		return (string) key( $candidates );
 	}
 
 	/**
@@ -773,6 +859,17 @@ class McpOauthStore {
 				$records = array_slice( $records, count( $records ) - self::MAX_TOKENS_PER_USER );
 			}
 
+			if ( ! user_can( $user_id, 'manage_options' ) ) {
+				$kept     = self::limit_account_clients( $records );
+				$kept_ids = wp_list_pluck( $kept, 'uuid' );
+				foreach ( $records as $record_held ) {
+					if ( ! in_array( $record_held['uuid'], $kept_ids, true ) ) {
+						$evicted[] = $record_held;
+					}
+				}
+				$records = $kept;
+			}
+
 			if ( true !== self::track_connection( $client_id, $uuid, $record['refresh_expires'] ) ) {
 				return null;
 			}
@@ -791,6 +888,39 @@ class McpOauthStore {
 				'record'        => $record,
 			);
 		} );
+	}
+
+	/**
+	 * Keep an account's connections on its most recently connected clients only.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array $records The account's records, oldest first.
+	 *
+	 * @return array The records kept, in the same order.
+	 */
+	private static function limit_account_clients( $records ) {
+		$last_seen = array();
+
+		foreach ( array_values( $records ) as $index => $record ) {
+			$last_seen[ (string) $record['client_id'] ] = $index;
+		}
+
+		if ( count( $last_seen ) <= self::MAX_CLIENTS_PER_ACCOUNT ) {
+			return $records;
+		}
+
+		arsort( $last_seen );
+		$kept_clients = array_map( 'strval', array_slice( array_keys( $last_seen ), 0, self::MAX_CLIENTS_PER_ACCOUNT ) );
+
+		return array_values(
+			array_filter(
+				$records,
+				function ( $record ) use ( $kept_clients ) {
+					return in_array( (string) $record['client_id'], $kept_clients, true );
+				}
+			)
+		);
 	}
 
 	/**

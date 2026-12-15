@@ -19,6 +19,11 @@ function seopress_toggle_features() {
 			$feature       = sanitize_text_field( wp_unslash( $_POST['feature'] ) );
 			$feature_value = sanitize_text_field( wp_unslash( $_POST['feature_value'] ) );
 
+			// A module is on or off, and needs the capability of its own area.
+			if ( ! in_array( $feature_value, array( '0', '1' ), true ) || ! \SEOPress\Helpers\FeatureToggles::can_toggle( $feature ) ) {
+				wp_send_json_error( null, 403 );
+			}
+
 			if ( 'toggle-universal-metabox' === $feature ) {
 				// Since 9.8.0 the universal metabox is always-on; the only related
 				// surface that can still be toggled is the frontend SEO beacon.

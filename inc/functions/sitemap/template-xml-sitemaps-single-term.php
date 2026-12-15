@@ -125,37 +125,28 @@ function seopress_xml_sitemap_single_term() {
 		$offset = 0;
 	}
 
-	$home_url = home_url() . '/';
-
-	$home_url = apply_filters( 'seopress_sitemaps_home_url', $home_url );
-
 	$seopress_sitemaps  = '<?xml version="1.0" encoding="UTF-8"?>';
-	$seopress_sitemaps .= '<?xml-stylesheet type="text/xsl" href="' . $home_url . 'sitemaps_xsl.xsl"?>';
+	$seopress_sitemaps .= seopress_sitemaps_stylesheet_pi( 'term' );
 	$seopress_sitemaps .= "\n";
 	$seopress_sitemaps .= apply_filters( 'seopress_sitemaps_urlset', '<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' );
 
 	// Same terms as the index counts, so that its pages hold them all: a
 	// noindex term dropped after the query would take the place of an
 	// indexable one, pushed onto a page the index does not list.
+	// An explicit orderby keeps WooCommerce's `order` meta sort off: combined
+	// with a meta_query added through the filter below, it drops every term that
+	// has term meta but no `order` row (product categories created outside
+	// wp-admin).
+	// The noindex terms are left out by SitemapNoindexTerms below. The empty
+	// meta_query stays for the callbacks that extend it, and adds no join.
 	$args = array(
 		'taxonomy'   => $path,
 		'offset'     => $offset,
 		'hide_empty' => true,
 		'number'     => $max,
+		'orderby'    => 'name',
 		'lang'       => '',
-		'meta_query' => array(
-			'relation' => 'OR',
-			array(
-				'key'     => '_seopress_robots_index',
-				'value'   => '',
-				'compare' => 'NOT EXISTS',
-			),
-			array(
-				'key'     => '_seopress_robots_index',
-				'value'   => 'yes',
-				'compare' => '!=',
-			),
-		),
+		'meta_query' => array(), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 	);
 
 	$args = seopress_pll_exclude_hidden_lang( $args );
@@ -166,7 +157,12 @@ function seopress_xml_sitemap_single_term() {
 	$termslist = \SEOPress\Helpers\SitemapTermLanguages::run(
 		$args,
 		function ( $args ) {
-			return new WP_Term_Query( $args );
+			return \SEOPress\Helpers\SitemapNoindexTerms::run(
+				$args,
+				function ( $args ) {
+					return new WP_Term_Query( $args );
+				}
+			);
 		}
 	);
 

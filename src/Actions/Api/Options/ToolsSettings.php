@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Tools Settings REST API endpoints.
  */
-class ToolsSettings implements ExecuteHooks {
+class ToolsSettings implements ExecuteHooksRestApi {
 	/**
 	 * The ToolsSettings hooks.
 	 *
@@ -30,6 +30,21 @@ class ToolsSettings implements ExecuteHooks {
 	 */
 	public function permissionCheck( \WP_REST_Request $request ) {
 		return current_user_can( seopress_capability( 'manage_options', 'tools' ) );
+	}
+
+	/**
+	 * Permission check for "Reset all settings".
+	 *
+	 * The reset deletes the settings of every area, the license and the role
+	 * map, so a role delegated the tools page cannot run it: like the legacy
+	 * form, it needs manage_options.
+	 *
+	 * @param \WP_REST_Request $request The request.
+	 *
+	 * @return boolean
+	 */
+	public function resetPermissionCheck( \WP_REST_Request $request ) {
+		return current_user_can( 'manage_options' );
 	}
 
 	/**
@@ -89,7 +104,7 @@ class ToolsSettings implements ExecuteHooks {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( $this, 'processResetSettings' ),
-				'permission_callback' => array( $this, 'permissionCheck' ),
+				'permission_callback' => array( $this, 'resetPermissionCheck' ),
 			)
 		);
 	}
@@ -110,6 +125,12 @@ class ToolsSettings implements ExecuteHooks {
 			$exclude = array_filter( array_map( 'sanitize_key', $exclude ) );
 		} else {
 			$exclude = array();
+		}
+
+		// The tools area can be delegated to roles that never see the license
+		// or other areas' credentials: only administrators export them.
+		if ( ! current_user_can( 'manage_options' ) ) {
+			$exclude = array_values( array_unique( array_merge( $exclude, array( 'license', 'api_keys' ) ) ) );
 		}
 
 		$data = seopress_get_service( 'ExportSettings' )->handle( $exclude );
@@ -135,12 +156,24 @@ class ToolsSettings implements ExecuteHooks {
 			);
 		}
 
-		seopress_get_service( 'ImportSettings' )->handle( $data );
+		$service  = seopress_get_service( 'ImportSettings' );
+		$skipped  = $service->handle( $data );
+		$imported = $service->get_imported();
+
+		if ( empty( $skipped ) ) {
+			$message = __( 'Settings imported successfully.', 'wp-seopress' );
+		} elseif ( empty( $imported ) ) {
+			$message = __( 'Nothing was imported: your role is not allowed to change the settings in this file.', 'wp-seopress' );
+		} else {
+			$message = __( 'Settings imported. Some settings were skipped because your role is not allowed to change them.', 'wp-seopress' );
+		}
 
 		return new \WP_REST_Response(
 			array(
-				'success' => true,
-				'message' => __( 'Settings imported successfully.', 'wp-seopress' ),
+				'success'  => true,
+				'message'  => $message,
+				'skipped'  => $skipped,
+				'imported' => $imported,
 			),
 			200
 		);
@@ -211,9 +244,7 @@ class ToolsSettings implements ExecuteHooks {
 	 * @return \WP_REST_Response
 	 */
 	public function processResetSettings( \WP_REST_Request $request ) {
-		global $wpdb;
-
-		$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE 'seopress_%' " );
+		seopress_get_service( 'ResetSettings' )->handle();
 
 		return new \WP_REST_Response(
 			array(

@@ -66,23 +66,15 @@ function seopress_resolve_dynamic_field_placeholders( $template, $post_id = 0, $
 			$template = str_replace( $cf_search, $cf_replace, $template );
 		}
 
-		// Custom term taxonomies: %%_ct_<slug>%% → primary term name, else the first attached one.
+		// Custom term taxonomies: %%_ct_<slug>%% → primary term name, else the first
+		// attached one, through the same resolver and filters as the tag system.
 		preg_match_all( '/%%_ct_(.*?)%%/', $template, $ct_matches );
 		if ( ! empty( $ct_matches[0] ) ) {
-			$ct_search  = array();
 			$ct_replace = array();
-			foreach ( $ct_matches[0] as $idx => $placeholder ) {
-				$slug = $ct_matches[1][ $idx ];
-				$term = \SEOPress\Helpers\Metas\PrimaryTerm::get_display_term( $post_id, $slug );
-				if ( null === $term ) {
-					continue;
-				}
-				$ct_search[]  = $placeholder;
-				$ct_replace[] = apply_filters( 'seopress_titles_custom_tax', esc_attr( $term->name ), $slug );
+			foreach ( $ct_matches[1] as $slug ) {
+				$ct_replace[] = \SEOPress\Tags\Custom\CustomTerm::resolve( $post_id, $slug );
 			}
-			if ( ! empty( $ct_search ) ) {
-				$template = str_replace( $ct_search, $ct_replace, $template );
-			}
+			$template = str_replace( $ct_matches[0], $ct_replace, $template );
 		}
 	}
 
@@ -101,6 +93,30 @@ function seopress_resolve_dynamic_field_placeholders( $template, $post_id = 0, $
 	}
 
 	return $template;
+}
+
+/**
+ * Collapse the spaces a resolved title or description template leaves behind.
+ *
+ * A variable that resolves to nothing keeps the spaces around it: the
+ * `%%post_title%% %%page%% %%sep%% %%sitetitle%%` template written by the
+ * Rank Math and Yoast importers gives "About Us  | Site" on every page
+ * below page 2. Empty custom fields, missing terms and a separator stored
+ * with its own spaces do the same. Runs of spaces become one space and the
+ * ends are trimmed. Only ASCII whitespace is touched, so a non-breaking
+ * space or a multibyte character is never altered.
+ *
+ * @since 10.4.0
+ *
+ * @param string $value Resolved title or description.
+ * @return string
+ */
+function seopress_collapse_template_whitespace( $value ) {
+	if ( ! is_string( $value ) || '' === $value ) {
+		return $value;
+	}
+
+	return trim( preg_replace( '/[ \t\r\n]+/', ' ', $value ), " \t\r\n" );
 }
 
 /**
@@ -139,6 +155,10 @@ function seopress_titles_the_title() {
 	$seopress_titles_template_replace_array   = $variables['seopress_titles_template_replace_array'] ?? array();
 	$seopress_excerpt_length                  = $variables['seopress_excerpt_length'] ?? '';
 	$page_id                                  = get_option( 'page_for_posts' );
+	// The WooCommerce Shop page shown as the products archive: its own values
+	// are read from the page, not from the first product of the loop.
+	$shop_page_id  = \SEOPress\Helpers\Metas\ShopPage::archive_id();
+	$front_page_id = $shop_page_id ? $shop_page_id : ( isset( $post ) ? (int) $post->ID : 0 );
 
 	if ( is_front_page() && is_home() && isset( $post ) && '' === get_post_meta( $post->ID, '_seopress_titles_title', true ) ) { // HOMEPAGE.
 		if ( '' !== seopress_get_service( 'TitleOption' )->getHomeSiteTitle() ) {
@@ -147,13 +167,22 @@ function seopress_titles_the_title() {
 			$seopress_titles_title_template = str_replace( $seopress_titles_template_variables_array, $seopress_titles_template_replace_array, $seopress_titles_the_title );
 			$seopress_titles_title_template = seopress_resolve_dynamic_field_placeholders( $seopress_titles_title_template, isset( $post ) && $post ? (int) $post->ID : 0, $seopress_excerpt_length );
 		}
-	} elseif ( is_front_page() && isset( $post ) && '' === get_post_meta( $post->ID, '_seopress_titles_title', true ) ) { // STATIC HOMEPAGE.
-		if ( '' !== seopress_get_service( 'TitleOption' )->getHomeSiteTitle() ) {
-			$seopress_titles_the_title = esc_attr( seopress_get_service( 'TitleOption' )->getHomeSiteTitle() );
+	} elseif ( is_front_page() && $front_page_id && '' === get_post_meta( $front_page_id, '_seopress_titles_title', true ) && '' !== trim( (string) seopress_get_service( 'TitleOption' )->getHomeSiteTitle() ) ) { // STATIC HOMEPAGE.
+		// With no Home template (empty or only spaces), the front page is a page like
+		// any other: IS SINGULAR below, or SHOP PAGE for the WooCommerce Shop page.
+		$seopress_titles_the_title = esc_attr( seopress_get_service( 'TitleOption' )->getHomeSiteTitle() );
 
-			$seopress_titles_title_template = str_replace( $seopress_titles_template_variables_array, $seopress_titles_template_replace_array, $seopress_titles_the_title );
-			$seopress_titles_title_template = seopress_resolve_dynamic_field_placeholders( $seopress_titles_title_template, isset( $post ) && $post ? (int) $post->ID : 0, $seopress_excerpt_length );
-		}
+		$seopress_titles_title_template = str_replace( $seopress_titles_template_variables_array, $seopress_titles_template_replace_array, $seopress_titles_the_title );
+		$seopress_titles_title_template = seopress_resolve_dynamic_field_placeholders( $seopress_titles_title_template, $front_page_id, $seopress_excerpt_length );
+	} elseif ( $shop_page_id && get_post_meta( $shop_page_id, '_seopress_titles_title', true ) ) { // SHOP PAGE.
+		// Its own meta title, before the Products archive template, as any
+		// page's own value comes before the template of its post type.
+		$seopress_titles_the_title = esc_attr( get_post_meta( $shop_page_id, '_seopress_titles_title', true ) );
+
+		list( $seopress_shop_variables, $seopress_shop_values ) = \SEOPress\Helpers\Metas\ShopPage::template_variables( $shop_page_id, $variables );
+
+		$seopress_titles_title_template = str_replace( $seopress_shop_variables, $seopress_shop_values, $seopress_titles_the_title );
+		$seopress_titles_title_template = seopress_resolve_dynamic_field_placeholders( $seopress_titles_title_template, $shop_page_id, $seopress_excerpt_length );
 	} elseif ( is_home() && ! empty( get_post_meta( $page_id, '_seopress_titles_title', true ) ) ) { // BLOG PAGE.
 		if ( get_post_meta( $page_id, '_seopress_titles_title', true ) ) { // IS METABOXE.
 			$seopress_titles_the_title = esc_attr( get_post_meta( $page_id, '_seopress_titles_title', true ) );
@@ -222,8 +251,6 @@ function seopress_titles_the_title() {
 				}
 
 				foreach ( $matches2['1'] as $key => $value ) {
-					$term = \SEOPress\Helpers\Metas\PrimaryTerm::get_display_term( $post->ID, $value );
-
 					// One entry per placeholder, always. str_replace() pairs the
 					// two arrays positionally, so skipping a taxonomy with no
 					// term here used to move every later value onto a
@@ -231,9 +258,9 @@ function seopress_titles_the_title() {
 					// but a location and a county published "Top-Rated
 					// Bracknell near Berkshire,". An empty slot is the correct
 					// answer; a neighbour's value is not.
-					$terms = null !== $term ? esc_attr( $term->name ) : '';
-
-					$seopress_titles_ct_template_replace_array[] = apply_filters( 'seopress_titles_custom_tax', $terms, $value );
+					// CustomTerm::resolve() always returns one, with every
+					// filter of the variable applied.
+					$seopress_titles_ct_template_replace_array[] = \SEOPress\Tags\Custom\CustomTerm::resolve( $post, $value );
 				}
 			}
 
@@ -299,8 +326,6 @@ function seopress_titles_the_title() {
 				}
 
 				foreach ( $matches2['1'] as $key => $value ) {
-					$term = \SEOPress\Helpers\Metas\PrimaryTerm::get_display_term( $post->ID, $value );
-
 					// One entry per placeholder, always. str_replace() pairs the
 					// two arrays positionally, so skipping a taxonomy with no
 					// term here used to move every later value onto a
@@ -308,9 +333,9 @@ function seopress_titles_the_title() {
 					// but a location and a county published "Top-Rated
 					// Bracknell near Berkshire,". An empty slot is the correct
 					// answer; a neighbour's value is not.
-					$terms = null !== $term ? esc_attr( $term->name ) : '';
-
-					$seopress_titles_ct_template_replace_array[] = apply_filters( 'seopress_titles_custom_tax', $terms, $value );
+					// CustomTerm::resolve() always returns one, with every
+					// filter of the variable applied.
+					$seopress_titles_ct_template_replace_array[] = \SEOPress\Tags\Custom\CustomTerm::resolve( $post, $value );
 				}
 			}
 
@@ -429,6 +454,8 @@ function seopress_titles_the_title() {
 		$seopress_titles_title_template = str_replace( $seopress_titles_template_variables_array, $seopress_titles_template_replace_array, $seopress_titles_archives_404_title_option );
 	}
 
+	$seopress_titles_title_template = seopress_collapse_template_whitespace( $seopress_titles_title_template );
+
 	// Hook on Title tag - 'seopress_titles_title'.
 	if ( has_filter( 'seopress_titles_title' ) ) {
 		$seopress_titles_title_template = apply_filters( 'seopress_titles_title', $seopress_titles_title_template );
@@ -502,6 +529,10 @@ function seopress_titles_the_description_content() {
 	$seopress_titles_template_replace_array   = $variables['seopress_titles_template_replace_array'] ?? array();
 	$seopress_excerpt_length                  = $variables['seopress_excerpt_length'] ?? '';
 	$page_id                                  = get_option( 'page_for_posts' );
+	// The WooCommerce Shop page shown as the products archive: its own values
+	// are read from the page, not from the first product of the loop.
+	$shop_page_id  = \SEOPress\Helpers\Metas\ShopPage::archive_id();
+	$front_page_id = $shop_page_id ? $shop_page_id : ( isset( $post ) ? (int) $post->ID : 0 );
 
 	if ( is_front_page() && is_home() && isset( $post ) && '' === get_post_meta( $post->ID, '_seopress_titles_desc', true ) ) { // HOMEPAGE.
 		if ( '' !== seopress_get_service( 'TitleOption' )->getHomeDescriptionTitle() ) { // IS GLOBAL.
@@ -510,13 +541,32 @@ function seopress_titles_the_description_content() {
 			$seopress_titles_description_template = str_replace( $seopress_titles_template_variables_array, $seopress_titles_template_replace_array, $seopress_titles_the_description );
 			$seopress_titles_description_template = seopress_resolve_dynamic_field_placeholders( $seopress_titles_description_template, isset( $post ) && $post ? (int) $post->ID : 0, $seopress_excerpt_length );
 		}
-	} elseif ( is_front_page() && isset( $post ) && '' === get_post_meta( $post->ID, '_seopress_titles_desc', true ) ) { // STATIC HOMEPAGE.
-		if ( '' !== seopress_get_service( 'TitleOption' )->getHomeDescriptionTitle() && '' === get_post_meta( $post->ID, '_seopress_titles_desc', true ) ) { // IS GLOBAL.
-			$seopress_titles_the_description = esc_attr( seopress_get_service( 'TitleOption' )->getHomeDescriptionTitle() );
+	} elseif ( is_front_page() && $front_page_id && '' === get_post_meta( $front_page_id, '_seopress_titles_desc', true ) && '' !== trim( (string) seopress_get_service( 'TitleOption' )->getHomeDescriptionTitle() ) ) { // STATIC HOMEPAGE.
+		// With no Home template (empty or only spaces), the front page is a page like
+		// any other: IS SINGLE below (Pages template, else the excerpt), or SHOP PAGE
+		// for the WooCommerce Shop page.
+		$seopress_titles_the_description = esc_attr( seopress_get_service( 'TitleOption' )->getHomeDescriptionTitle() );
 
-			$seopress_titles_description_template = str_replace( $seopress_titles_template_variables_array, $seopress_titles_template_replace_array, $seopress_titles_the_description );
-			$seopress_titles_description_template = seopress_resolve_dynamic_field_placeholders( $seopress_titles_description_template, isset( $post ) && $post ? (int) $post->ID : 0, $seopress_excerpt_length );
+		$seopress_titles_description_template = str_replace( $seopress_titles_template_variables_array, $seopress_titles_template_replace_array, $seopress_titles_the_description );
+		$seopress_titles_description_template = seopress_resolve_dynamic_field_placeholders( $seopress_titles_description_template, $front_page_id, $seopress_excerpt_length );
+		$seopress_titles_description_template = trim( $seopress_titles_description_template );
+
+		// A Home template whose variables are all empty (%%tagline%% with no
+		// tagline) falls back to the page excerpt, as any other page with no
+		// description does. On the Shop page the excerpt at hand is the one of
+		// the first product listed, not of the page: no fallback there.
+		if ( '' === $seopress_titles_description_template && ! $shop_page_id && ! empty( $seopress_get_the_excerpt ) && apply_filters( 'seopress_titles_home_desc_fallback', true, $post ) ) {
+			$seopress_titles_description_template = wp_trim_words( stripslashes_deep( wp_filter_nohtml_kses( $seopress_get_the_excerpt ) ), $seopress_excerpt_length );
 		}
+	} elseif ( $shop_page_id && get_post_meta( $shop_page_id, '_seopress_titles_desc', true ) ) { // SHOP PAGE.
+		// Its own meta description, before the Products archive template, as
+		// any page's own value comes before the template of its post type.
+		$seopress_titles_the_description = esc_attr( get_post_meta( $shop_page_id, '_seopress_titles_desc', true ) );
+
+		list( $seopress_shop_variables, $seopress_shop_values ) = \SEOPress\Helpers\Metas\ShopPage::template_variables( $shop_page_id, $variables );
+
+		$seopress_titles_description_template = str_replace( $seopress_shop_variables, $seopress_shop_values, $seopress_titles_the_description );
+		$seopress_titles_description_template = seopress_resolve_dynamic_field_placeholders( $seopress_titles_description_template, $shop_page_id, $seopress_excerpt_length );
 	} elseif ( is_home() && ! empty( get_post_meta( $page_id, '_seopress_titles_desc', true ) ) ) { // BLOG PAGE.
 		if ( get_post_meta( $page_id, '_seopress_titles_desc', true ) ) {
 			$seopress_titles_the_description_meta = esc_html( get_post_meta( $page_id, '_seopress_titles_desc', true ) );
@@ -569,8 +619,6 @@ function seopress_titles_the_description_content() {
 				}
 
 				foreach ( $matches2['1'] as $key => $value ) {
-					$term = \SEOPress\Helpers\Metas\PrimaryTerm::get_display_term( $post->ID, $value );
-
 					// One entry per placeholder, always. str_replace() pairs the
 					// two arrays positionally, so skipping a taxonomy with no
 					// term here used to move every later value onto a
@@ -578,9 +626,9 @@ function seopress_titles_the_description_content() {
 					// but a location and a county published "Top-Rated
 					// Bracknell near Berkshire,". An empty slot is the correct
 					// answer; a neighbour's value is not.
-					$terms = null !== $term ? esc_attr( $term->name ) : '';
-
-					$seopress_titles_ct_template_replace_array[] = apply_filters( 'seopress_titles_custom_tax', $terms, $value );
+					// CustomTerm::resolve() always returns one, with every
+					// filter of the variable applied.
+					$seopress_titles_ct_template_replace_array[] = \SEOPress\Tags\Custom\CustomTerm::resolve( $post, $value );
 				}
 			}
 
@@ -617,7 +665,11 @@ function seopress_titles_the_description_content() {
 			if ( ! empty( $matches3 ) && ! empty( $seopress_titles_ucf_template_variables_array ) && ! empty( $seopress_titles_ucf_template_replace_array ) ) {
 				$seopress_titles_description_template = str_replace( $seopress_titles_ucf_template_variables_array, $seopress_titles_ucf_template_replace_array, $seopress_titles_description_template );
 			}
-		} elseif ( '' !== seopress_get_service( 'TitleOption' )->getSingleCptDesc( $post->ID ) ) { // IS GLOBAL.
+		} elseif ( '' !== (string) seopress_get_service( 'TitleOption' )->getSingleCptDesc( $post->ID ) ) { // IS GLOBAL.
+			// getSingleCptDesc() returns null for a post type with no Titles & Metas
+			// entry (attachments, a CPT registered after the settings were saved).
+			// Without the cast, null passed this test and the empty template
+			// skipped the excerpt/content fallback below.
 			$seopress_titles_the_description = esc_attr( seopress_get_service( 'TitleOption' )->getSingleCptDesc( $post->ID ) );
 
 			preg_match_all( '/%%_cf_(.*?)%%/', $seopress_titles_the_description, $matches ); // custom fields.
@@ -646,8 +698,6 @@ function seopress_titles_the_description_content() {
 				}
 
 				foreach ( $matches2['1'] as $key => $value ) {
-					$term = \SEOPress\Helpers\Metas\PrimaryTerm::get_display_term( $post->ID, $value );
-
 					// One entry per placeholder, always. str_replace() pairs the
 					// two arrays positionally, so skipping a taxonomy with no
 					// term here used to move every later value onto a
@@ -655,9 +705,9 @@ function seopress_titles_the_description_content() {
 					// but a location and a county published "Top-Rated
 					// Bracknell near Berkshire,". An empty slot is the correct
 					// answer; a neighbour's value is not.
-					$terms = null !== $term ? esc_attr( $term->name ) : '';
-
-					$seopress_titles_ct_template_replace_array[] = apply_filters( 'seopress_titles_custom_tax', $terms, $value );
+					// CustomTerm::resolve() always returns one, with every
+					// filter of the variable applied.
+					$seopress_titles_ct_template_replace_array[] = \SEOPress\Tags\Custom\CustomTerm::resolve( $post, $value );
 				}
 			}
 
@@ -782,6 +832,9 @@ function seopress_titles_the_description_content() {
 
 		$seopress_titles_description_template = str_replace( $seopress_titles_template_variables_array, $seopress_titles_template_replace_array, $seopress_titles_the_description );
 	}
+
+	$seopress_titles_description_template = seopress_collapse_template_whitespace( $seopress_titles_description_template );
+
 	// Hook on meta description - 'seopress_titles_desc'.
 	if ( has_filter( 'seopress_titles_desc' ) ) {
 		$seopress_titles_description_template = apply_filters( 'seopress_titles_desc', $seopress_titles_description_template );
@@ -824,16 +877,18 @@ function seopress_titles_noindex_bypass() {
 	$seopress_titles_noindex = '';
 	$page_id                 = get_option( 'page_for_posts' );
 	$post_id                 = seopress_get_the_id();
+	// Runs first, whatever branch matches below: core's noindex is only applied when our tag does not say noindex.
+	$core_noindex = \SEOPress\Helpers\Metas\RobotIndex::take_over_core_noindex();
 	if ( is_singular() && true === post_password_required() ) { // if password required, set noindex.
 		$seopress_titles_noindex = 'noindex';
 	} elseif ( seopress_get_service( 'TitleOption' )->getTitleNoIndex() ) {
 		// Global Advanced tab.
 			$seopress_titles_noindex = seopress_get_service( 'TitleOption' )->getTitleNoIndex();
-	} elseif ( is_singular() && seopress_get_service( 'TitleOption' )->getSingleCptNoIndex( $post_id ) ) { // Single CPT Global.
+	} elseif ( is_singular() && \SEOPress\Helpers\Metas\RobotIndex::is_noindex_by_post_type( $post_id ) ) { // Single CPT Global, unless the post overrides it.
 		$seopress_titles_noindex = seopress_get_service( 'TitleOption' )->getSingleCptNoIndex( $post_id );
 	} elseif ( is_singular() && seopress_titles_noindex_post_option() ) { // Single CPT Metaboxe.
 		$seopress_titles_noindex = seopress_titles_noindex_post_option();
-	} elseif ( is_home() && ! empty( get_post_meta( $page_id, '_seopress_robots_index', true ) ) ) { // BLOG PAGE.
+	} elseif ( is_home() && ! empty( get_post_meta( $page_id, '_seopress_robots_index', true ) ) && \SEOPress\Helpers\Metas\RobotIndex::INDEX !== \SEOPress\Helpers\Metas\RobotIndex::get_choice( $page_id ) ) { // BLOG PAGE.
 		$seopress_titles_noindex = get_post_meta( $page_id, '_seopress_robots_index', true );
 	} elseif ( is_post_type_archive() && seopress_get_service( 'TitleOption' )->getArchivesCPTNoIndex() ) { // Is POST TYPE ARCHIVE.
 		$seopress_titles_noindex = seopress_get_service( 'TitleOption' )->getArchivesCPTNoIndex();
@@ -858,6 +913,8 @@ function seopress_titles_noindex_bypass() {
 	} elseif ( isset( $_GET['replytocom'] ) ) {
 		$seopress_titles_noindex = 'noindex';
 		remove_filter( 'wp_robots', 'wp_robots_no_robots' );
+	} elseif ( $core_noindex ) { // WordPress core keeps this page out of search engines (wp-signup.php, wp-activate.php...).
+		$seopress_titles_noindex = 'noindex';
 	}
 
 	$seopress_titles_noindex = apply_filters( 'seopress_titles_noindex_bypass', $seopress_titles_noindex );
@@ -1020,12 +1077,14 @@ function seopress_remove_hreflang_polylang( $hreflangs ) {
 	return $hreflangs;
 }
 
-if ( '0' !== get_option( 'blog_public' ) ) {
+if ( '0' !== (string) get_option( 'blog_public' ) ) {
 	// Discourage search engines from indexing this site is OFF.
 	/**
-	 * Advanced robots hook.
+	 * The robots meta tag, with every filter applied.
+	 *
+	 * @return string
 	 */
-	function seopress_titles_advanced_robots_hook() {
+	function seopress_titles_advanced_robots_tag() {
 		$seopress_comma_array = array();
 
 		if ( ! empty( seopress_titles_noindex_bypass() ) ) {
@@ -1059,6 +1118,11 @@ if ( '0' !== get_option( 'blog_public' ) ) {
 				$seopress_titles_nosnippet = apply_filters( 'seopress_titles_nosnippet', $seopress_titles_nosnippet );
 			}
 			array_push( $seopress_comma_array, $seopress_titles_nosnippet );
+		}
+
+		// wp-activate.php: core asks for noarchive as well, and its own tag is not printed next to ours.
+		if ( in_array( 'noindex', $seopress_comma_array, true ) && \SEOPress\Helpers\Metas\RobotIndex::is_core_sensitive_page() ) {
+			array_push( $seopress_comma_array, 'noarchive' );
 		}
 
 		// remove hreflang tag from Polylang if noindex.
@@ -1106,7 +1170,15 @@ if ( '0' !== get_option( 'blog_public' ) ) {
 		if ( has_filter( 'seopress_titles_robots' ) ) {
 			$seopress_titles_robots = apply_filters( 'seopress_titles_robots', $seopress_titles_robots );
 		}
-		echo $seopress_titles_robots; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Meta tag assembled above, its values escaped at build time; third parties filter the whole tag.
+
+		return $seopress_titles_robots;
+	}
+
+	/**
+	 * Advanced robots hook.
+	 */
+	function seopress_titles_advanced_robots_hook() {
+		echo seopress_titles_advanced_robots_tag(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Meta tag assembled above, its values escaped at build time; third parties filter the whole tag.
 	}
 	add_action( 'wp_head', 'seopress_titles_advanced_robots_hook', 1 );
 }
@@ -1249,12 +1321,14 @@ if ( function_exists( 'seopress_titles_noindex_bypass' ) && ( ! in_array( $seopr
 					$seopress_titles_canonical = '<link rel="canonical" href="' . htmlspecialchars( urldecode( home_url( '/' ) ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ) . '">';
 				} elseif ( is_search() ) {
 					$seopress_titles_canonical = '<link rel="canonical" href="' . htmlspecialchars( urldecode( get_home_url() . '/search/' . get_search_query() ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ) . '">';
-				} elseif ( is_paged() ) { // Paginated archives, and paginated loops on singular content: each page is its own canonical.
+				} elseif ( is_paged() || ( ! is_singular() && ! $wp_rewrite->using_permalinks() ) ) { // Paginated archives, paginated loops on singular content, and every archive with plain permalinks: each page is its own canonical.
 					// get_pagenum_link() keeps the page number in both permalink styles, but also
 					// the request's query string. Pretty permalinks drop it, as before; plain
 					// permalinks keep only core query vars (?page_id=, ?cat=, ?paged=), not
-					// tracking or third-party parameters.
-					$paged_url   = get_pagenum_link( (int) get_query_var( 'paged' ), false );
+					// tracking or third-party parameters. With plain permalinks the request
+					// path is empty, so the first page of an archive needs this branch too,
+					// or its canonical would be the home URL.
+					$paged_url   = get_pagenum_link( max( 1, (int) get_query_var( 'paged' ) ), false );
 					$paged_query = wp_parse_url( $paged_url, PHP_URL_QUERY );
 					if ( $paged_query ) {
 						$paged_url = strtok( $paged_url, '?' );

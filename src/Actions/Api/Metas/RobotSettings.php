@@ -6,14 +6,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 use SEOPress\Helpers\Metas\PrimaryTerm;
+use SEOPress\Helpers\Metas\RobotIndex;
 use SEOPress\Helpers\Metas\RobotSettings as MetaRobotSettingsHelper;
 
 /**
  * Robot Settings
  */
-class RobotSettings implements ExecuteHooks {
+class RobotSettings implements ExecuteHooksRestApi {
 
 	/**
 	 * The Robot Settings register.
@@ -226,7 +227,7 @@ class RobotSettings implements ExecuteHooks {
 					)
 				);
 			} else {
-				$result = get_post_meta( $id, $value['key'], true );
+				$result = RobotIndex::META_KEY === $value['key'] ? RobotIndex::get_choice( $id ) : get_post_meta( $id, $value['key'], true );
 				$data[] = array_merge(
 					$value,
 					array(

@@ -51,8 +51,15 @@ function seopress_migration_tool( $plugin, $details, $checked ) {
 	if ( 'smart-crawl' === $plugin || 'rk' === $plugin || 'seo-framework' === $plugin || 'aio' === $plugin ) {
 		$html .= '<li>' . esc_html__( 'Redirect URL', 'wp-seopress' ) . '</li>';
 	}
+	$yoast_redirects = 'yoast' === $plugin ? \SEOPress\Helpers\YoastRedirects::screen_data() : array(
+		'importable' => false,
+		'notice'     => '',
+	);
 	if ( 'yoast' === $plugin ) {
 		$html .= '<li>' . esc_html__( 'Breadcrumb Title', 'wp-seopress' ) . '</li>';
+	}
+	if ( $yoast_redirects['importable'] ) {
+		$html .= '<li>' . esc_html__( 'Redirects (Yoast SEO Premium)', 'wp-seopress' ) . '</li>';
 	}
 				$html .= '</ul>
 
@@ -61,6 +68,8 @@ function seopress_migration_tool( $plugin, $details, $checked ) {
                         ' . /* translators: %1$s defaut: SEOPress, %2$s competitor SEO plugin name */ sprintf( wp_kses_post( __( '<strong>WARNING:</strong> Migration will delete / update all <strong>%1$s posts and terms metadata</strong>, plus <strong>global settings</strong> (if applicable). Some dynamic variables will not be interpreted. We do <strong>NOT delete any %2$s data</strong>.', 'wp-seopress' ) ), $seo_title, $details['name'] ) . '
                     </p>
                 </div>
+
+                ' . ( '' !== $yoast_redirects['notice'] ? '<div class="seopress-notice is-warning"><p>' . esc_html( $yoast_redirects['notice'] ) . '</p></div>' : '' ) . '
 
                 <button id="seopress-' . $plugin . '-migrate" type="button" class="btn btnSecondary">
                     ' . esc_html__( 'Migrate now', 'wp-seopress' ) . '

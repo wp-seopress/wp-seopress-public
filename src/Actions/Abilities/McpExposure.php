@@ -400,6 +400,71 @@ class McpExposure {
 	}
 
 	/**
+	 * Can this account call at least one tool the server serves.
+	 *
+	 * A connection that cannot call anything is no use to its owner, and it
+	 * still takes a client slot and a token, so the consent screen and the
+	 * token endpoint refuse it. Each ability's own permission_callback decides,
+	 * as it does on every tools/call. Those callbacks read the current user,
+	 * so the account is switched in for the check and switched back after.
+	 *
+	 * The check runs without any input. An ability about one post or one term
+	 * cannot say yes without knowing which, so the listing abilities, which an
+	 * account that may edit some content can call, are what let it connect.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param int $user_id The account to check.
+	 *
+	 * @return bool
+	 */
+	public static function user_can_use_a_tool( $user_id ) {
+		$user_id = (int) $user_id;
+
+		if ( $user_id <= 0 || false === get_userdata( $user_id ) ) {
+			return false;
+		}
+
+		$previous_user_id = get_current_user_id();
+		$switched         = $previous_user_id !== $user_id;
+
+		if ( $switched ) {
+			wp_set_current_user( $user_id );
+		}
+
+		$can = false;
+
+		try {
+			foreach ( self::exposed_abilities() as $ability ) {
+				if ( ! is_object( $ability ) || ! method_exists( $ability, 'check_permissions' ) ) {
+					continue;
+				}
+
+				$input = method_exists( $ability, 'normalize_input' ) ? $ability->normalize_input( null ) : null;
+
+				if ( true === $ability->check_permissions( is_wp_error( $input ) ? null : $input ) ) {
+					$can = true;
+					break;
+				}
+			}
+		} finally {
+			if ( $switched ) {
+				wp_set_current_user( $previous_user_id );
+			}
+		}
+
+		/**
+		 * Filter whether an account may connect an MCP client to this site.
+		 *
+		 * @since 10.5.0
+		 *
+		 * @param bool $can     Whether the account can call at least one served tool.
+		 * @param int  $user_id The account.
+		 */
+		return (bool) apply_filters( 'seopress_mcp_user_can_connect', $can, $user_id );
+	}
+
+	/**
 	 * The MCP-public abilities held back by the namespace scoping right now.
 	 *
 	 * This is what the opt-in would add, which is what the settings screen has

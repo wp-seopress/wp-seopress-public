@@ -72,7 +72,8 @@ function seopress_get_dynamic_variables( $variables, $post, $is_oembed ) {
 
 	if ( ! is_404() && isset( $post ) && is_object( $post ) && isset( $post->ID ) ) {
 		if ( has_excerpt( $post->ID ) ) {
-			$seopress_excerpt = get_the_excerpt();
+			// $post, not the global: see the note on seopress_get_the_post() above.
+			$seopress_excerpt = get_the_excerpt( $post );
 			$seopress_content = get_post_field( 'post_content', $post->ID );
 		}
 	}
@@ -92,8 +93,14 @@ function seopress_get_dynamic_variables( $variables, $post, $is_oembed ) {
 		}
 
 		if ( get_query_var( 'paged' ) > 1 ) {
-			/* translators: %1$d current page (e.g. 2) %2$d total number of pages (e.g. 30) */
-			$seopress_context_paged = ' ' . $sep . ' ' . sprintf( esc_attr__( 'Page %1$d of %2$d', 'wp-seopress' ), esc_attr( $current_page ), esc_attr( $wp_query->max_num_pages ) );
+			$seopress_context_paged = \SEOPress\Tags\Page::resolveFormat( $seopress_paged, \SEOPress\Tags\MaxPages::resolve( $current_page ), $sep );
+
+			if ( null === $seopress_context_paged ) {
+				// Plain spaces around the separator: seopress_collapse_template_whitespace()
+				// leaves non-breaking ones alone, which doubled the space of "%%term_title%% %%page%%".
+				/* translators: %1$d current page (e.g. 2) %2$d total number of pages (e.g. 30) */
+				$seopress_context_paged = ' ' . $sep . ' ' . sprintf( esc_attr__( 'Page %1$d of %2$d', 'wp-seopress' ), esc_attr( $current_page ), esc_attr( $wp_query->max_num_pages ) );
+			}
 		}
 		$seopress_context_paged = apply_filters( 'seopress_context_paged', $seopress_context_paged );
 	}
@@ -165,26 +172,27 @@ function seopress_get_dynamic_variables( $variables, $post, $is_oembed ) {
 	// (Bricks keeps the whole layout in post meta).
 	$seopress_raw_content = '';
 	if ( isset( $post ) && is_object( $post ) && isset( $post->ID ) && true !== post_password_required( $post->ID ) ) {
-		$seopress_raw_content = get_post_field( 'post_content', $post->ID );
+		// Without the blocks hidden on the front end (WordPress 6.9 "Hide block").
+		$seopress_raw_content = SEOPress\Helpers\BlockVisibility::removeHiddenBlocks( get_post_field( 'post_content', $post->ID ), $post );
 		if ( '' === $seopress_raw_content ) {
 			$seopress_raw_content = SEOPress\Helpers\BuilderContent::getText( $post->ID );
 		}
 	}
 
-	// Post Excerpt.
-	if ( '' !== $seopress_excerpt && isset( $post ) && is_object( $post ) && isset( $post->ID ) && true !== post_password_required( $post->ID ) ) {
-		$seopress_get_the_excerpt = wp_trim_words( esc_attr( stripslashes_deep( wp_filter_nohtml_kses( wp_strip_all_tags( SEOPress\Helpers\Shortcodes::stripTags( $seopress_excerpt ), true ) ) ) ), $seopress_excerpt_length );
-	} elseif ( '' !== $seopress_raw_content ) {
-		$seopress_get_the_excerpt = wp_trim_words( esc_attr( stripslashes_deep( wp_filter_nohtml_kses( wp_strip_all_tags( SEOPress\Helpers\Shortcodes::stripTags( $seopress_raw_content ) ) ) ) ), $seopress_excerpt_length );
-	} else {
-		$seopress_get_the_excerpt = null;
-	}
-
-	// Post Content.
+	// Post Content. Stripped and trimmed once: without a manual excerpt,
+	// %%post_excerpt%% takes the same value, and stripping a long post's
+	// HTML through kses is the costliest step of this function.
 	if ( '' !== $seopress_raw_content ) {
 		$seopress_content = wp_trim_words( esc_attr( stripslashes_deep( wp_filter_nohtml_kses( wp_strip_all_tags( SEOPress\Helpers\Shortcodes::stripTags( $seopress_raw_content ) ) ) ) ), $seopress_excerpt_length );
 	} else {
 		$seopress_content = null;
+	}
+
+	// Post Excerpt.
+	if ( '' !== $seopress_excerpt && isset( $post ) && is_object( $post ) && isset( $post->ID ) && true !== post_password_required( $post->ID ) ) {
+		$seopress_get_the_excerpt = wp_trim_words( esc_attr( stripslashes_deep( wp_filter_nohtml_kses( wp_strip_all_tags( SEOPress\Helpers\Shortcodes::stripTags( $seopress_excerpt ), true ) ) ) ), $seopress_excerpt_length );
+	} else {
+		$seopress_get_the_excerpt = $seopress_content;
 	}
 
 	// WooCommerce.
@@ -307,6 +315,7 @@ function seopress_get_dynamic_variables( $variables, $post, $is_oembed ) {
 		'%%author_bio%%',
 		'%%currentmonth_num%%',
 		'%%target_keyword%%',
+		'%%max_pages%%',
 	);
 
 	$seopress_titles_template_variables_array = apply_filters( 'seopress_titles_template_variables_array', $seopress_titles_template_variables_array );
@@ -366,6 +375,7 @@ function seopress_get_dynamic_variables( $variables, $post, $is_oembed ) {
 		$author_bio,
 		date_i18n( 'n' ),
 		$target_kw,
+		\SEOPress\Tags\MaxPages::resolve( get_query_var( 'paged' ) ),
 	);
 
 	$seopress_titles_template_replace_array = apply_filters( 'seopress_titles_template_replace_array', $seopress_titles_template_replace_array );

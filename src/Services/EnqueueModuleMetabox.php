@@ -112,7 +112,9 @@ class EnqueueModuleMetabox {
 			$response = true;
 		}
 
-		if ( \SEOPress\Helpers\StaticPages::matches( get_the_ID(), 'page_for_posts' ) ) {
+		// On the frontend Posts page, get_the_ID() is the first post of the
+		// blog loop: the page itself is the queried object.
+		if ( \SEOPress\Helpers\StaticPages::current_posts_page_id() || \SEOPress\Helpers\StaticPages::matches( get_the_ID(), 'page_for_posts' ) ) {
 			$response = true;
 		}
 

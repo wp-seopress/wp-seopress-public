@@ -502,6 +502,12 @@ class McpOauthConsent implements ExecuteHooks {
 			return;
 		}
 
+		if ( ! McpExposure::user_can_use_a_tool( get_current_user_id() ) ) {
+			$this->refuse_account_without_tools();
+
+			return;
+		}
+
 		$this->render_consent( $validated );
 
 		$this->finish();
@@ -537,6 +543,14 @@ class McpOauthConsent implements ExecuteHooks {
 			return;
 		}
 
+		// Checked again on the decision: the form can be posted without the
+		// screen ever being shown.
+		if ( ! McpExposure::user_can_use_a_tool( get_current_user_id() ) ) {
+			$this->refuse_account_without_tools();
+
+			return;
+		}
+
 		$decision = isset( $_POST[ self::DECISION_FIELD ] ) // phpcs:ignore WordPress.Security.NonceVerification.Missing -- The nonce is verified above.
 			? sanitize_key( wp_unslash( $_POST[ self::DECISION_FIELD ] ) )
 			: '';
@@ -550,6 +564,25 @@ class McpOauthConsent implements ExecuteHooks {
 			: self::deny( $validated );
 
 		$this->redirect_to_client( $url );
+	}
+
+	/**
+	 * Tell the person their account cannot use any of the served tools.
+	 *
+	 * Shown here rather than redirected to the client: the person in front of
+	 * the screen is the one who has to ask for access.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return void
+	 */
+	protected function refuse_account_without_tools() {
+		$this->render_error(
+			__( 'This account cannot connect an AI client', 'wp-seopress' ),
+			__( 'Your account is not allowed to use any of the tools this site serves to AI clients. Sign in with an account that can, or ask an administrator for access.', 'wp-seopress' )
+		);
+
+		$this->finish();
 	}
 
 	/**

@@ -169,10 +169,10 @@ if ( '1' == seopress_get_toggle_option( 'google-analytics' ) && ! isset( $_GET['
 		}
 		$days = apply_filters( 'seopress_cookies_expiration_days', $days );
 
-		$seopress_cookies_user_consent = array(
-			'seopress_cookies_expiration_days' => $days,
-			// Which consent categories each deferred tracker waits for.
-			'requirements'                     => seopress_user_consent_snippet_categories(),
+		$seopress_cookies_user_consent = array_merge(
+			array( 'seopress_cookies_expiration_days' => $days ),
+			// Which categories each deferred tracker waits for, and any left out on this site.
+			seopress_user_consent_browser_settings()
 		);
 		wp_localize_script( 'seopress-cookies-ajax', 'seopressAjaxGAUserConsent', $seopress_cookies_user_consent );
 	}

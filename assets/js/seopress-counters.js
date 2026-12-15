@@ -416,7 +416,7 @@ function sp_social_img(social_slug) {
                 // Check file URL
                 $
                     .get(meta_img_val)
-                    .done(function () {
+                    .done(function (data, textStatus, jqXHR) {
                         // Extract filetype
                         var meta_img_filetype = meta_img_val
                             .split(/\#|\?/)[0]
@@ -425,7 +425,28 @@ function sp_social_img(social_slug) {
                             .trim();
                         var types = ["jpg", "jpeg", "gif", "png", "webp"];
 
-                        if (types.indexOf(meta_img_filetype) == -1) {
+                        // An image URL does not have to end in a file
+                        // extension: a CDN, a signed URL or a script can serve
+                        // one from a path that has none. When the server says
+                        // what it sent, believe it, and keep the extension as
+                        // the fallback for when it says nothing.
+                        var content_type = (jqXHR.getResponseHeader("Content-Type") || "")
+                            .split(";")[0]
+                            .trim()
+                            .toLowerCase();
+                        var mime_types = [
+                            "image/jpeg",
+                            "image/jpg",
+                            "image/gif",
+                            "image/png",
+                            "image/webp",
+                        ];
+                        var supported =
+                            content_type !== ""
+                                ? mime_types.indexOf(content_type) !== -1
+                                : types.indexOf(meta_img_filetype) !== -1;
+
+                        if (!supported) {
                             $(".snippet-" + social_slug + "-img-alert.alert1").show();
                         } else {
                             // Extract image size
@@ -583,6 +604,23 @@ async function sp_social() {
             }
         );
     }
+}
+
+//Google Preview - Title shown after an analysis.
+//A found title is { value: "..." } and is cut at 60 characters like Google does.
+//A plain string is the message saying why the preview could not be loaded
+//(blocked, unreachable...): it is shown whole, so the HTTP status and the
+//challenge marker it names are not cut off.
+function sp_preview_title(title) {
+    if (!title) {
+        return '';
+    }
+
+    if (typeof title.value !== "undefined") {
+        return String(title.value || "").substr(0, 60);
+    }
+
+    return String(title);
 }
 
 //Content Analysis - Toggle
@@ -782,15 +820,7 @@ jQuery(document).ready(function (e) {
                 }
 
                 // Google Preview
-                title = '';
-                if (s.data.title) {
-                    if (typeof s.data.title.value !== "undefined") {
-                        title = s.data.title.value.substr(0, 60);
-                    }
-                    else {
-                        title = s.data.title.substr(0, 60);
-                    }
-                }
+                title = sp_preview_title(s.data.title);
 
                 e("#seopress_cpt .google-snippet-preview .snippet-title").text(title),
                     e("#seopress_cpt .google-snippet-preview .snippet-title-default").text(title),

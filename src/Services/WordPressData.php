@@ -65,6 +65,33 @@ class WordPressData {
 	}
 
 	/**
+	 * The post types the XML sitemap screen offers.
+	 *
+	 * Everything getPostTypes() returns, plus `attachment`: the sitemap screen
+	 * is the one place that exposes it, behind a warning notice, so users who
+	 * want a media sitemap can opt in. getPostTypes() strips it everywhere
+	 * else.
+	 *
+	 * The sitemap readers ask for this list too, so a ticked box and what
+	 * /sitemaps.xml serves cannot drift apart.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return array Post type objects keyed by name.
+	 */
+	public function getSitemapPostTypes() { // phpcs:ignore -- matches the camelCase used across this service.
+		$post_types = $this->getPostTypes();
+
+		$attachment = get_post_type_object( 'attachment' );
+
+		if ( $attachment ) {
+			$post_types['attachment'] = $attachment;
+		}
+
+		return $post_types;
+	}
+
+	/**
 	 * The getTaxonomies function.
 	 *
 	 * @param bool $with_terms The with terms.

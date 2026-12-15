@@ -329,16 +329,41 @@ class PromotionService {
 
 		delete_transient( Promotions::NEGATIVE_CACHE_KEY );
 
-		// Determine TTL from response or use default.
-		$ttl = isset( $data['cache_ttl'] ) ? (int) $data['cache_ttl'] : Promotions::DEFAULT_TTL;
-
 		// Cache the data.
-		set_transient( Promotions::CACHE_KEY, $data, $ttl );
+		set_transient( Promotions::CACHE_KEY, $data, $this->getCacheTtl( $data ) );
 
 		// Store as fallback.
 		update_option( Promotions::FALLBACK_OPTION_KEY, $data, false );
 
 		return $data;
+	}
+
+	/**
+	 * Cache lifetime for a remote response.
+	 *
+	 * The response may suggest its own lifetime in `cache_ttl`. It is kept
+	 * between Promotions::MIN_TTL and Promotions::MAX_TTL, so the sender can
+	 * neither keep a response on sites indefinitely nor force a blocking
+	 * request on every admin page load. A missing value, or one that is not a
+	 * positive integer, falls back to Promotions::DEFAULT_TTL.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array $data Decoded remote response.
+	 * @return int TTL in seconds.
+	 */
+	protected function getCacheTtl( array $data ): int {
+		$ttl = false;
+
+		if ( isset( $data['cache_ttl'] ) && ! is_bool( $data['cache_ttl'] ) ) {
+			$ttl = filter_var( $data['cache_ttl'], FILTER_VALIDATE_INT );
+		}
+
+		if ( false === $ttl || $ttl <= 0 ) {
+			return Promotions::DEFAULT_TTL;
+		}
+
+		return max( Promotions::MIN_TTL, min( Promotions::MAX_TTL, $ttl ) );
 	}
 
 	/**

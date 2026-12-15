@@ -112,6 +112,91 @@
     color: #fff;
 }
 
+/* The screens that carry the `.seopress-styles` body class position the
+   wrapper themselves (fixed, offset by the admin menu) in
+   seopress-promotions.css, and the settings screens reserve the room for it
+   above their content. PRO's DataViews screens (Schemas, Redirections,
+   Broken links, Links graph) deliberately do not take that class, which
+   restyles a whole page: they only want the header. Site Audit does take it,
+   but reserves no room, so a fixed bar would cover its title and tabs: it
+   gets `.seopress-admin-header-in-flow` as well (seopress_admin_body_class()).
+   On all of them, keep the bar in the flow and stick it under the admin bar,
+   so a primary action it holds (Run audit) stays in reach while the list
+   below scrolls. Two classes and the body, so the left offsets
+   seopress-promotions.css gives the fixed bar (`.folded.seopress-styles`)
+   do not apply.
+
+   Nothing else to draw: #seopress-admin-header-root above already carries
+   the white background and the one bottom border the bar has everywhere.
+
+   `#wpcontent` holds the content 20px away from the admin menu. The bar
+   spans the full width on every other screen, so it gives that padding
+   back instead of starting in from the edge. */
+body:not(.seopress-styles) #seopress-header-wrapper,
+body.seopress-styles.seopress-admin-header-in-flow #seopress-header-wrapper {
+    position: sticky;
+    top: var(--wp-admin--admin-bar--height, 32px);
+    left: auto;
+    right: auto;
+    z-index: 110;
+    /* The same 16px the settings screens leave between the bar and their
+       first heading: there, the bar is 68px tall under a 32px admin bar and
+       the content starts at 116px. */
+    margin: 0 0 16px;
+    margin-inline-start: -20px;
+}
+
+/* The admin bar is taller here, and `#wpcontent` pads by 10px. */
+@media only screen and (max-width: 782px) {
+    body:not(.seopress-styles) #seopress-header-wrapper,
+    body.seopress-styles.seopress-admin-header-in-flow #seopress-header-wrapper {
+        top: var(--wp-admin--admin-bar--height, 46px);
+        margin-inline-start: -10px;
+    }
+}
+
+/* The admin bar scrolls away with the page: nothing to clear. */
+@media only screen and (max-width: 600px) {
+    body:not(.seopress-styles) #seopress-header-wrapper,
+    body.seopress-styles.seopress-admin-header-in-flow #seopress-header-wrapper {
+        top: 0;
+    }
+}
+
+/* ---------- Page title ---------- */
+
+/* The screen's own title, under the bar. The settings bundle styles it the
+   same way for the settings screens (settings.css, .seopress-section-title);
+   PRO's DataViews screens do not load that bundle, and the title is part of
+   the chrome this one owns. */
+.seopress-section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 0 0 1.5rem 0;
+}
+
+/* The settings screens get this from `.seopress-styles .seopress-option h1`
+   (seopress.css), a selector PRO's screens do not match. WordPress's own
+   `.wrap h1` wins there instead and renders the title larger and lighter.
+   Two classes beat it, and the values are the ones the settings screens
+   end up with: the tokens when the page defines them, their values when it
+   does not. */
+.seopress-section-header .seopress-section-title {
+    display: flex;
+    margin: var(--titleMargin, 10px 0);
+    padding: 0;
+    font-size: var(--titleFontSize, 20px);
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1d2327;
+}
+
+.seopress-section-title:focus:not(:focus-visible) {
+    outline: none;
+}
+
 /* ---------- Header bar ---------- */
 
 .seopress-admin-header {
@@ -126,6 +211,25 @@
 
 /* ---------- Breadcrumb ---------- */
 
+/* The breadcrumb gives way on phones (long translations, a Save changes
+   next to it): it truncates, the actions after it never shrink. */
+.seopress-admin-header__breadcrumb {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+/* Wider than that, the page actions wrap rather than cutting the trail: the
+   breadcrumb keeps its full width, up to half the bar, and the auto margin
+   keeps the actions at the edge. Letting both shrink took a fraction of a
+   pixel from the breadcrumb, enough for an ellipsis. */
+@media (min-width: 601px) {
+    .seopress-admin-header__breadcrumb {
+        flex: 0 0 auto;
+        max-width: 50%;
+        margin-inline-end: auto;
+    }
+}
+
 .seopress-admin-header__breadcrumb ol {
     list-style: none;
     margin: 0;
@@ -133,16 +237,20 @@
     display: flex;
     align-items: center;
     gap: var(--seopress-header-space-2);
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .seopress-admin-header__breadcrumb li {
     color: var(--seopress-header-color-text-muted);
     font-size: 13px;
     line-height: 1.4;
+    white-space: nowrap;
 }
 
 .seopress-admin-header__breadcrumb li[aria-current="page"] {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     color: var(--seopress-header-color-text);
     font-weight: 600;
 }
@@ -174,6 +282,41 @@
     align-items: center;
     gap: var(--seopress-header-space-1);
     flex: 0 0 auto;
+}
+
+/* Page actions (Save changes from the settings app, the toolbar of PRO's
+   screens), before a separator and the activity panel triggers: those stay
+   at the edge, above the drawer they open, and keep the same place on
+   screens without page actions.
+
+   When the bar runs out of room, they wrap onto more rows, down to the
+   width of their widest control. Without it, six actions on Redirections
+   pushed the page into a horizontal scroll at 700px. */
+.seopress-admin-header__page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--seopress-header-space-2) var(--seopress-header-space-3);
+    flex: 0 1 auto;
+}
+
+.seopress-admin-header__page-actions:empty {
+    display: none;
+}
+
+/* A sibling, not a pseudo-element of the page actions: it would wrap with
+   them. 12px from the last action, as the actions are from each other. */
+.seopress-admin-header__separator {
+    align-self: stretch;
+    flex: 0 0 1px;
+    margin: var(--seopress-header-space-1) 0;
+    margin-inline-start: calc(var(--seopress-header-space-3) - var(--seopress-header-space-4));
+    background: var(--seopress-header-color-border);
+}
+
+.seopress-admin-header__page-actions:empty + .seopress-admin-header__separator {
+    display: none;
 }
 
 /*
@@ -568,6 +711,33 @@
         width: 100vw;
     }
 
+    /* A screen with several actions (PRO's toolbars) gives them a row of
+       their own under the breadcrumb, as PRO's own bar used to. A single
+       Save changes keeps its place: it fits next to the page name. */
+    .seopress-admin-header:has(> .seopress-admin-header__page-actions > :nth-child(2)) {
+        flex-wrap: wrap;
+        row-gap: var(--seopress-header-space-2);
+    }
+
+    .seopress-admin-header__page-actions:has(> :nth-child(2)) {
+        order: 1;
+        flex: 1 1 100%;
+        justify-content: flex-start;
+    }
+
+    .seopress-admin-header__page-actions:has(> :nth-child(2)) + .seopress-admin-header__separator {
+        display: none;
+    }
+
+    /* Keep only the page name: the SEO root is one tap away in the menu. */
+    .seopress-admin-header__breadcrumb li:not([aria-current="page"]) {
+        display: none;
+    }
+
+    .seopress-admin-header__breadcrumb li + li::before {
+        content: none;
+    }
+
     .seopress-admin-header-panel__head,
     .seopress-admin-header-panel__body {
         padding-left: var(--seopress-header-space-4);
@@ -580,19 +750,13 @@
         gap: var(--seopress-header-space-2);
     }
 
-    /* Keep the breadcrumb visible but compact: shrink the type and let the
-       wrap rule on the <ol> handle multi-line gracefully. */
-    .seopress-admin-header__breadcrumb {
-        min-width: 0;
-        flex: 1 1 auto;
+    /* Still 12px from the last action, with the smaller gap. */
+    .seopress-admin-header__separator {
+        margin-inline-start: calc(var(--seopress-header-space-3) - var(--seopress-header-space-2));
     }
 
     .seopress-admin-header__breadcrumb li {
         font-size: 12px;
-    }
-
-    .seopress-admin-header__actions {
-        flex-shrink: 0;
     }
 }
 

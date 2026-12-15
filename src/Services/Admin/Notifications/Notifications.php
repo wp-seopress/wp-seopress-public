@@ -546,7 +546,7 @@ class Notifications {
 
 		$status = false;
 		if ( '1' !== seopress_get_service( 'NoticeOption' )->getNoticeNoIndex() ) {
-			if ( '1' === seopress_get_service( 'TitleOption' )->getTitleNoIndex() || '1' !== get_option( 'blog_public' ) ) {
+			if ( '1' === seopress_get_service( 'TitleOption' )->getTitleNoIndex() || '1' !== (string) get_option( 'blog_public' ) ) {
 				++$alerts_high;
 				$status = true;
 
@@ -580,7 +580,7 @@ class Notifications {
 		// when the whole site is noindexed: "Your site is not visible" above
 		// already reports that cause.
 		$noindexed_types = array();
-		$site_noindexed  = '1' === seopress_get_service( 'TitleOption' )->getTitleNoIndex() || '1' !== get_option( 'blog_public' );
+		$site_noindexed  = '1' === seopress_get_service( 'TitleOption' )->getTitleNoIndex() || '1' !== (string) get_option( 'blog_public' );
 		$single_titles   = seopress_get_service( 'TitleOption' )->searchOptionByKey( 'seopress_titles_single_titles' );
 		if ( ! $site_noindexed && is_array( $single_titles ) ) {
 			foreach ( seopress_get_service( 'WordPressData' )->getPostTypes() as $post_type_key => $post_type_obj ) {

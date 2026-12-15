@@ -16,7 +16,7 @@
     "support"
   ],
   "allowedBlocks": [
-    "core/details"
+    "wpseopress/faq-item"
   ],
   "attributes": {
     "schema": {
@@ -30,7 +30,14 @@
     "singleOpen": {
       "type": "boolean",
       "default": false
+    },
+    "headingLevel": {
+      "type": "number",
+      "default": 3
     }
+  },
+  "providesContext": {
+    "wpseopress/faq-heading-level": "headingLevel"
   },
   "supports": {
     "anchor": true,

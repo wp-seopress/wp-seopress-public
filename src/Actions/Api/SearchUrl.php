@@ -6,27 +6,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 use SEOPress\ManualHooks\ApiHeader;
 
 /**
  * Search Url
  */
-class SearchUrl implements ExecuteHooks {
-	/**
-	 * The current user.
-	 *
-	 * @var int|null
-	 */
-	private $current_user;
-
+class SearchUrl implements ExecuteHooksRestApi {
 	/**
 	 * The Search Url hooks.
 	 *
 	 * @since 4.7.0
 	 */
 	public function hooks() {
-		$this->current_user = wp_get_current_user()->ID;
 		add_action( 'rest_api_init', array( $this, 'register' ) );
 	}
 

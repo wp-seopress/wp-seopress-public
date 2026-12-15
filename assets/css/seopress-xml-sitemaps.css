@@ -1,0 +1,147 @@
+/*
+ * Browser view of the XML sitemaps.
+ *
+ * Declared by the xml-stylesheet processing instruction of every sitemap
+ * (seopress_sitemaps_stylesheet_pi()). Browsers are removing XSLT but keep
+ * applying CSS to XML documents; search engines ignore both.
+ *
+ * Styles the sitemap elements themselves, so it holds no text: rows are
+ * numbered instead, and the last number is the count.
+ */
+@namespace url(http://www.sitemaps.org/schemas/sitemap/0.9);
+@namespace image url(http://www.google.com/schemas/sitemap-image/1.1);
+@namespace news url(http://www.google.com/schemas/sitemap-news/0.9);
+@namespace video url(http://www.google.com/schemas/sitemap-video/1.1);
+
+sitemapindex,
+urlset {
+    display: block;
+    box-sizing: border-box;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    background: #f0f0f1;
+    color: #1d2327;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    counter-reset: seopress-sitemap-row;
+}
+
+/* One row per entry: number, URL (and what it lists), last update. */
+sitemap,
+url {
+    display: grid;
+    grid-template-columns: 3.5em minmax(0, 1fr) 16em;
+    column-gap: 15px;
+    padding: 10px 15px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-top: 0;
+    counter-increment: seopress-sitemap-row;
+}
+
+sitemap:first-of-type,
+url:first-of-type {
+    border-top: 1px solid #dcdcde;
+    border-radius: 4px 4px 0 0;
+}
+
+sitemap:last-of-type,
+url:last-of-type {
+    border-radius: 0 0 4px 4px;
+}
+
+sitemap:hover,
+url:hover {
+    background: #f6f7f7;
+}
+
+sitemap::before,
+url::before {
+    grid-column: 1;
+    grid-row: 1;
+    color: #646970;
+    text-align: right;
+    content: counter(seopress-sitemap-row);
+}
+
+/*
+ * Anything not styled below stays out of the way (changefreq, priority,
+ * hreflang links…). `*|*` and not `*`: with a default namespace declared,
+ * `*` only matches elements of the sitemap namespace.
+ */
+sitemap > *|*,
+url > *|* {
+    display: none;
+}
+
+loc {
+    display: block;
+    grid-column: 2;
+    grid-row: 1;
+    color: #2271b1;
+    overflow-wrap: anywhere;
+}
+
+lastmod {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+}
+
+/* Images, news and videos, listed under their page. */
+image|image,
+video|video {
+    display: block;
+    grid-column: 2;
+    color: #646970;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+image|image > *|*,
+video|video > *|* {
+    display: none;
+}
+
+image|loc,
+video|title {
+    display: block;
+}
+
+news|news {
+    display: contents;
+}
+
+news|news > *|* {
+    display: none;
+}
+
+news|title {
+    display: block;
+    grid-column: 2;
+    color: #646970;
+    font-size: 12px;
+}
+
+news|publication_date {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+}
+
+@media (max-width: 600px) {
+    sitemap,
+    url {
+        grid-template-columns: 2.5em minmax(0, 1fr);
+    }
+
+    lastmod,
+    news|publication_date {
+        grid-column: 2;
+        grid-row: auto;
+        color: #646970;
+        font-size: 12px;
+    }
+}

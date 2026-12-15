@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * REST endpoint backing the in-admin "Test your XML sitemap" tool.
@@ -20,7 +20,7 @@ use SEOPress\Core\Hooks\ExecuteHooks;
  *
  * @since 10.0.0
  */
-class SitemapTest implements ExecuteHooks {
+class SitemapTest implements ExecuteHooksRestApi {
 
 	const RATE_LIMIT_WINDOW_SEC = 5;
 	const RATE_LIMIT_TRANSIENT  = 'seopress_sitemap_test_rl_';

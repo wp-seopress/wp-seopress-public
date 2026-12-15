@@ -7,14 +7,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use SEOPress\Actions\Abilities\McpServer;
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksBackend;
 use SEOPress\Helpers\PagesAdmin;
 use SEOPress\Helpers\WhiteLabel;
+use SEOPress\Helpers\YoastRedirects;
 
 /**
  * Module settings for React admin pages.
  */
-class ModuleSettings implements ExecuteHooks {
+class ModuleSettings implements ExecuteHooksBackend {
 
 	/**
 	 * Supported pages and their configurations.
@@ -217,7 +218,53 @@ class ModuleSettings implements ExecuteHooks {
 			),
 		);
 
-		return apply_filters( 'seopress_settings_all_pages', $pages );
+		$pages = apply_filters( 'seopress_settings_all_pages', $pages );
+
+		// SEOPress PRO 10.0 to 10.4 registers "SEO Network settings" again:
+		// keep the first entry of each slug.
+		$unique = array();
+		$seen   = array();
+		foreach ( (array) $pages as $page ) {
+			if ( is_array( $page ) && isset( $page['slug'] ) ) {
+				if ( isset( $seen[ $page['slug'] ] ) ) {
+					continue;
+				}
+				$seen[ $page['slug'] ] = true;
+			}
+			$unique[] = $page;
+		}
+
+		return $unique;
+	}
+
+	/**
+	 * Settings pages listed in Advanced > Security, "SEO settings pages: allowed roles".
+	 *
+	 * Only the pages whose roles CustomCapabilities turns into a capability, so
+	 * no row saves a setting that has no effect (Dashboard, License, the
+	 * network admin page).
+	 *
+	 * @param array $pages Navigation map from getAllPages().
+	 *
+	 * @return array
+	 */
+	private function get_security_pages( $pages ) {
+		$managed = array();
+		foreach ( PagesAdmin::getPages() as $area ) {
+			$slug = PagesAdmin::getPageByCapability( $area );
+			if ( null !== $slug && null !== PagesAdmin::getCapabilityByPage( $slug ) ) {
+				$managed[] = $slug;
+			}
+		}
+
+		return array_values(
+			array_filter(
+				$pages,
+				function ( $page ) use ( $managed ) {
+					return is_array( $page ) && isset( $page['slug'] ) && in_array( $page['slug'], $managed, true );
+				}
+			)
+		);
 	}
 
 	/**
@@ -336,60 +383,8 @@ class ModuleSettings implements ExecuteHooks {
 			);
 		}
 
-		// Load translations for the React settings bundle.
-		// Point to wp-content/languages/plugins/ where GlotPress language packs are stored.
-		wp_set_script_translations( 'seopress-admin-settings', 'wp-seopress', WP_LANG_DIR . '/plugins' );
-
-		// Merge translations from lazy-loaded webpack chunks into the main script.
-		// GlotPress generates a separate JSON per chunk, but wp_set_script_translations
-		// only loads the one matching the main bundle. This filter merges all of them.
-		add_filter(
-			'pre_load_script_translations',
-			function ( $translations, $file, $handle, $domain ) {
-				if ( 'seopress-admin-settings' !== $handle || 'wp-seopress' !== $domain ) {
-					return $translations;
-				}
-
-				$locale    = determine_locale();
-				$cache_key = 'seopress_i18n_merged_' . $locale;
-				$cached    = wp_cache_get( $cache_key, 'seopress' );
-
-				if ( false !== $cached ) {
-					return $cached;
-				}
-
-				$lang_dir = WP_LANG_DIR . '/plugins';
-				$merged   = array( 'locale_data' => array( 'messages' => array( '' => array() ) ) );
-
-				foreach ( glob( $lang_dir . '/wp-seopress-' . $locale . '-*.json' ) as $json_file ) {
-					$content = file_get_contents( $json_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-					if ( ! $content ) {
-						continue;
-					}
-					$data = json_decode( $content, true );
-					if ( ! isset( $data['locale_data']['messages'] ) ) {
-						continue;
-					}
-					foreach ( $data['locale_data']['messages'] as $key => $value ) {
-						if ( '' === $key ) {
-							if ( empty( $merged['locale_data']['messages'][''] ) ) {
-								$merged['locale_data']['messages'][''] = $value;
-							}
-							continue;
-						}
-						$merged['locale_data']['messages'][ $key ] = $value;
-					}
-				}
-
-				$result = wp_json_encode( $merged );
-
-				wp_cache_set( $cache_key, $result, 'seopress' );
-
-				return $result;
-			},
-			10,
-			4
-		);
+		// Load translations for the React settings bundle and its lazy-loaded chunks.
+		\SEOPress\Helpers\ScriptTranslations::set_with_chunks( 'seopress-admin-settings' );
 
 		// Get post types and taxonomies from the WordPressData service for consistency.
 		$post_types = $this->formatPostTypes( seopress_get_service( 'WordPressData' )->getPostTypes() );
@@ -449,6 +444,8 @@ class ModuleSettings implements ExecuteHooks {
 			}
 		}
 
+		$all_pages = $this->getAllPages();
+
 		// Localize main data.
 		wp_localize_script(
 			'seopress-admin-settings',
@@ -469,10 +466,12 @@ class ModuleSettings implements ExecuteHooks {
 				'TAXONOMIES'          => $taxonomies,
 				'SITEMAP_POST_TYPES'  => $sitemap_post_types,
 				'BLOG_PAGE'             => $blog_page,
+				'FRONT_PAGE'            => $this->getFrontPage(),
 				'FEATURE_ENABLED'     => true,
 				'ADMIN_URL'           => admin_url(),
 				'SITE_URL'            => get_option( 'home' ),
-				'ALL_PAGES'           => $this->getAllPages(),
+				'ALL_PAGES'           => $all_pages,
+				'SECURITY_PAGES'      => $this->get_security_pages( $all_pages ),
 				'REACT_READY_PAGES'   => $this->getReactReadyPages(),
 				'ASSETS_URL'          => SEOPRESS_URL_PUBLIC,
 				'PLUGIN_URL'          => SEOPRESS_PLUGIN_DIR_URL,
@@ -481,6 +480,7 @@ class ModuleSettings implements ExecuteHooks {
 				'IMAGE_SIZES'         => array_merge( get_intermediate_image_sizes(), array( 'full' ) ),
 			'USER_ROLES'          => $this->getUserRoles(),
 			'INDEXING_LOG'        => get_option( 'seopress_instant_indexing_log_option_name', array() ),
+			'INDEXING_STATUS_CODES' => seopress_get_service( 'IndexingHistory' )->get_status_codes(),
 			'INDEXING_NONCES'     => array(
 				'submit' => wp_create_nonce( 'seopress_instant_indexing_post_nonce' ),
 			),
@@ -489,14 +489,20 @@ class ModuleSettings implements ExecuteHooks {
 			'FEATURE_TOGGLES'     => $this->getFeatureToggles(),
 			'TOGGLE_NONCE'        => wp_create_nonce( 'seopress_toggle_features_nonce' ),
 			'MIGRATION_NONCES'    => $this->getMigrationNonces(),
+			'YOAST_REDIRECTS'     => YoastRedirects::screen_data(),
 			'TOOLS_TABS'          => $this->getToolsTabs(),
+			'SOCIAL_TABS'               => $this->getSocialTabs(),
 			'TOOLS_EXTRA_RESET_ACTIONS' => apply_filters( 'seopress_react_tools_reset_actions', array() ),
 			'EXPORT_CATEGORIES'         => $this->getExportCategories(),
 			'IS_PRO_ACTIVE'             => is_plugin_active( 'wp-seopress-pro/seopress-pro.php' ),
+			// Roles delegated a page lack it: the Tools screen hides "Reset all settings" from them.
+			'CAN_MANAGE_OPTIONS'        => current_user_can( 'manage_options' ),
 			'LICENSE_NOTICE'            => $this->getLicenseNotice(),
 			'IS_WOOCOMMERCE_ACTIVE'     => is_plugin_active( 'woocommerce/woocommerce.php' ),
 			'CATEGORY_BASE'             => $category_base,
 			'PRODUCT_CATEGORY_BASE'     => $product_category_base,
+			// For the generator tag example of SEO > Advanced.
+			'WP_VERSION'                => (string) get_bloginfo( 'version' ),
 			'PROMOTIONS'                => $this->getContextualPromotion( $page_config['type'] ),
 			'PROMO_NONCE'         => wp_create_nonce( 'seopress_dismiss_promotion_nonce' ),
 			'EXTRA_API_ENDPOINTS' => apply_filters( 'seopress_settings_api_endpoints', array() ),
@@ -533,10 +539,67 @@ class ModuleSettings implements ExecuteHooks {
 	}
 
 	/**
-	 * Get public post types for settings.
+	 * The static front page (Settings > Reading), for the Home tab of Titles & Metas.
 	 *
-	 * @return array
+	 * On a static front page, the meta title and meta description set on the
+	 * page itself are printed instead of the Home templates. Importers (Yoast
+	 * among them) store the homepage values there, so the Home tab says when
+	 * the page overrides its fields.
+	 *
+	 * @return array|null Null when the front page is not a static page.
 	 */
+	private function getFrontPage() {
+		if ( 'page' !== get_option( 'show_on_front' ) ) {
+			return null;
+		}
+
+		$page_id = (int) get_option( 'page_on_front' );
+		if ( $page_id <= 0 || 'page' !== get_post_type( $page_id ) ) {
+			return null;
+		}
+
+		$title = html_entity_decode( wp_strip_all_tags( get_the_title( $page_id ) ), ENT_QUOTES, get_bloginfo( 'charset' ) );
+		if ( '' === $title ) {
+			/* translators: %d: ID of the page set as the homepage in Settings > Reading. */
+			$title = sprintf( __( 'Page #%d', 'wp-seopress' ), $page_id );
+		}
+
+		// The WooCommerce Shop page on the front shows the products archive: its
+		// own meta title and meta description are printed there like on any
+		// page, and without them it gets the Products archive templates.
+		$is_shop = $this->isShopOnFront( $page_id );
+
+		return array(
+			'id'        => $page_id,
+			'title'     => $title,
+			'edit_link' => get_edit_post_link( $page_id, 'raw' ),
+			'has_title' => ! empty( get_post_meta( $page_id, '_seopress_titles_title', true ) ),
+			'has_desc'  => ! empty( get_post_meta( $page_id, '_seopress_titles_desc', true ) ),
+			'is_shop'   => $is_shop,
+		);
+	}
+
+	/**
+	 * Whether the static front page is the WooCommerce Shop page, shown as the
+	 * products archive. With a theme that does not support WooCommerce, the
+	 * Shop page stays a plain page.
+	 *
+	 * @param int $page_id The page set as the homepage in Settings > Reading.
+	 *
+	 * @return bool
+	 */
+	private function isShopOnFront( $page_id ) {
+		if ( ! function_exists( 'wc_get_page_id' ) || (int) wc_get_page_id( 'shop' ) !== $page_id ) {
+			return false;
+		}
+
+		if ( function_exists( 'wc_current_theme_supports_woocommerce_or_fse' ) ) {
+			return (bool) wc_current_theme_supports_woocommerce_or_fse();
+		}
+
+		return current_theme_supports( 'woocommerce' );
+	}
+
 	/**
 	 * Format post type objects into arrays for the React frontend.
 	 *
@@ -566,23 +629,17 @@ class ModuleSettings implements ExecuteHooks {
 	/**
 	 * Get post types for sitemap settings (includes attachment).
 	 *
-	 * Reuses WordPressData::getPostTypes() so the shared blocklist
-	 * (bricks_template, elementor_library, ct_template, seopress_*, etc.)
-	 * and the `seopress_post_types` filter both apply — every other
-	 * settings screen already filters them out. Attachment is then
-	 * re-added explicitly because the Sitemap UI intentionally exposes it
-	 * (with a "You should never include attachment" warning notice) so
-	 * users can opt in; getPostTypes() strips it by default.
+	 * WordPressData::getSitemapPostTypes() holds the rule: the shared
+	 * blocklist (bricks_template, elementor_library, ct_template, seopress_*,
+	 * etc.) and the `seopress_post_types` filter both apply, as on every other
+	 * settings screen, plus `attachment`, which only this screen exposes. The
+	 * sitemap readers ask the same service, so the boxes shown here and the
+	 * sitemaps served cannot drift apart.
 	 *
 	 * @return array
 	 */
 	private function getSitemapPostTypes() {
-		$post_types = seopress_get_service( 'WordPressData' )->getPostTypes();
-
-		$attachment = get_post_type_object( 'attachment' );
-		if ( $attachment ) {
-			$post_types['attachment'] = $attachment;
-		}
+		$post_types = seopress_get_service( 'WordPressData' )->getSitemapPostTypes();
 
 		$result = array();
 
@@ -705,6 +762,23 @@ class ModuleSettings implements ExecuteHooks {
 		);
 
 		return apply_filters( 'seopress_tools_tabs', $tabs );
+	}
+
+	/**
+	 * Tabs of the Social Networks page, so PRO can add its own.
+	 *
+	 * @return array
+	 */
+	private function getSocialTabs() {
+		$tabs = array(
+			'tab_seopress_social_knowledge' => __( 'Knowledge Graph', 'wp-seopress' ),
+			'tab_seopress_social_accounts'  => __( 'Social Accounts', 'wp-seopress' ),
+			'tab_seopress_social_facebook'  => __( 'Facebook (Open Graph)', 'wp-seopress' ),
+			'tab_seopress_social_twitter'   => __( 'X (Twitter)', 'wp-seopress' ),
+			'tab_seopress_social_linkedin'  => __( 'LinkedIn', 'wp-seopress' ),
+		);
+
+		return apply_filters( 'seopress_social_tabs', $tabs );
 	}
 
 	/**

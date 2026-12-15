@@ -26,38 +26,23 @@ if ( 2 == apply_filters( 'wpml_setting', false, 'language_negotiation_type' ) ) 
 /**
  * XML Sitemap author template
  *
+ * Serves author.xml and author-sitemap{n}.xml; author.xml is the first page.
+ *
  * @return string XML Sitemap author template
  */
 function seopress_xml_sitemap_author() {
-	if ( '' !== get_query_var( 'seopress_cpt' ) ) {
-		$path = get_query_var( 'seopress_cpt' );
-	}
-
-	$home_url = home_url() . '/';
-
-	$home_url = apply_filters( 'seopress_sitemaps_home_url', $home_url );
-
 	$seopress_sitemaps  = '<?xml version="1.0" encoding="UTF-8"?>';
-	$seopress_sitemaps .= '<?xml-stylesheet type="text/xsl" href="' . $home_url . 'sitemaps_xsl.xsl"?>';
+	$seopress_sitemaps .= seopress_sitemaps_stylesheet_pi( 'author' );
 	$seopress_sitemaps .= "\n";
 	$seopress_sitemaps .= apply_filters( 'seopress_sitemaps_urlset', '<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' );
-	$args               = array(
-		'fields'              => 'ID',
-		'orderby'             => 'nicename',
-		'order'               => 'ASC',
-		'has_published_posts' => array( 'post' ),
-		'blog_id'             => absint( get_current_blog_id() ),
-		'lang'                => '',
-	);
-	$args               = apply_filters( 'seopress_sitemaps_author_query', $args );
 
-	$authorslist = get_users( $args );
+	$page = max( 1, absint( get_query_var( 'seopress_paged' ) ) );
 
-	foreach ( $authorslist as $author ) {
+	foreach ( \SEOPress\Helpers\SitemapAuthors::get_urls( $page ) as $loc ) {
 		$seopress_sitemaps_url = '';
 		// Array with all the information needed for a sitemap url.
 		$seopress_url           = array(
-			'loc'    => esc_url( get_author_posts_url( $author ) ),
+			'loc'    => esc_url( $loc ),
 			'mod'    => '',
 			'images' => array(),
 		);

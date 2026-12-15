@@ -6,13 +6,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 use SEOPress\Helpers\Metas\RedirectionSettings as RedirectionSettingsHelper;
 
 /**
  * Redirection Settings
  */
-class RedirectionSettings implements ExecuteHooks {
+class RedirectionSettings implements ExecuteHooksRestApi {
 	/**
 	 * The Redirection Settings hooks.
 	 *

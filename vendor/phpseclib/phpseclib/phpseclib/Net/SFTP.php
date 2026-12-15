@@ -135,6 +135,13 @@ class SFTP extends SSH2
      */
     private $packet_buffer = '';
     /**
+     * Number of requests whose replies haven't been read yet
+     *
+     * @var int
+     * @see self::precheck()
+     */
+    private $pending_replies = 0;
+    /**
      * Extensions supported by the server
      *
      * @var array
@@ -424,6 +431,17 @@ class SFTP extends SSH2
         }
         if ($this->pwd === \false) {
             return $this->init_sftp_connection();
+        }
+        // the server still replies to requests that earlier calls stopped waiting for, eg. because they timed out, and
+        // since most requests use the same request id, those replies would be taken as replies to this call's requests
+        $this->requestBuffer = [];
+        while ($this->pending_replies > 0) {
+            if ($this->get_sftp_packet() === \false) {
+                if ($this->is_timeout) {
+                    throw new TimeoutException('Timed out waiting for SFTP packet response');
+                }
+                return \false;
+            }
         }
         return \true;
     }
@@ -842,7 +860,13 @@ class SFTP extends SSH2
                 $result[] = $relativeDir . $value;
                 continue;
             }
-            if (is_array($this->query_stat_cache($this->realpath($dir . '/' . $value)))) {
+            if ($this->use_stat_cache) {
+                $is_directory = is_array($this->query_stat_cache($this->realpath($dir . '/' . $value)));
+            } else {
+                $stat = $this->lstat($dir . '/' . $value);
+                $is_directory = $stat && $stat['type'] === NET_SFTP_TYPE_DIRECTORY;
+            }
+            if ($is_directory) {
                 $temp = $this->nlist_helper($dir . '/' . $value, \true, $relativeDir . $value . '/');
                 $temp = is_array($temp) ? $temp : [];
                 $result = array_merge($result, $temp);
@@ -861,6 +885,18 @@ class SFTP extends SSH2
      */
     public function rawlist($dir = '.', $recursive = \false)
     {
+        return $this->rawlist_helper($dir, $recursive, 0);
+    }
+    /**
+     * Helper method for rawlist
+     *
+     * @param string $dir
+     * @param bool $recursive
+     * @param int $depth
+     * @return array|false
+     */
+    private function rawlist_helper($dir, $recursive, $depth)
+    {
         $files = $this->readlist($dir, \true);
         // If we get an int back, then that is an "unexpected" status.
         // We do not have a file list, so return false.
@@ -870,7 +906,6 @@ class SFTP extends SSH2
         if (!$recursive || $files === \false) {
             return $files;
         }
-        static $depth = 0;
         foreach ($files as $key => $value) {
             if ($depth != 0 && $key == '..') {
                 unset($files[$key]);
@@ -886,9 +921,7 @@ class SFTP extends SSH2
                 }
             }
             if ($is_directory) {
-                $depth++;
-                $files[$key] = $this->rawlist($dir . '/' . $key, \true);
-                $depth--;
+                $files[$key] = $this->rawlist_helper($dir . '/' . $key, \true, $depth + 1);
             } else {
                 $files[$key] = (object) $value;
             }
@@ -2899,12 +2932,13 @@ class SFTP extends SSH2
     {
         // in SSH2.php the timeout is cumulative per function call. eg. exec() will
         // timeout after 10s. but for SFTP.php it's cumulative per packet
-        $this->curTimeout = $this->timeout;
+        $this->curTimeout = $this->timeout ?: \false;
         $this->is_timeout = \false;
         $packet = $this->use_request_id ? pack('NCNa*', strlen($data) + 5, $type, $request_id, $data) : pack('NCa*', strlen($data) + 1, $type, $data);
         $start = microtime(\true);
         $this->send_channel_packet(self::CHANNEL, $packet);
         $stop = microtime(\true);
+        $this->pending_replies++;
         if (defined('SEOPress\Vendor\NET_SFTP_LOGGING')) {
             $packet_type = '-> ' . self::$packet_types[$type] . ' (' . round($stop - $start, 4) . 's)';
             $this->append_log($packet_type, $data);
@@ -2918,6 +2952,8 @@ class SFTP extends SSH2
         $this->use_request_id = \false;
         $this->pwd = \false;
         $this->requestBuffer = [];
+        $this->packet_buffer = '';
+        $this->pending_replies = 0;
         $this->partial_init = \false;
     }
     /**
@@ -2951,7 +2987,7 @@ class SFTP extends SSH2
         }
         // in SSH2.php the timeout is cumulative per function call. eg. exec() will
         // timeout after 10s. but for SFTP.php it's cumulative per packet
-        $this->curTimeout = $this->timeout;
+        $this->curTimeout = $this->timeout ?: \false;
         $this->is_timeout = \false;
         $start = microtime(\true);
         // SFTP packet length
@@ -2960,9 +2996,10 @@ class SFTP extends SSH2
             if ($temp === \true) {
                 if ($this->channel_status[self::CHANNEL] === NET_SSH2_MSG_CHANNEL_CLOSE) {
                     $this->channel_close = \true;
+                    $this->packet_buffer = '';
+                    $this->pending_replies = 0;
                 }
                 $this->packet_type = \false;
-                $this->packet_buffer = '';
                 return \false;
             }
             $this->packet_buffer .= $temp;
@@ -2970,9 +3007,11 @@ class SFTP extends SSH2
         if (strlen($this->packet_buffer) < 4) {
             throw new \RuntimeException('Packet is too small');
         }
-        $length = unpack('Nlength', Strings::shift($this->packet_buffer, 4))['length'];
+        // what's been read of a packet stays in the buffer until all of it has been, so if reading it times out, the
+        // next call finishes reading it instead of taking the rest of it as the start of another packet
+        $length = unpack('Nlength', substr($this->packet_buffer, 0, 4))['length'];
         $tempLength = $length;
-        $tempLength -= strlen($this->packet_buffer);
+        $tempLength -= strlen($this->packet_buffer) - 4;
         // 256 * 1024 is what SFTP_MAX_MSG_LENGTH is set to in OpenSSH's sftp-common.h
         if (!$this->allow_arbitrary_length_packets && !$this->use_request_id && $tempLength > 256 * 1024) {
             throw new \RuntimeException('Invalid Size');
@@ -2983,15 +3022,18 @@ class SFTP extends SSH2
             if ($temp === \true) {
                 if ($this->channel_status[self::CHANNEL] === NET_SSH2_MSG_CHANNEL_CLOSE) {
                     $this->channel_close = \true;
+                    $this->packet_buffer = '';
+                    $this->pending_replies = 0;
                 }
                 $this->packet_type = \false;
-                $this->packet_buffer = '';
                 return \false;
             }
             $this->packet_buffer .= $temp;
             $tempLength -= strlen($temp);
         }
         $stop = microtime(\true);
+        Strings::shift($this->packet_buffer, 4);
+        $this->pending_replies--;
         $this->packet_type = ord(Strings::shift($this->packet_buffer));
         if ($this->use_request_id) {
             $packet_id = unpack('Npacket_id', Strings::shift($this->packet_buffer, 4))['packet_id'];

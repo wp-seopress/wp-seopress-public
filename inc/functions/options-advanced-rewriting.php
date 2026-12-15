@@ -261,6 +261,42 @@ if ( ! function_exists( 'seopress_flush_category_rules_if_changed' ) ) {
 	}
 }
 
+if ( ! function_exists( 'seopress_is_random_content_request' ) ) {
+	/**
+	 * Whether the current request is a WordPress 7.2+ random content request.
+	 *
+	 * /random/category/{slug}/ answers 404 when the category has no post to
+	 * pick. That 404 must stay a 404: stripping the category base from it gave
+	 * a 301 to /random/{slug}/, a URL that does not exist either.
+	 *
+	 * WP_Query::set_404() resets is_random(), so the request is checked
+	 * instead. Only the rewrite rule that matched counts, as in
+	 * WP::redirect_random_search(): `random` is a public query var, so
+	 * WP::parse_request() also copies it from the query string, and
+	 * /category/news/?random must still lose its base. Always false below
+	 * WordPress 7.2.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return bool
+	 */
+	function seopress_is_random_content_request() {
+		global $wp;
+
+		if ( ! function_exists( 'wp_is_random_content_redirect_enabled' ) || ! wp_is_random_content_redirect_enabled() ) {
+			return false;
+		}
+
+		if ( ! $wp instanceof WP || ! is_string( $wp->matched_query ) || '' === $wp->matched_query ) {
+			return false;
+		}
+
+		wp_parse_str( $wp->matched_query, $matched_query_vars );
+
+		return isset( $matched_query_vars['random'] );
+	}
+}
+
 // No /category/ in URL.
 if ( ! empty( seopress_get_service( 'AdvancedOption' )->getAdvancedRemoveCategoryURL() ) ) {
 	// Flush permalinks when the post category slugs change.
@@ -327,12 +363,11 @@ if ( ! empty( seopress_get_service( 'AdvancedOption' )->getAdvancedRemoveCategor
 	 * @return void
 	 */
 	function seopress_category_redirect() {
-		if ( ! is_404() ) {
+		if ( ! is_404() || seopress_is_random_content_request() ) {
 			return;
 		}
 
 		global $wp;
-		$current_url = user_trailingslashit( home_url( add_query_arg( array(), $wp->request ) ) );
 
 		$category_base = get_option( 'category_base' ) ? get_option( 'category_base' ) : 'category';
 		if ( class_exists( 'Sitepress' ) && defined( 'ICL_LANGUAGE_CODE' ) ) {
@@ -340,11 +375,10 @@ if ( ! empty( seopress_get_service( 'AdvancedOption' )->getAdvancedRemoveCategor
 		}
 
 		$category_base = apply_filters( 'seopress_remove_category_base', $category_base );
-		$regex         = sprintf( '/\/%s\//', str_replace( '/', '\/', $category_base ) );
+		$new_url       = seopress_category_base_redirect_url( $wp->request, $category_base );
 
-		if ( preg_match( $regex, $current_url ) ) {
-			$new_url = str_replace( '/' . $category_base, '', $current_url );
-			wp_redirect( $new_url, 301 );
+		if ( '' !== $new_url ) {
+			wp_safe_redirect( $new_url, 301 );
 			exit();
 		}
 	}
@@ -419,12 +453,11 @@ if ( ! empty( seopress_get_service( 'AdvancedOption' )->getAdvancedRemoveProduct
 	 * @return void
 	 */
 	function seopress_product_category_redirect() {
-		if ( ! is_404() ) {
+		if ( ! is_404() || seopress_is_random_content_request() ) {
 			return;
 		}
 
 		global $wp;
-		$current_url = user_trailingslashit( home_url( add_query_arg( array(), $wp->request ) ) );
 
 		$permalinks    = get_option( 'woocommerce_permalinks' );
 		$category_base = ( isset( $permalinks['category_base'] ) && $permalinks['category_base'] ) ? $permalinks['category_base'] : 'product-category';
@@ -433,12 +466,42 @@ if ( ! empty( seopress_get_service( 'AdvancedOption' )->getAdvancedRemoveProduct
 		}
 
 		$category_base = apply_filters( 'seopress_remove_product_category_base', $category_base );
-		$regex         = sprintf( '/\/%s\//', str_replace( '/', '\/', $category_base ) );
+		$new_url       = seopress_category_base_redirect_url( $wp->request, $category_base );
 
-		if ( preg_match( $regex, $current_url ) ) {
-			$new_url = str_replace( '/' . $category_base, '', $current_url );
-			wp_redirect( $new_url, 301 );
+		if ( '' !== $new_url ) {
+			wp_safe_redirect( $new_url, 301 );
 			exit();
 		}
+	}
+}
+
+if ( ! function_exists( 'seopress_category_base_redirect_url' ) ) {
+	/**
+	 * Where a 404 under a removed category base should go.
+	 *
+	 * The base is stripped from the request path only, then the URL is rebuilt
+	 * from home_url(). Stripping it from the absolute URL let characters right
+	 * after the first occurrence join the host: /category@evil.example/category/x/
+	 * became https://site.example@evil.example/x/.
+	 *
+	 * @param string $request       Request path, as in $wp->request.
+	 * @param string $category_base Category base to remove.
+	 *
+	 * @return string Redirect URL, or '' when the path does not contain the base.
+	 */
+	function seopress_category_base_redirect_url( $request, $category_base ) {
+		$category_base = trim( (string) $category_base, '/' );
+		if ( '' === $category_base ) {
+			return '';
+		}
+
+		$path = '/' . ltrim( (string) $request, '/' ) . '/';
+		if ( false === strpos( $path, '/' . $category_base . '/' ) ) {
+			return '';
+		}
+
+		$path = str_replace( '/' . $category_base, '', $path );
+
+		return user_trailingslashit( home_url( $path ) );
 	}
 }

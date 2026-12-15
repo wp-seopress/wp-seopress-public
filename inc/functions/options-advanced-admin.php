@@ -356,6 +356,9 @@ function seopress_bulk_action_index_handler( $redirect_to, $doaction, $post_ids 
 		// Perform action for each post.
 		if ( $on_terms ) {
 			delete_term_meta( $post_id, '_seopress_robots_index', '' );
+		} elseif ( seopress_get_service( 'TitleOption' )->getSingleCptNoIndex( $post_id ) ) {
+			// Without a meta, the post follows its post type and stays noindex.
+			update_post_meta( $post_id, '_seopress_robots_index', \SEOPress\Helpers\Metas\RobotIndex::INDEX );
 		} else {
 			delete_post_meta( $post_id, '_seopress_robots_index', '' );
 		}
@@ -658,6 +661,22 @@ function seopress_bulk_action_redirect_disable_admin_notice() {
 }
 
 /**
+ * Whether the current user may add URLs to the Instant Indexing queue.
+ *
+ * The queue is a site-wide setting, the batch the Instant Indexing screen
+ * submits: being able to edit a post does not make it yours to change. The
+ * same check as that screen and its submission, so a role granted Instant
+ * Indexing in Advanced > Security keeps the bulk action.
+ *
+ * @since 10.5.0
+ *
+ * @return bool
+ */
+function seopress_bulk_action_can_queue_instant_indexing() {
+	return current_user_can( seopress_capability( 'manage_options', \SEOPress\Helpers\PagesAdmin::INSTANT_INDEXING ) );
+}
+
+/**
  * Add to instant indexing bulk actions
  *
  * @param array $bulk_actions Add to instant indexing bulk actions.
@@ -684,28 +703,40 @@ function seopress_bulk_action_add_instant_indexing_handler( $redirect_to, $doact
 		return $redirect_to;
 	}
 
-	// Post ids whatever the screen is: this action writes post meta or a
-	// post permalink, never term meta. See seopress_bulk_action_editable_ids().
-	$post_ids = seopress_bulk_action_seo_ids( $post_ids, 'post' );
-
-	if ( ! empty( $post_ids ) ) {
-		$urls    = '';
-		$options = get_option( 'seopress_instant_indexing_option_name' );
-		$check   = isset( $options['seopress_instant_indexing_manual_batch'] ) ? (string) $options['seopress_instant_indexing_manual_batch'] : '';
-
-		foreach ( $post_ids as $post_id ) {
-			// Perform action for each post/term.
-			$urls .= esc_url_raw( get_the_permalink( $post_id ) ) . "\n";
-		}
-
-		$urls = $check . "\n" . $urls;
-
-		$urls = implode( "\n", array_unique( explode( "\n", $urls ) ) );
-		$options['seopress_instant_indexing_manual_batch'] = seopress_sanitize_urls_list( $urls );
-
-		update_option( 'seopress_instant_indexing_option_name', $options );
+	// Not offered to them either, see add_bulk_action_filters().
+	if ( ! seopress_bulk_action_can_queue_instant_indexing() ) {
+		return $redirect_to;
 	}
-	$redirect_to = add_query_arg( 'bulk_add_instant_indexing', count( $post_ids ), $redirect_to );
+
+	// Term ids on the terms screen, post ids anywhere else: the ids are
+	// checked against edit_term or edit_post accordingly, and the URL is
+	// built from the same kind of object. See seopress_bulk_action_editable_ids().
+	// Only the published, indexed content, with the filter of the URLs the
+	// settings screen adds: drafts, scheduled, password protected, noindex
+	// and content canonicalized elsewhere are counted as skipped.
+	$service = seopress_get_service( 'IndexingUrls' );
+	$ids     = seopress_bulk_action_seo_ids( $post_ids );
+	$found   = $service->get_urls_for( seopress_bulk_action_on_terms() ? 'term' : 'post', $ids );
+
+	$result = array(
+		'added'    => 0,
+		'left_out' => 0,
+	);
+
+	if ( ! empty( $found['urls'] ) ) {
+		$result = $service->append_to_queue( $found['urls'] );
+	}
+
+	$redirect_to = remove_query_arg( array( 'bulk_add_instant_indexing', 'bulk_instant_indexing_left_out', 'bulk_instant_indexing_skipped' ), $redirect_to );
+	$redirect_to = add_query_arg( 'bulk_add_instant_indexing', $result['added'], $redirect_to );
+
+	if ( $result['left_out'] > 0 ) {
+		$redirect_to = add_query_arg( 'bulk_instant_indexing_left_out', $result['left_out'], $redirect_to );
+	}
+
+	if ( $found['skipped'] > 0 ) {
+		$redirect_to = add_query_arg( 'bulk_instant_indexing_skipped', $found['skipped'], $redirect_to );
+	}
 
 	return $redirect_to;
 }
@@ -719,19 +750,56 @@ function seopress_bulk_action_add_instant_indexing_admin_notice() {
 	if ( isset( $_REQUEST['bulk_add_instant_indexing'] ) ) {
 		$count = intval( $_REQUEST['bulk_add_instant_indexing'] );
 
-		echo '<div id="message" class="updated fade"><p>';
+		$left_out = isset( $_REQUEST['bulk_instant_indexing_left_out'] ) ? absint( $_REQUEST['bulk_instant_indexing_left_out'] ) : 0;
+		$skipped  = isset( $_REQUEST['bulk_instant_indexing_skipped'] ) ? absint( $_REQUEST['bulk_instant_indexing_skipped'] ) : 0;
+
+		echo '<div id="message" class="' . ( $left_out > 0 || $skipped > 0 ? 'notice notice-warning' : 'updated fade' ) . '"><p>';
 		echo esc_html(
 			sprintf(
-				/* translators: %s number of posts added to instant indexing queue */
+				/* translators: %s number of URLs added to instant indexing queue */
 				_n(
-					'%s post added to instant indexing queue.',
-					'%s posts added to instant indexing queue.',
+					'%s URL added to instant indexing queue.',
+					'%s URLs added to instant indexing queue.',
 					$count,
 					'wp-seopress'
 				),
 				number_format_i18n( $count )
 			)
 		);
+
+		if ( $left_out > 0 ) {
+			echo ' ';
+			echo esc_html(
+				sprintf(
+					/* translators: 1: number of URLs not added, 2: number of URLs sent per submission (100) */
+					_n(
+						'%1$s URL was not added: the queue holds %2$s URLs per submission. Submit this batch, empty the field in SEO > Instant Indexing, then select the items that were not added and run this action again. Google accepts 200 requests per day.',
+						'%1$s URLs were not added: the queue holds %2$s URLs per submission. Submit this batch, empty the field in SEO > Instant Indexing, then select the items that were not added and run this action again. Google accepts 200 requests per day.',
+						$left_out,
+						'wp-seopress'
+					),
+					number_format_i18n( $left_out ),
+					number_format_i18n( \SEOPress\Services\InstantIndexing\IndexingUrls::MAX_URLS )
+				)
+			);
+		}
+
+		if ( $skipped > 0 ) {
+			echo ' ';
+			echo esc_html(
+				sprintf(
+					/* translators: %s: number of selected items not queued */
+					_n(
+						'%s item was skipped: only published and indexed content is queued (no draft, scheduled or password protected post, no noindex, no canonical URL pointing to another page).',
+						'%s items were skipped: only published and indexed content is queued (no draft, scheduled or password protected post, no noindex, no canonical URL pointing to another page).',
+						$skipped,
+						'wp-seopress'
+					),
+					number_format_i18n( $skipped )
+				)
+			);
+		}
+
 		echo '</p></div>';
 	}
 }
@@ -772,6 +840,12 @@ if ( 'edit.php' === $pagenow || 'edit-tags.php' === $pagenow ) {
 		// refuse it as well, see seopress_bulk_action_seo_ids().
 		if ( seopress_metabox_role_is_blocked( 'GLOBAL' ) ) {
 			return;
+		}
+
+		// The Instant Indexing queue is a site-wide setting: only offered
+		// to those who manage it. The handler checks again.
+		if ( ! seopress_bulk_action_can_queue_instant_indexing() ) {
+			unset( $actions['seopress_bulk_actions_add_instant_indexing'] );
 		}
 
 		$actions = seopress_get_filtered_bulk_actions( $actions, $key );
@@ -815,7 +889,12 @@ if ( 'edit.php' === $pagenow || 'edit-tags.php' === $pagenow ) {
 		foreach ( $taxonomies as $key => $value ) {
 			// Skip only when "Disable SEO metabox" is explicitly on; an empty stored value still means enabled.
 			if ( '1' !== seopress_get_service( 'TitleOption' )->getTaxEnable( $key ) && '' !== $key ) {
-				add_bulk_action_filters( $key, $common_actions );
+				add_bulk_action_filters(
+					$key,
+					$common_actions + array(
+						'seopress_bulk_actions_add_instant_indexing' => 'seopress_bulk_action_add_instant_indexing_handler',
+					)
+				);
 			}
 		}
 	}
@@ -1088,7 +1167,8 @@ function seopress_bulk_quick_edit_save_post( $post_id ) {
 	if ( seopress_get_service( 'AdvancedOption' )->getAppearanceNoIndexCol() === '1' ) {
 		if ( isset( $_REQUEST['seopress_noindex'] ) ) {
 			update_post_meta( $post_id, '_seopress_robots_index', 'yes' );
-		} else {
+		} elseif ( \SEOPress\Helpers\Metas\RobotIndex::INDEX !== \SEOPress\Helpers\Metas\RobotIndex::get_choice( $post_id ) ) {
+			// An unticked box also stands for "index", which this form cannot show.
 			delete_post_meta( $post_id, '_seopress_robots_index' );
 		}
 	}

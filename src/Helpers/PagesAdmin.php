@@ -149,7 +149,16 @@ abstract class PagesAdmin {
 			case 'seopress-bot-batch':
 				return self::BOT;
 			default:
-				return apply_filters( 'seopress_get_capability_by_page', null );
+				/**
+				 * Filters the area of an admin page SEOPress does not know.
+				 *
+				 * @since 4.6.0
+				 * @since 10.5.0 The `$page` parameter was added.
+				 *
+				 * @param string|null $area The area, null when the page has none.
+				 * @param string      $page The page slug.
+				 */
+				return apply_filters( 'seopress_get_capability_by_page', null, $page );
 		}
 	}
 
@@ -183,7 +192,16 @@ abstract class PagesAdmin {
 			case self::BOT:
 				return 'seopress-bot-batch';
 			default:
-				return apply_filters( 'seopress_get_page_by_capability', null );
+				/**
+				 * Filters the admin page of an area SEOPress does not know.
+				 *
+				 * @since 4.6.0
+				 * @since 10.5.0 The `$capability` parameter was added.
+				 *
+				 * @param string|null $page       The page slug, null when the area has none.
+				 * @param string      $capability The area.
+				 */
+				return apply_filters( 'seopress_get_page_by_capability', null, $capability );
 		}
 	}
 

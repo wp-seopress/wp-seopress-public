@@ -27,11 +27,9 @@ class ModuleMetabox implements ExecuteHooks {
 		add_action( 'add_meta_boxes', array( $this, 'registerClassicOpenerMetabox' ) );
 		add_action( 'save_post', array( $this, 'saveClassicEditorMetaFallback' ), 10, 2 );
 
-		if ( current_user_can( seopress_capability( 'edit_posts' ) ) ) { // phpcs:ignore
-			// Priority 110 so the beacon survives builders that wipe the
-			// script queue mid-flight (Avada Live Builder clears it at 100).
-			add_action( 'wp_enqueue_scripts', array( $this, 'enqueueFrontend' ), 110 );
-		}
+		// Priority 110 so the beacon survives builders that wipe the
+		// script queue mid-flight (Avada Live Builder clears it at 100).
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueueFrontend' ), 110 );
 	}
 
 	/**
@@ -480,10 +478,14 @@ class ModuleMetabox implements ExecuteHooks {
 			array( 'react', 'react-dom', 'wp-components' )
 		);
 
-		// Only on the block editor, and not a bundle import: the metabox opens
-		// the SEOPress sidebar panel through it.
+		// Only on the block editor, and not bundle imports: the metabox
+		// registers its own sidebar through them, reading `wp.plugins` and
+		// `wp.editor` off the global rather than importing the packages, so
+		// that the same bundle keeps loading on the front end and in the
+		// Classic Editor where neither script exists. `wp-edit-post` is
+		// where PluginSidebar lived before WP 6.6, our minimum being 6.5.
 		if ( $is_gutenberg ) {
-			foreach ( array( 'wp-edit-post', 'wp-plugins' ) as $editor_handle ) {
+			foreach ( array( 'wp-edit-post', 'wp-editor', 'wp-plugins' ) as $editor_handle ) {
 				if ( ! in_array( $editor_handle, $dependencies, true ) ) {
 					$dependencies[] = $editor_handle;
 				}
@@ -492,16 +494,30 @@ class ModuleMetabox implements ExecuteHooks {
 
 		wp_enqueue_media();
 		wp_enqueue_style( 'wp-components' );
-		wp_enqueue_style( 'seopress-metabox', SEOPRESS_URL_PUBLIC . '/metaboxe.css', array( 'wp-components' ), SEOPRESS_VERSION );
+		// The content analysis marks its findings with dashicons, which
+		// wp-admin always has loaded and the front end does not: the beacon
+		// showed its checks and crosses as empty boxes.
+		wp_enqueue_style( 'seopress-metabox', SEOPRESS_URL_PUBLIC . '/metaboxe.css', array( 'wp-components', 'dashicons' ), SEOPRESS_VERSION );
 		wp_enqueue_script( 'seopress-metabox', SEOPRESS_URL_PUBLIC . '/metaboxe.js', $dependencies, SEOPRESS_VERSION, true );
-		wp_set_script_translations( 'seopress-metabox', 'wp-seopress', WP_LANG_DIR . '/plugins' );
+		// The metabox loads the settings tabs as chunks, each with its own JSON
+		// in the language pack: "8 of 17 checks passed" stayed in English.
+		// Only those JSON: the whole pack weighs about 150 KB inline in fr_FR.
+		\SEOPress\Helpers\ScriptTranslations::set_with_chunks(
+			'seopress-metabox',
+			array( 'public/metaboxe.js', 'public/admin/settings/' )
+		);
 
 		global $post;
+
+		// On the frontend Posts page, the global post is the first one of the
+		// blog loop, not the page being edited.
+		$posts_page_id    = \SEOPress\Helpers\StaticPages::current_posts_page_id();
+		$edited_post_type = get_post_type( $posts_page_id ? $posts_page_id : $post );
 
 		// The checklist reads the SEO metas from the post's REST record, which
 		// leaves them out for a role kept out of the SEO metabox: it would
 		// report a meta title or description as missing when it is set.
-		if ( post_type_supports( get_post_type( $post ), 'custom-fields' ) && ! AdvancedSettings::role_is_blocked_on( get_post_type( $post ), 'GLOBAL' ) ) {
+		if ( post_type_supports( $edited_post_type, 'custom-fields' ) && ! AdvancedSettings::role_is_blocked_on( $edited_post_type, 'GLOBAL' ) ) {
 			wp_enqueue_script(
 				'seopress-pre-publish-checklist',
 				SEOPRESS_URL_PUBLIC . '/editor/pre-publish-checklist/index.js',
@@ -511,45 +527,37 @@ class ModuleMetabox implements ExecuteHooks {
 			);
 			wp_set_script_translations( 'seopress-pre-publish-checklist', 'wp-seopress', WP_LANG_DIR . '/plugins' );
 		}
-		// The sidebar panel and its score both describe the post being
-		// edited, so they need a real post. is_block_editor() is also true on
-		// screens that have none (the site editor, for one), where the global
-		// $post stays null and dereferencing it only raised notices.
+		// The score dot on the sidebar icon describes the post being edited,
+		// so it needs a real post. is_block_editor() is also true on screens
+		// that have none (the site editor, for one), where the global $post
+		// stays null and dereferencing it only raised notices.
+		$score_color = '';
+
+		// The score dot and the cached analysis carry the verdict of the
+		// content analysis, which GET /posts/{id}/content-analysis refuses to
+		// a role blocked from it under Advanced > Security.
+		$content_analysis_blocked = seopress_metabox_role_is_blocked( 'CONTENT_ANALYSIS' );
+
 		if ( $is_gutenberg && $post instanceof \WP_Post ) {
 			// Check if metabox is disabled for this post type.
 			if ( '1' === seopress_get_service( 'TitleOption' )->getSingleCptEnable( $post->post_type ) ) {
 				return;
 			}
 
-			wp_enqueue_script(
-				'seopress-sidebar-panel',
-				SEOPRESS_URL_PUBLIC . '/editor/sidebar-panel/index.js',
-				$this->getScriptDependencies(
-					'public/editor/sidebar-panel/index.asset.php',
-					array( 'wp-plugins', 'wp-editor', 'wp-element', 'wp-components', 'wp-i18n' )
-				),
-				SEOPRESS_VERSION,
-				true
-			);
-			wp_set_script_translations( 'seopress-sidebar-panel', 'wp-seopress', WP_LANG_DIR . '/plugins' );
+			if ( ! $content_analysis_blocked ) {
+				$score       = seopress_get_service( 'ContentAnalysisDatabase' )->getData( $post->ID, array( 'score' ) );
+				$score_color = self::getToolbarScoreColor( $score, $post->ID );
+			}
 
-			// Get score data for the current post.
-			$score       = seopress_get_service( 'ContentAnalysisDatabase' )->getData( $post->ID, array( 'score' ) );
-			$score_color = self::getToolbarScoreColor( $score, $post->ID );
-
-			// Default to showing the score text; let the user opt out via
-			// the new "SEO score in editor toolbar" setting. The legacy
-			// seopress_toolbar_button_show_text filter still wins so
-			// programmatic overrides keep working.
-			$show_text = '1' !== seopress_get_service( 'AdvancedOption' )->getAppearanceAdminBarScoreText();
-
-			wp_localize_script(
-				'seopress-sidebar-panel',
-				'seopressScore',
-				array(
-					'color'    => $score_color,
-					'showText' => apply_filters( 'seopress_toolbar_button_show_text', $show_text ),
-				)
+			// The toolbar button this sidebar replaced could show the score as
+			// text next to its icon. The sidebar's button is core's, icon only,
+			// so there is no text left to show or hide.
+			apply_filters_deprecated(
+				'seopress_toolbar_button_show_text',
+				array( false ),
+				'10.5.0',
+				'',
+				__( 'The SEO editor is a sidebar of the block editor now, whose toolbar button shows no text.', 'wp-seopress' )
 			);
 		}
 		$value = wp_create_nonce( 'seopress_rest' );
@@ -576,6 +584,10 @@ class ModuleMetabox implements ExecuteHooks {
 		// In frontend singular context.
 		if ( is_singular() ) {
 			$post_id = get_the_ID();
+		} elseif ( $posts_page_id ) {
+			// Frontend Posts page: the global post is the first one of the
+			// blog loop, the page being edited is the queried object.
+			$post_id = $posts_page_id;
 		} else {
 			// In admin, resolve the edited post from the request first.
 			// Page builders such as Elementor Pro Theme Builder can replace
@@ -635,6 +647,13 @@ class ModuleMetabox implements ExecuteHooks {
 				// white-labelled install may have renamed or removed.
 				'ADMIN_URL_SECURITY'        => current_user_can( seopress_capability( 'manage_options', 'security' ) )
 					? admin_url( 'admin.php?page=seopress-advanced#tab=tab_seopress_advanced_security' )
+					: '',
+				// Where the Google API key the URL inspection needs is set.
+				// Sent only to a user who can open that screen, so the empty
+				// state offers the link to whoever can act on it and states
+				// the reason to everyone else.
+				'ADMIN_URL_INSTANT_INDEXING' => current_user_can( seopress_capability( 'manage_options', 'instant-indexing' ) )
+					? admin_url( 'admin.php?page=seopress-instant-indexing#tab=tab_seopress_instant_indexing_settings' )
 					: '',
 				'TAGS'                      => array_values( $tags ),
 				'REST_URL'                  => rest_url(),
@@ -719,6 +738,15 @@ class ModuleMetabox implements ExecuteHooks {
 						? current_user_can( seopress_capability( 'manage_options', 'bot' ) )
 						: current_user_can( 'manage_options' ),
 				),
+				// Colour of the dot drawn on the editor sidebar's icon: green
+				// when the analysis has no issue left, amber when it has, grey
+				// when the post has never been analysed. Empty off the block
+				// editor, where no icon carries it, and for a role blocked
+				// from the content analysis.
+				'SCORE_COLOR'               => $score_color,
+				// What the sidebar's AI Assistant tab says while nothing fills
+				// it: PRO draws the assistant there when it is on for this user.
+				'AI_ASSISTANT'              => self::getAiAssistantState(),
 				'TABS'                      => array(
 					'SCHEMAS' => apply_filters( 'seopress_active_schemas_manual_universal_metabox', false ),
 				),
@@ -734,8 +762,11 @@ class ModuleMetabox implements ExecuteHooks {
 				),
 				'FAVICON'                   => get_site_icon_url( 32 ),
 				'BEACON_SVG'                => apply_filters( 'seopress_beacon_svg', SEOPRESS_URL_ASSETS . '/img/beacon.svg' ),
-				'AI_SVG'                    => apply_filters( 'seopress_ai_svg', SEOPRESS_URL_ASSETS . '/img/ai.svg' ),
-				'CACHED_CONTENT_ANALYSIS'   => $post_id ? $this->getCachedContentAnalysis( $post_id ) : null,
+				// The AI Assistant button of the old toolbar drew this icon.
+				// Nothing in the metabox reads it any more; it is still sent
+				// for whatever read it off SEOPRESS_DATA.
+				'AI_SVG'                    => apply_filters_deprecated( 'seopress_ai_svg', array( SEOPRESS_URL_ASSETS . '/img/ai.svg' ), '10.5.0' ),
+				'CACHED_CONTENT_ANALYSIS'   => $post_id && ! $content_analysis_blocked ? $this->getCachedContentAnalysis( $post_id ) : null,
 				// Server-side snapshot of the Titles & Metas form so the
 				// React overlay can render without a round trip to the
 				// /title-description-metas REST endpoint. SWRConfig wires
@@ -766,7 +797,14 @@ class ModuleMetabox implements ExecuteHooks {
 	 * @return void
 	 */
 	public function enqueueFrontend() {
-		$this->enqueueModule( array( 'POST_ID' => get_the_ID() ) );
+		// Checked here rather than in hooks(): on plugins_loaded the check
+		// resolved the current user on every request, visitors included.
+		if ( ! current_user_can( seopress_capability( 'edit_posts' ) ) ) { // phpcs:ignore
+			return;
+		}
+
+		$posts_page_id = \SEOPress\Helpers\StaticPages::current_posts_page_id();
+		$this->enqueueModule( array( 'POST_ID' => $posts_page_id ? $posts_page_id : get_the_ID() ) );
 	}
 
 	/**
@@ -893,6 +931,35 @@ class ModuleMetabox implements ExecuteHooks {
 		$data = apply_filters( 'seopress_content_analysis_response', $data, $post_id );
 
 		return ! empty( $data ) ? $data : null;
+	}
+
+	/**
+	 * What the AI Assistant tab of the block editor sidebar is waiting for.
+	 *
+	 * PRO fills that tab with its assistant. While nothing does, the tab says
+	 * why, and that depends on what is missing.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return string `pro` when PRO is not active; `off` when the assistant is
+	 *                turned off, has no API key or is not open to this user's
+	 *                role; `elsewhere` when it is on, which a PRO older than the
+	 *                sidebar draws in a panel of its own.
+	 */
+	public static function getAiAssistantState() { // phpcs:ignore -- camelCase is the convention for this class.
+		if ( ! function_exists( 'is_plugin_active' ) || ! is_plugin_active( 'wp-seopress-pro/seopress-pro.php' ) ) {
+			return 'pro';
+		}
+
+		if ( ! function_exists( 'seopress_ai_assistant_is_enabled' ) || ! seopress_ai_assistant_is_enabled() ) {
+			return 'off';
+		}
+
+		if ( function_exists( 'seopress_ai_generation_check' ) && ! seopress_ai_generation_check( null, 'edit_posts', 'chat' ) ) {
+			return 'off';
+		}
+
+		return 'elsewhere';
 	}
 
 	/**

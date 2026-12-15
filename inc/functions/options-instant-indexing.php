@@ -73,6 +73,38 @@ function seopress_instant_indexing_get_google_credentials( $stored_key ) {
 }
 
 /**
+ * Turn the results of a Google batch into arrays the log can store.
+ *
+ * A result is recognised by its method, not by its class: the release build
+ * prefixes the Google SDK and drops its global aliases, so `Google_Model`
+ * does not exist there. Matched against that class, an accepted URL was
+ * stored as the response object, which the History tab reads as "Not sent".
+ *
+ * @param array $results Results of the batch, keyed by response id.
+ * @return array The results, one array per URL.
+ */
+function seopress_instant_indexing_clean_google_results( array $results ) {
+	$clean = array();
+
+	foreach ( $results as $key => $result ) {
+		if ( is_object( $result ) && method_exists( $result, 'toSimpleObject' ) ) {
+			$clean[ $key ] = json_decode( wp_json_encode( $result->toSimpleObject() ), true );
+		} elseif ( $result instanceof \Exception ) {
+			$clean[ $key ] = array(
+				'error' => array(
+					'code'    => $result->getCode(),
+					'message' => $result->getMessage(),
+				),
+			);
+		} else {
+			$clean[ $key ] = $result;
+		}
+	}
+
+	return $clean;
+}
+
+/**
  * Create the virtual Instant Indexing API key txt file
  *
  * @return void
@@ -215,13 +247,13 @@ function seopress_instant_indexing_fn( $is_manual_submission = true, $permalink 
 	// Prepare the URLS.
 	if ( true === $is_manual_submission ) {
 		$urls          = preg_split( '/\r\n|\r|\n/', $urls );
-		$x_source_info = 'https://www.seopress.org/10.4/true';
+		$x_source_info = 'https://www.seopress.org/10.5/true';
 
 		$urls = array_slice( $urls, 0, 100 );
 	} elseif ( false === $is_manual_submission && ! empty( $permalink ) ) {
 		$urls          = null;
 		$urls[]        = $permalink;
-		$x_source_info = 'https://www.seopress.org/10.4/false';
+		$x_source_info = 'https://www.seopress.org/10.5/false';
 	}
 
 	// Bing API.
@@ -341,25 +373,10 @@ function seopress_instant_indexing_fn( $is_manual_submission = true, $permalink 
 			}
 
 			if ( is_array( $results ) ) {
-					$clean = array();
-					foreach ( $results as $key => $result ) {
-						if ( $result instanceof Google_Model ) {
-							$clean[ $key ] = json_decode( wp_json_encode( $result->toSimpleObject() ), true );
-						} elseif ( $result instanceof \Exception ) {
-							$clean[ $key ] = array(
-								'error' => array(
-									'code'    => $result->getCode(),
-									'message' => $result->getMessage(),
-								),
-							);
-						} else {
-							$clean[ $key ] = $result;
-						}
-					}
-					$log['google']['response'] = $clean;
-				} else {
-					$log['google']['response'] = $results;
-				}
+				$log['google']['response'] = seopress_instant_indexing_clean_google_results( $results );
+			} else {
+				$log['google']['response'] = $results;
+			}
 		} else {
 			// An empty field is a setup step not taken, anything else is a
 			// paste that went wrong: they call for different fixes.
@@ -523,29 +540,7 @@ function seopress_instant_indexing_on_post_publish( $new_status, $old_status, $p
 			}
 
 			// Check if the post type is supported by Instant Indexing.
-			$post_types = seopress_get_service( 'WordPressData' )->getPostTypes();
-
-			unset(
-				$post_types['seopress_rankings'],
-				$post_types['seopress_backlinks'],
-				$post_types['seopress_404'],
-				$post_types['elementor_library'],
-				$post_types['fl-builder-template'],
-				$post_types['editor-template'],
-				$post_types['editor-form-entry'],
-				$post_types['breakdance_form_res'],
-				$post_types['customer_discount'],
-				$post_types['cuar_private_file'],
-				$post_types['cuar_private_page'],
-				$post_types['vc_grid_item'],
-				$post_types['zion_template'],
-				$post_types['tbuilder_layout'],
-				$post_types['tbuilder_layout_part'],
-				$post_types['tb_cf'],
-				$post_types['ct_template'],
-				$post_types['oxy_user_library'],
-				$post_types['bricks_template']
-			);
+			$post_types = seopress_get_service( 'IndexingUrls' )->get_post_types();
 
 			if ( ! in_array( $post->post_type, array_keys( $post_types ), true ) ) {
 				return;

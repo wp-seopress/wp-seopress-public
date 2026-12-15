@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * License Settings
  */
-class LicenseSettings implements ExecuteHooks {
+class LicenseSettings implements ExecuteHooksRestApi {
 	/**
 	 * The License Settings hooks.
 	 *

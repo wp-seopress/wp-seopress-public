@@ -4,6 +4,23 @@ defined( 'ABSPATH' ) || exit;
 
 /** Resolve configured static pages in the edited post's language. */
 class StaticPages {
+	/**
+	 * ID of the static Posts page when the current frontend request displays it.
+	 *
+	 * WordPress runs the blog loop on that page: get_the_ID() returns the
+	 * first post of the loop, while the page being viewed is the queried
+	 * object. Returns 0 on any other request.
+	 *
+	 * @return int
+	 */
+	public static function current_posts_page_id() {
+		if ( is_admin() || ! is_home() ) {
+			return 0;
+		}
+		$queried_id = (int) get_queried_object_id();
+		return self::matches( $queried_id, 'page_for_posts' ) ? $queried_id : 0;
+	}
+
 	public static function matches( $post_id, $option = 'page_on_front' ) {
 		$post_id = (int) $post_id;
 		if ( ! in_array( $option, array( 'page_on_front', 'page_for_posts' ), true ) || 'page' !== get_option( 'show_on_front' ) || ! $post_id || 'page' !== get_post_type( $post_id ) ) {

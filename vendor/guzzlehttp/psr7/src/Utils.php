@@ -73,7 +73,7 @@ final class Utils
             $key = self::asciiToLower((string) $key);
         }
         foreach ($data as $k => $v) {
-            if (!in_array(self::asciiToLower((string) $k), $keys)) {
+            if (!in_array(self::asciiToLower((string) $k), $keys, \true)) {
                 $result[$k] = $v;
             }
         }

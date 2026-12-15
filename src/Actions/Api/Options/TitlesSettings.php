@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Titles Settings
  */
-class TitlesSettings implements ExecuteHooks {
+class TitlesSettings implements ExecuteHooksRestApi {
 	/**
 	 * The Titles Settings hooks.
 	 *
@@ -88,7 +88,7 @@ class TitlesSettings implements ExecuteHooks {
 		}
 
 		// Sanitize using the same function as PHP form saves.
-		$sanitized_options = seopress_sanitize_options_fields( $new_options );
+		$sanitized_options = seopress_sanitize_options_fields( $new_options, 'seopress_titles_option_name' );
 
 		// Update the option.
 		update_option( 'seopress_titles_option_name', $sanitized_options );

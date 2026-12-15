@@ -25,6 +25,7 @@
 	  <key name="seopress_titles_archives_search_desc"/>
 	  <key name="seopress_titles_archives_404_title"/>
 	  <key name="seopress_titles_archives_404_desc"/>
+	  <key name="seopress_titles_pagination_format"/>
 	  <key name="seopress_titles_tax_titles">
 		<key name="*">
 		  <key name="title"/>

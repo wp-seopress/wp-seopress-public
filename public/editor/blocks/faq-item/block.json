@@ -1,0 +1,76 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wpseopress/faq-item",
+  "title": "FAQ question",
+  "description": "A question of an FAQ and its answer",
+  "icon": "editor-help",
+  "category": "wpseopress",
+  "textdomain": "wp-seopress",
+  "keywords": [
+    "faq",
+    "question",
+    "answer"
+  ],
+  "parent": [
+    "wpseopress/faq-block-v2"
+  ],
+  "usesContext": [
+    "wpseopress/faq-heading-level"
+  ],
+  "attributes": {
+    "question": {
+      "type": "string",
+      "source": "html",
+      "selector": ".wpseopress-faq-item__question"
+    },
+    "level": {
+      "type": "number",
+      "default": 3
+    },
+    "anchor": {
+      "type": "string",
+      "source": "attribute",
+      "selector": ".wpseopress-faq-item__question",
+      "attribute": "id"
+    },
+    "openByDefault": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "styles": [
+    {
+      "name": "default",
+      "label": "Default",
+      "isDefault": true
+    },
+    {
+      "name": "boxed",
+      "label": "Boxed"
+    },
+    {
+      "name": "minimal",
+      "label": "Minimal"
+    }
+  ],
+  "supports": {
+    "html": false,
+    "color": {
+      "background": true,
+      "link": true,
+      "text": true,
+      "gradients": true
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css"
+}

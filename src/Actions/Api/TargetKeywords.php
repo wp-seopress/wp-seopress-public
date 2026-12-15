@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Target Keywords
  */
-class TargetKeywords implements ExecuteHooks {
+class TargetKeywords implements ExecuteHooksRestApi {
 
 	/**
 	 * The Target Keywords hooks.

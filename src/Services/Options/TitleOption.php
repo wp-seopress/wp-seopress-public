@@ -808,6 +808,19 @@ class TitleOption {
 	}
 
 	/**
+	 * The getPaginationFormat function.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return string Empty when the default text of %%page%% is used.
+	 */
+	public function getPaginationFormat() { // phpcs:ignore -- TODO: check if method is outside this class before renaming.
+		$format = $this->searchOptionByKey( 'seopress_titles_pagination_format' );
+
+		return is_string( $format ) ? $format : '';
+	}
+
+	/**
 	 * The getTitleBpGroups function.
 	 *
 	 * @since 5.4.0

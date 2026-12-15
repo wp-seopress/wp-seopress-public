@@ -146,7 +146,7 @@ function seopress_robots_wc_pages( $robots ) {
 	if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
 		if ( function_exists( 'wc_get_page_id' ) ) {
 			if ( is_page( wc_get_page_id( 'cart' ) ) || is_page( wc_get_page_id( 'checkout' ) ) || is_page( wc_get_page_id( 'myaccount' ) ) ) {
-				if ( '0' === get_option( 'blog_public' ) ) {
+				if ( '0' === (string) get_option( 'blog_public' ) ) {
 					return $robots;
 				} else {
 					unset( $robots );
@@ -159,7 +159,7 @@ function seopress_robots_wc_pages( $robots ) {
 	}
 	// Remove noindex on search archive pages.
 	if ( is_search() ) {
-		if ( '0' === get_option( 'blog_public' ) ) {
+		if ( '0' === (string) get_option( 'blog_public' ) ) {
 			return $robots;
 		} else {
 			unset( $robots );
@@ -198,7 +198,7 @@ if ( function_exists( 'is_plugin_active' ) && is_plugin_active( 'sg-cachepress/s
 	 * @param string $url URL to be preheated.
 	 */
 	function sp_sg_file_caching_preheat_xml( $url ) {
-		$url = get_home_url() . '/sitemaps.xml';
+		$url = home_url( '/sitemaps.xml' );
 
 		return $url;
 	}
@@ -851,6 +851,33 @@ function seopress_sitemap_attachment_image_urls( $attachment_ids ) {
 }
 
 /**
+ * Remove the characters XML 1.0 does not allow from a sitemap value.
+ *
+ * Sitemap URLs are percent-decoded before they are printed so that non-Latin
+ * paths stay readable. A slug can keep an encoded control octet (sanitize_title()
+ * leaves %00 or %01 in place), which decoding turns into a raw byte that makes
+ * the whole sitemap page invalid XML. A decoded value can also be invalid
+ * UTF-8 (an encoded %ff), mixed with a noncharacter such as U+FFFF.
+ *
+ * @since 10.5.0
+ *
+ * @param string $value Decoded value.
+ *
+ * @return string
+ */
+function seopress_sitemap_xml_clean( $value ) {
+	$value = (string) $value;
+
+	// Invalid UTF-8 makes the /u pattern fail. Replace each invalid sequence
+	// with U+FFFD first, as htmlspecialchars( ENT_SUBSTITUTE ) does afterwards.
+	if ( ! preg_match( '//u', $value ) ) {
+		$value = htmlspecialchars_decode( htmlspecialchars( $value, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8' ), ENT_NOQUOTES );
+	}
+
+	return (string) preg_replace( '/[^\x{9}\x{A}\x{D}\x{20}-\x{D7FF}\x{E000}-\x{FFFD}\x{10000}-\x{10FFFF}]/u', '', $value );
+}
+
+/**
  * Resolve an image `src` read from post content into an absolute URL, or
  * reject it.
  *
@@ -911,6 +938,206 @@ function seopress_sitemap_resolve_image_url( $url, $home_url ) {
 }
 
 /**
+ * Collect the images of the gallery blocks that keep them in block attributes
+ * rather than in the post content.
+ *
+ * Since Kadence Blocks sets `kbVersion: 2` on its Advanced Gallery, the block
+ * saves no markup: the post content only holds the block comment, with the
+ * images in the `imagesDynamic` attribute, and Kadence renders the `<img>`
+ * tags on the server. The XML sitemap reads `<img>` tags from the stored
+ * content, so it listed none of these images. Reported as #2353.
+ *
+ * A sitemap page holds up to 1,000 posts, so nothing is rendered: the block
+ * attributes are read, and the content is only parsed when it holds the
+ * block. A gallery is skipped when:
+ * - Kadence Blocks is inactive (the block is not registered): the front end
+ *   does not show these images either;
+ * - it takes its images from a dynamic source (Kadence Blocks Pro,
+ *   `kadenceDynamic.images`): `imagesDynamic` is not what the page shows;
+ * - its saved markup holds `<img>` tags (galleries saved before kbVersion 2):
+ *   the sitemap already reads those from the content.
+ *
+ * Each image keeps the `url` stored with it, which Kadence renders. The ID
+ * alone is not enough: an import or a gallery copied from another site keeps
+ * IDs that point to other attachments.
+ *
+ * @since 10.5.0
+ *
+ * @param string $post_content Raw post content.
+ *
+ * @return array[] Images in document order, possibly with duplicates, each as
+ *                 `array( 'id' => int, 'url' => string )`.
+ */
+function seopress_sitemap_dynamic_gallery_images( $post_content ) {
+	$images     = array();
+	$block_name = 'kadence/advancedgallery';
+
+	if ( ! is_string( $post_content ) || false === strpos( $post_content, '<!-- wp:' . $block_name . ' ' ) ) {
+		return $images;
+	}
+
+	if ( ! class_exists( 'WP_Block_Type_Registry' ) || ! WP_Block_Type_Registry::get_instance()->is_registered( $block_name ) ) {
+		return $images;
+	}
+
+	$blocks = parse_blocks( $post_content );
+
+	while ( ! empty( $blocks ) ) {
+		$block = array_shift( $blocks );
+
+		// A gallery nested in a layout block: children first, in document order.
+		if ( ! empty( $block['innerBlocks'] ) && is_array( $block['innerBlocks'] ) ) {
+			$blocks = array_merge( $block['innerBlocks'], $blocks );
+		}
+
+		if ( ! isset( $block['blockName'] ) || $block_name !== $block['blockName'] ) {
+			continue;
+		}
+
+		$attributes = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : array();
+
+		if ( ! empty( $attributes['kadenceDynamic']['images']['enable'] ) ) {
+			continue;
+		}
+
+		if ( isset( $block['innerHTML'] ) && false !== stripos( (string) $block['innerHTML'], '<img' ) ) {
+			continue;
+		}
+
+		if ( empty( $attributes['imagesDynamic'] ) || ! is_array( $attributes['imagesDynamic'] ) ) {
+			continue;
+		}
+
+		foreach ( $attributes['imagesDynamic'] as $image ) {
+			if ( ! is_array( $image ) ) {
+				continue;
+			}
+
+			// Kadence reads `ID` first, then `id`.
+			$image_id = ! empty( $image['ID'] ) ? $image['ID'] : ( isset( $image['id'] ) ? $image['id'] : 0 );
+			$image_id = is_numeric( $image_id ) ? absint( $image_id ) : 0;
+
+			if ( $image_id > 0 ) {
+				$images[] = array(
+					'id'  => $image_id,
+					'url' => isset( $image['url'] ) && is_string( $image['url'] ) ? $image['url'] : '',
+				);
+			}
+		}
+	}
+
+	return $images;
+}
+
+/**
+ * Attachment IDs of the gallery blocks that keep their images in block
+ * attributes. See seopress_sitemap_dynamic_gallery_images().
+ *
+ * @since 10.5.0
+ *
+ * @param string $post_content Raw post content.
+ *
+ * @return int[] Attachment IDs in document order, possibly with duplicates.
+ */
+function seopress_sitemap_dynamic_gallery_image_ids( $post_content ) {
+	return array_map( 'absint', wp_list_pluck( seopress_sitemap_dynamic_gallery_images( $post_content ), 'id' ) );
+}
+
+/**
+ * Reduce an image URL to what identifies the file: host and path, without
+ * scheme, query string or CDATA wrapper.
+ *
+ * The image locations of a sitemap entry are stored in different forms by
+ * each branch of the template (encoded and wrapped in CDATA, or raw), so they
+ * are compared through this key to list an image once per post.
+ *
+ * @since 10.5.0
+ *
+ * @param string $url Image URL, possibly wrapped in `<![CDATA[…]]>`.
+ *
+ * @return string
+ */
+function seopress_sitemap_image_url_key( $url ) {
+	$url = trim( (string) $url );
+
+	if ( 0 === strpos( $url, '<![CDATA[' ) && ']]>' === substr( $url, -3 ) ) {
+		$url = substr( $url, 9, -3 );
+	}
+
+	$url   = html_entity_decode( $url, ENT_QUOTES | ENT_HTML401, 'UTF-8' );
+	$parts = wp_parse_url( $url );
+
+	if ( empty( $parts['host'] ) || empty( $parts['path'] ) ) {
+		return $url;
+	}
+
+	return strtolower( $parts['host'] ) . rawurldecode( $parts['path'] );
+}
+
+/**
+ * Get the stylesheet processing instruction of an XML sitemap.
+ *
+ * The sitemaps used to declare an XSL stylesheet. Browsers are removing
+ * client-side XSLT (Chrome 158, November 2026), after which such a sitemap
+ * opens on a "cannot be formatted" message above the raw XML. A CSS stylesheet
+ * is still applied to an XML document by every browser, and search engines
+ * ignore the processing instruction either way.
+ *
+ * The stylesheet is a static file, so it loads without a rewrite rule and
+ * from any domain a multilingual setup serves the sitemap on. It holds no
+ * text, so there is nothing to translate and no brand to hide.
+ *
+ * SEOPress PRO prints its news and video sitemaps through this function too,
+ * behind a function_exists() check.
+ *
+ * @since 10.4.1
+ *
+ * @param string $context Sitemap being rendered: index, post_type, term,
+ *                        author, news or video.
+ *
+ * @return string The processing instruction, or an empty string when the
+ *                `seopress_sitemaps_stylesheet` filter removes it.
+ */
+function seopress_sitemaps_stylesheet_pi( $context ) {
+	/**
+	 * Filter the stylesheet an XML sitemap declares for its browser view.
+	 *
+	 * Return false to declare none: browsers then show the raw XML tree.
+	 *
+	 * @since 10.4.1
+	 *
+	 * @param array|false $stylesheet {
+	 *     @type string $type Stylesheet MIME type.
+	 *     @type string $href Stylesheet URL.
+	 * }
+	 * @param string      $context    Sitemap being rendered: index, post_type,
+	 *                                term, author, news or video.
+	 */
+	// The .min file is generated from the source by deploy.php, like the other assets.
+	$prefix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
+
+	$stylesheet = apply_filters(
+		'seopress_sitemaps_stylesheet',
+		array(
+			'type' => 'text/css',
+			'href' => add_query_arg( 'ver', SEOPRESS_VERSION, SEOPRESS_ASSETS_DIR . '/css/seopress-xml-sitemaps' . $prefix . '.css' ),
+		),
+		$context
+	);
+
+	$href = is_array( $stylesheet ) && ! empty( $stylesheet['href'] ) ? esc_url( $stylesheet['href'] ) : '';
+
+	// No stylesheet, or an href esc_url() refuses.
+	if ( '' === $href ) {
+		return '';
+	}
+
+	$type = ! empty( $stylesheet['type'] ) ? $stylesheet['type'] : 'text/css';
+
+	return sprintf( '<?xml-stylesheet type="%s" href="%s"?>', esc_attr( $type ), $href );
+}
+
+/**
  * Get the page standing in for a post type archive, when there is one.
  *
  * Two archives are served by a real page: `post` when a static Posts page is
@@ -960,6 +1187,31 @@ function seopress_sitemap_is_page_noindex( $page_id ) {
 	}
 
 	return 'yes' === get_post_meta( $page_id, '_seopress_robots_index', true );
+}
+
+/**
+ * Whether a page is kept away from visitors by its status.
+ *
+ * WordPress gives a draft, pending, scheduled or private page a `?page_id=`
+ * permalink instead of its pretty one. That address was never given to
+ * visitors, so it has no place in a sitemap.
+ *
+ * @since 10.5.0
+ *
+ * @param int $page_id Page ID.
+ *
+ * @return bool True when the page exists and is not published.
+ */
+function seopress_sitemap_is_page_unpublished( $page_id ) {
+	$page_id = (int) $page_id;
+
+	if ( $page_id <= 0 ) {
+		return false;
+	}
+
+	$status = get_post_status( $page_id );
+
+	return false !== $status && 'publish' !== $status;
 }
 
 /**
@@ -1409,6 +1661,22 @@ function seopress_get_meta_tag_value( $type, $object_id, $key ) {
 }
 
 /**
+ * The URL the front-end redirection sends for a stored target.
+ *
+ * Shared by seopress_redirections_value(), which sends it, and
+ * seopress_redirection_target_is_allowed(), which must judge the same string.
+ *
+ * @since 10.5.0
+ *
+ * @param string $url Stored redirection target.
+ *
+ * @return string
+ */
+function seopress_redirection_effective_target( $url ) {
+	return html_entity_decode( esc_url( (string) $url ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 );
+}
+
+/**
  * Whether the current user may point a redirection at this target.
  *
  * Any user who can edit a post could enable its redirection, and nothing limited
@@ -1434,7 +1702,10 @@ function seopress_get_meta_tag_value( $type, $object_id, $key ) {
 function seopress_redirection_target_is_allowed( $url, $current = '' ) {
 	$url = (string) $url;
 
-	if ( '' === $url || '' !== wp_validate_redirect( $url, '' ) ) {
+	// Judge the target as it will be sent too: the front end decodes HTML
+	// entities, so "/&#47;evil.example/" looks local here but leaves as
+	// "//evil.example/", a host of its own.
+	if ( '' === $url || ( '' !== wp_validate_redirect( $url, '' ) && '' !== wp_validate_redirect( seopress_redirection_effective_target( $url ), '' ) ) ) {
 		return true;
 	}
 

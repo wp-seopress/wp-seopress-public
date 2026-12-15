@@ -71,10 +71,15 @@ function seopress_cookies_user_consent_scripts() {
  * @return void
  */
 function seopress_cookies_user_consent_html() {
-	$granular = seopress_get_service( 'GoogleAnalyticsOption' )->is_granular_consent_enabled();
+	$granular       = seopress_get_service( 'GoogleAnalyticsOption' )->is_granular_consent_enabled();
+	$no_advertising = seopress_get_service( 'GoogleAnalyticsOption' )->is_advertising_disabled();
 
 	if ( ! empty( seopress_get_service( 'GoogleAnalyticsOption' )->getOptOutMsg() ) ) {
 		$msg = seopress_get_service( 'GoogleAnalyticsOption' )->getOptOutMsg();
+	} elseif ( $granular && $no_advertising && get_option( 'wp_page_for_privacy_policy' ) ) {
+		$msg = __( 'This site uses cookies for analytics. Accept them, decline them, or choose what you allow. Learn more in our <a href="[seopress_privacy_page]">privacy policy</a>.', 'wp-seopress' );
+	} elseif ( $granular && $no_advertising ) {
+		$msg = __( 'This site uses cookies for analytics. Accept them, decline them, or choose what you allow.', 'wp-seopress' );
 	} elseif ( $granular && get_option( 'wp_page_for_privacy_policy' ) ) {
 		$msg = __( 'This site uses cookies for analytics and advertising. Accept them all, decline them all, or choose which ones you allow. Learn more in our <a href="[seopress_privacy_page]">privacy policy</a>.', 'wp-seopress' );
 	} elseif ( $granular ) {
@@ -148,7 +153,13 @@ function seopress_cookies_user_consent_categories_html() {
         <fieldset id="seopress-user-consent-categories" class="seopress-user-consent-categories seopress-user-consent-hide">
             <legend>' . esc_html__( 'Choose which cookies you allow', 'wp-seopress' ) . '</legend>';
 
+	$offered = seopress_user_consent_offered_category_slugs();
+
 	foreach ( seopress_user_consent_categories() as $slug => $category ) {
+		if ( ! in_array( $slug, $offered, true ) ) {
+			continue;
+		}
+
 		$id = 'seopress-user-consent-category-' . $slug;
 
 		$text = '<span class="seopress-user-consent-category-text"><strong>' . esc_html( $category['label'] ) . '</strong>
@@ -206,13 +217,16 @@ function seopress_cookies_edit_choice_html() {
  */
 function seopress_cookies_user_consent_styles() {
 	// Width.
-	$width = seopress_get_service( 'GoogleAnalyticsOption' )->getCbWidth();
+	$width = \SEOPress\Helpers\CssValue::width( seopress_get_service( 'GoogleAnalyticsOption' )->getCbWidth() );
 
 	// Determine if full-width bar mode (100% width) or modal mode
 	// Default to full-width if no width is set (more universal and less intrusive).
 	$is_full_width = ( empty( $width ) || '100%' === $width || '100' === $width );
 
-	$styles = '<style>.seopress-user-consent {position: fixed;z-index: 8000;display: inline-flex;flex-direction: column;justify-content: center;border: none;box-sizing: border-box;';
+	// The id lets CSS optimisers be told to leave this block alone, see
+	// seopress_cookies_user_consent_rucss_exclusions(). A block replaced through
+	// seopress_rgpd_full_message_styles is matched by its content instead.
+	$styles = '<style id="seopress-user-consent-css">.seopress-user-consent {position: fixed;z-index: 8000;display: inline-flex;flex-direction: column;justify-content: center;border: none;box-sizing: border-box;';
 
 	// Alignment (only for modal mode).
 	$alignment = seopress_get_service( 'GoogleAnalyticsOption' )->getCbAlign();
@@ -224,6 +238,11 @@ function seopress_cookies_user_consent_styles() {
 	if ( $is_full_width ) {
 		// Full-width bar mode (improved traditional style).
 		$styles .= 'left: 0;right: 0;width: 100%;max-width: 100vw;padding: 18px 24px;';
+		// The background spans the screen, the content stays in a centered column
+		// as wide as the theme's wide width, 960px when the theme sets none.
+		$styles .= '--seopress-user-consent-content-width: var(--wp--style--global--wide-size, 960px);';
+		$styles .= 'padding-left: max(24px, calc((100% - var(--seopress-user-consent-content-width)) / 2));';
+		$styles .= 'padding-right: max(24px, calc((100% - var(--seopress-user-consent-content-width)) / 2));';
 	} else {
 		// Modal mode (new modern style).
 		$styles .= 'padding: 24px 28px;max-width:100%;';
@@ -297,7 +316,7 @@ function seopress_cookies_user_consent_styles() {
 	}
 
 	// Background color.
-	$bg_color = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBg();
+	$bg_color = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBg() );
 	if ( ! empty( $bg_color ) ) {
 		$styles .= 'background:' . $bg_color . ';';
 	} else {
@@ -342,7 +361,6 @@ function seopress_cookies_user_consent_styles() {
 		$styles .= '.seopress-user-consent.seopress-user-message p:last-child {width: 100%; flex-direction: column;justify-content: stretch;gap: 10px;}';
 		$styles .= '.seopress-user-consent.seopress-user-message button {width: 100% !important;min-width: auto !important;}';
 		$styles .= '}';
-		$styles .= '}';
 	}
 
 	// Paragraph styling with better spacing.
@@ -356,7 +374,7 @@ function seopress_cookies_user_consent_styles() {
 	$styles .= '.seopress-user-consent p {margin: 0;font-size: 15px;line-height: 1.6;';
 
 	// Text color.
-	$txt_color = seopress_get_service( 'GoogleAnalyticsOption' )->getCbTxtCol();
+	$txt_color = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbTxtCol() );
 	if ( ! empty( $txt_color ) ) {
 		$styles .= 'color:' . $txt_color . ';';
 	} else {
@@ -366,7 +384,7 @@ function seopress_cookies_user_consent_styles() {
 	$styles .= '}';
 
 	// Link styling.
-	$link_color = seopress_get_service( 'GoogleAnalyticsOption' )->getCbLkCol();
+	$link_color = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbLkCol() );
 	if ( ! empty( $link_color ) ) {
 		$styles .= '.seopress-user-consent a{color:' . $link_color . ';';
 	} else {
@@ -398,7 +416,7 @@ function seopress_cookies_user_consent_styles() {
 	$styles .= 'min-width: 120px;';
 
 	// Btn background color.
-	$btn_bg_color = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnBg();
+	$btn_bg_color = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnBg() );
 	if ( ! empty( $btn_bg_color ) ) {
 		$styles .= 'background:' . $btn_bg_color . ';';
 	} else {
@@ -407,7 +425,7 @@ function seopress_cookies_user_consent_styles() {
 	}
 
 	// Btn text color.
-	$btn_txt_color = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnCol();
+	$btn_txt_color = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnCol() );
 	if ( ! empty( $btn_txt_color ) ) {
 		$styles .= 'color:' . $btn_txt_color . ';';
 	} else {
@@ -422,7 +440,7 @@ function seopress_cookies_user_consent_styles() {
 	$styles .= 'box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);';
 
 	// Background hover color.
-	$bg_hover_color = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnBgHov();
+	$bg_hover_color = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnBgHov() );
 	if ( ! empty( $bg_hover_color ) ) {
 		$styles .= 'background:' . $bg_hover_color . ';';
 	} else {
@@ -430,7 +448,7 @@ function seopress_cookies_user_consent_styles() {
 	}
 
 	// Text hover color.
-	$txt_hover_color = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnColHov();
+	$txt_hover_color = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnColHov() );
 	if ( ! empty( $txt_hover_color ) ) {
 		$styles .= 'color:' . $txt_hover_color . ';';
 	}
@@ -442,7 +460,7 @@ function seopress_cookies_user_consent_styles() {
 	$styles .= 'border: 2px solid #d1d5db !important;';
 
 	// Background secondary button.
-	$bg_secondary_btn = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnSecBg();
+	$bg_secondary_btn = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnSecBg() );
 	if ( ! empty( $bg_secondary_btn ) ) {
 		$styles .= 'background:' . $bg_secondary_btn . ';';
 	} else {
@@ -450,7 +468,7 @@ function seopress_cookies_user_consent_styles() {
 	}
 
 	// Color secondary button.
-	$color_secondary_btn = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnSecCol();
+	$color_secondary_btn = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnSecCol() );
 	if ( ! empty( $color_secondary_btn ) ) {
 		$styles .= 'color:' . $color_secondary_btn . ';';
 	} else {
@@ -463,7 +481,7 @@ function seopress_cookies_user_consent_styles() {
 	$styles .= '#seopress-user-consent-close:hover,#seopress-user-consent-save:hover{';
 
 	// Background secondary button hover.
-	$bg_secondary_btn_hover = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnSecBgHov();
+	$bg_secondary_btn_hover = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnSecBgHov() );
 	if ( ! empty( $bg_secondary_btn_hover ) ) {
 		$styles .= 'background:' . $bg_secondary_btn_hover . ';';
 	} else {
@@ -472,7 +490,7 @@ function seopress_cookies_user_consent_styles() {
 	}
 
 	// Color secondary button hover.
-	$color_secondary_btn_hover = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnSecColHov();
+	$color_secondary_btn_hover = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBtnSecColHov() );
 	if ( ! empty( $color_secondary_btn_hover ) ) {
 		$styles .= 'color:' . $color_secondary_btn_hover . ';';
 	} else {
@@ -494,13 +512,20 @@ function seopress_cookies_user_consent_styles() {
 
 		// Unfolded, the choices need the full width, whatever the bar layout.
 		$styles .= '.seopress-user-consent.seopress-user-message.seopress-user-consent-expanded{flex-direction:column;align-items:stretch;max-height:calc(100vh - 40px);overflow-y:auto;}';
+		if ( $is_full_width ) {
+			// Unfolded in the bar, the choices are read line by line: narrow the
+			// column to the theme's content width so each box stays near its label.
+			$styles .= '.seopress-user-consent.seopress-user-message.seopress-user-consent-expanded{--seopress-user-consent-content-width:var(--wp--style--global--content-size, var(--wp--style--global--wide-size, 960px));}';
+		}
 		$styles .= '.seopress-user-consent.seopress-user-message.seopress-user-consent-expanded p:first-child{flex:none;margin:0 0 16px 0;}';
 		$styles .= '.seopress-user-consent-expanded p:last-child{justify-content:center;flex-wrap:wrap;}';
 		$styles .= '.seopress-user-consent-categories{border:0;margin:0 0 16px 0;padding:0;min-width:0;text-align:left;}';
 		$styles .= '.seopress-user-consent-categories legend{padding:0;margin:0 0 8px 0;font-size:16px;font-weight:600;color:inherit;}';
 		$styles .= '.seopress-user-consent-category{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(0,0,0,.1);font-size:15px;line-height:1.5;cursor:pointer;}';
 		$styles .= 'div.seopress-user-consent-category{cursor:default;}';
-		$styles .= '.seopress-user-consent-category:first-of-type{border-top:0;}';
+		// Necessary is a div and the other categories are labels: :first-of-type
+		// would match one of each, so only the category right after the legend.
+		$styles .= '.seopress-user-consent-categories legend + .seopress-user-consent-category{border-top:0;}';
 		$styles .= '.seopress-user-consent-category-text{display:flex;flex-direction:column;gap:2px;}';
 		$styles .= '.seopress-user-consent-category-text span,.seopress-user-consent-category-always{font-size:13px;opacity:.85;color:' . $muted . ';}';
 		$styles .= '.seopress-user-consent-category-always{white-space:nowrap;}';
@@ -513,7 +538,7 @@ function seopress_cookies_user_consent_styles() {
 
 	$cb_backdrop = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBackdrop();
 	if ( ! empty( $cb_backdrop ) ) {
-		$bg_backdrop = seopress_get_service( 'GoogleAnalyticsOption' )->getCbBackdropBg();
+		$bg_backdrop = \SEOPress\Helpers\CssValue::color( seopress_get_service( 'GoogleAnalyticsOption' )->getCbBackdropBg() );
 		if ( empty( $bg_backdrop ) || ! $bg_backdrop ) {
 			$bg_backdrop = 'rgba(0,0,0,.5)';
 		}
@@ -632,6 +657,45 @@ function seopress_cookies_user_consent_payload_html() {
 }
 
 /**
+ * Keep the banner styles out of WP Rocket's Remove Unused CSS.
+ *
+ * RUCSS empties every inline style block and serves only the rules matching
+ * elements present when it built the page's used CSS. The banner swaps its
+ * markup in the browser: the "Cookie preferences" button, the backdrop, the
+ * categories, the hidden state. A rule dropped for one of them,
+ * .seopress-edit-choice above all, leaves the preferences button with the full
+ * banner styles, stacked over the Accept and Decline buttons.
+ *
+ * @param array $exclusions Patterns matched against inline style attributes.
+ *
+ * @return array The patterns, with the banner block's id.
+ */
+function seopress_cookies_user_consent_rucss_exclusions( $exclusions ) {
+	$exclusions   = (array) $exclusions;
+	$exclusions[] = 'seopress-user-consent-css';
+
+	return $exclusions;
+}
+
+/**
+ * Keep the banner styles out of WP Rocket's Remove Unused CSS, by content.
+ *
+ * The seopress_rgpd_full_message_styles filter can return a whole new block
+ * without the id, as the documented example does. Matching the banner class in
+ * the content keeps that block too.
+ *
+ * @param array $exclusions Patterns matched against inline style contents.
+ *
+ * @return array The patterns, with the banner class.
+ */
+function seopress_cookies_user_consent_rucss_content_exclusions( $exclusions ) {
+	$exclusions   = (array) $exclusions;
+	$exclusions[] = '.seopress-user-consent';
+
+	return $exclusions;
+}
+
+/**
  * Cookies user consent render
  *
  * @return void
@@ -645,6 +709,9 @@ function seopress_cookies_user_consent_render() {
 	add_action( $hook, 'seopress_cookies_user_consent_html' );
 	add_action( $hook, 'seopress_cookies_edit_choice_html' );
 	add_action( $hook, 'seopress_cookies_user_consent_styles' );
+
+	add_filter( 'rocket_rucss_inline_atts_exclusions', 'seopress_cookies_user_consent_rucss_exclusions' );
+	add_filter( 'rocket_rucss_inline_content_exclusions', 'seopress_cookies_user_consent_rucss_content_exclusions' );
 
 	// Ahead of anything that pushes to window.dataLayer, so the queue and the
 	// consent defaults exist before the first gtag() call reaches them.

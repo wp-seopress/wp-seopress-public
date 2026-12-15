@@ -5,7 +5,7 @@ namespace SEOPress\Actions\Api;
 defined( 'ABSPATH' ) || exit;
 
 use SEOPress\Actions\Abilities\McpSettingsData;
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Serve the MCP settings tab its payload.
@@ -17,7 +17,7 @@ use SEOPress\Core\Hooks\ExecuteHooks;
  *
  * @since 10.3.0
  */
-class McpStatus implements ExecuteHooks {
+class McpStatus implements ExecuteHooksRestApi {
 
 	/**
 	 * Register hooks.

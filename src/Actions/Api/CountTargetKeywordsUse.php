@@ -6,13 +6,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 use SEOPress\ManualHooks\ApiHeader;
 
 /**
  * Count Target Keywords Use
  */
-class CountTargetKeywordsUse implements ExecuteHooks {
+class CountTargetKeywordsUse implements ExecuteHooksRestApi {
 
 	/**
 	 * The Count Target Keywords Use hooks.

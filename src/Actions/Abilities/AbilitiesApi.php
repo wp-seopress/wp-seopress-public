@@ -14,6 +14,7 @@ use SEOPress\Actions\Api\Options\SitemapsSettings;
 use SEOPress\Actions\Api\Options\SocialSettings as GlobalSocialSettings;
 use SEOPress\Actions\Api\TitleDescriptionMeta;
 use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Helpers\Metas\PrimaryTerm;
 use SEOPress\Helpers\Metas\SocialSettings as SocialSettingsHelper;
 use SEOPress\Helpers\Metas\TermRobotSettings;
 
@@ -158,7 +159,9 @@ class AbilitiesApi implements ExecuteHooks {
 						),
 					),
 				),
-				'permission_callback' => array( $this, 'canEditPost' ),
+				'permission_callback' => function ( $input ) {
+					return $this->canReadPost( $input, array( 'GLOBAL', 'CONTENT_ANALYSIS' ) );
+				},
 				'execute_callback'    => function ( $input ) {
 					$post_id = (int) $input['post_id'];
 					$read    = $this->runController(
@@ -247,7 +250,9 @@ class AbilitiesApi implements ExecuteHooks {
 					'type'        => 'array',
 					'description' => __( 'List of robots settings as { key, value } entries.', 'wp-seopress' ),
 				),
-				'permission_callback' => array( $this, 'canEditPost' ),
+				'permission_callback' => function ( $input ) {
+					return $this->canReadPost( $input, array( 'GLOBAL', 'CONTENT_ANALYSIS' ) );
+				},
 				'execute_callback'    => function ( $input ) {
 					return $this->runController(
 						new RobotSettings(),
@@ -270,7 +275,7 @@ class AbilitiesApi implements ExecuteHooks {
 			'seopress/update-post-robots-settings',
 			array(
 				'label'               => __( 'Update post robots settings', 'wp-seopress' ),
-				'description'         => __( 'Update the robots/indexing directives of a post. Only known SEOPress robots meta keys are accepted; unknown keys are ignored.', 'wp-seopress' ),
+				'description'         => __( 'Update the robots/indexing directives of a post. Only the robots meta keys listed in the input schema are accepted; an unknown key is refused.', 'wp-seopress' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'       => 'object',
@@ -280,8 +285,16 @@ class AbilitiesApi implements ExecuteHooks {
 							'minimum' => 1,
 						),
 						'settings' => array(
-							'type'        => 'object',
-							'description' => __( 'Map of SEOPress robots meta keys to values, e.g. { "_seopress_robots_index": "yes", "_seopress_robots_canonical": "https://example.com/" }.', 'wp-seopress' ),
+							'type'                 => 'object',
+							'description'          => __( 'Map of SEOPress robots meta keys to values, e.g. { "_seopress_robots_index": "yes", "_seopress_robots_canonical": "https://example.com/" }. "_seopress_robots_index" takes "yes" for noindex, "index" to index the post even when its post type is set to noindex, and "" to follow the setting of its post type.', 'wp-seopress' ),
+							'properties'           => $this->postRobotsSettingsProperties(),
+							'patternProperties'    => array(
+								'^' . PrimaryTerm::META_KEY_PREFIX . '[a-z0-9_-]+$' => array(
+									'type'        => array( 'integer', 'string' ),
+									'description' => __( 'Primary term of the taxonomy named after the prefix: a term ID, or an empty string to remove it.', 'wp-seopress' ),
+								),
+							),
+							'additionalProperties' => false,
 						),
 					),
 					'required'             => array( 'post_id', 'settings' ),
@@ -322,7 +335,11 @@ class AbilitiesApi implements ExecuteHooks {
 					'type'        => 'array',
 					'description' => __( 'List of social settings as { key, value } entries.', 'wp-seopress' ),
 				),
-				'permission_callback' => array( $this, 'canEditPost' ),
+				// Same areas as GET /posts/{id}/social-settings: only the SEO
+				// metabox shows the social settings.
+				'permission_callback' => function ( $input ) {
+					return $this->canReadPost( $input, array( 'GLOBAL' ) );
+				},
 				'execute_callback'    => function ( $input ) {
 					return $this->runController(
 						new SocialSettings(),
@@ -355,8 +372,10 @@ class AbilitiesApi implements ExecuteHooks {
 							'minimum' => 1,
 						),
 						'settings' => array(
-							'type'        => 'object',
-							'description' => __( 'Map of SEOPress social meta keys to values, e.g. { "_seopress_social_fb_title": "...", "_seopress_social_fb_desc": "..." }.', 'wp-seopress' ),
+							'type'                 => 'object',
+							'description'          => __( 'Map of SEOPress social meta keys to values, e.g. { "_seopress_social_fb_title": "...", "_seopress_social_fb_desc": "..." }.', 'wp-seopress' ),
+							'properties'           => $this->postSocialSettingsProperties(),
+							'additionalProperties' => false,
 						),
 					),
 					'required'             => array( 'post_id', 'settings' ),
@@ -390,7 +409,7 @@ class AbilitiesApi implements ExecuteHooks {
 			'seopress/analyze-post-content',
 			array(
 				'label'               => __( 'Analyze post content', 'wp-seopress' ),
-				'description'         => __( 'Run the SEOPress content analysis on a published post and return the SEO score, checks and recommendations.', 'wp-seopress' ),
+				'description'         => __( 'Run the SEOPress content analysis on a published post and return the SEO score, checks and recommendations. The result is stored as the latest analysis of the post, along with the target keywords it ran against.', 'wp-seopress' ),
 				'category'            => self::CATEGORY,
 				'input_schema'        => array(
 					'type'       => 'object',
@@ -403,6 +422,10 @@ class AbilitiesApi implements ExecuteHooks {
 							'type'        => 'string',
 							'description' => __( 'Optional comma-separated target keywords to analyze against (overrides the saved ones).', 'wp-seopress' ),
 						),
+						'html'            => array(
+							'type'        => 'string',
+							'description' => __( 'Optional rendered HTML of the post page. When it is given, the analysis uses it instead of loading the page from the server, which a CDN or firewall can block.', 'wp-seopress' ),
+						),
 					),
 					'required'             => array( 'post_id' ),
 					'additionalProperties' => false,
@@ -411,11 +434,31 @@ class AbilitiesApi implements ExecuteHooks {
 					'type'        => 'object',
 					'description' => __( 'The content analysis payload (score, checks, links, keywords).', 'wp-seopress' ),
 				),
-				'permission_callback' => array( $this, 'canEditPost' ),
+				'permission_callback' => function ( $input ) {
+					return $this->canReadPost( $input, array( 'CONTENT_ANALYSIS' ) );
+				},
 				'execute_callback'    => function ( $input ) {
 					$params = array();
 					if ( array_key_exists( 'target_keywords', $input ) ) {
 						$params['target_keywords'] = (string) $input['target_keywords'];
+					}
+
+					// Same as the editor: rendered HTML sent by the client is
+					// analyzed as is, so a CDN or firewall that challenges the
+					// server loop-back does not stop the analysis. The
+					// analysis of that HTML is stored, so the caller gets the
+					// checks of the /content-analysis/analyze route that takes
+					// the same HTML: the Advanced > Security role block and the
+					// payload size cap.
+					if ( ! empty( $input['html'] ) ) {
+						$html    = (string) $input['html'];
+						$allowed = $this->checkAnalysisHtml( (int) $input['post_id'], $html );
+
+						if ( true !== $allowed ) {
+							return $allowed;
+						}
+
+						$params['html'] = $html;
 					}
 
 					return $this->runController(
@@ -426,9 +469,17 @@ class AbilitiesApi implements ExecuteHooks {
 						$params
 					);
 				},
+				// The analysis stores its result, and its checks read that stored
+				// row back, so it cannot run without writing. Declared here so a
+				// read-only MCP connection is not served it and a client knows.
+				// Not destructive, although it replaces the stored verdict and
+				// deletes two legacy metas: core maps destructive + idempotent to
+				// DELETE on the REST run route, and callers send POST.
 				'meta'                => seopress_abilities_api_meta(
 					array(
-						'readonly' => true,
+						'readonly'    => false,
+						'destructive' => false,
+						'idempotent'  => true,
 					)
 				),
 			)
@@ -536,7 +587,7 @@ class AbilitiesApi implements ExecuteHooks {
 						),
 					)
 				),
-				'permission_callback' => array( $this, 'canListPosts' ),
+				'permission_callback' => array( $this, 'canListContentScores' ),
 				'execute_callback'    => function ( $input ) {
 					$result = $this->queryPosts( $input );
 
@@ -786,7 +837,7 @@ class AbilitiesApi implements ExecuteHooks {
 						),
 					),
 				),
-				'permission_callback' => array( $this, 'canEditTerm' ),
+				'permission_callback' => array( $this, 'canReadTerm' ),
 				'execute_callback'    => function ( $input ) {
 					$term_id = (int) $input['term_id'];
 
@@ -995,7 +1046,7 @@ class AbilitiesApi implements ExecuteHooks {
 				'category'            => self::CATEGORY,
 				'input_schema'        => $term_id_schema,
 				'output_schema'       => $this->termSettingsOutputSchema( __( 'The robots settings of the term as { key, value } entries.', 'wp-seopress' ) ),
-				'permission_callback' => array( $this, 'canEditTerm' ),
+				'permission_callback' => array( $this, 'canReadTerm' ),
 				'execute_callback'    => function ( $input ) {
 					$term_id = (int) $input['term_id'];
 
@@ -1095,7 +1146,7 @@ class AbilitiesApi implements ExecuteHooks {
 				'category'            => self::CATEGORY,
 				'input_schema'        => $term_id_schema,
 				'output_schema'       => $this->termSettingsOutputSchema( __( 'The social settings of the term as { key, value } entries.', 'wp-seopress' ) ),
-				'permission_callback' => array( $this, 'canEditTerm' ),
+				'permission_callback' => array( $this, 'canReadTerm' ),
 				'execute_callback'    => function ( $input ) {
 					$term_id = (int) $input['term_id'];
 
@@ -1414,6 +1465,60 @@ class AbilitiesApi implements ExecuteHooks {
 	}
 
 	/**
+	 * Keys of the post robots update ability.
+	 *
+	 * The keys RobotSettings::processPut() saves, primary terms of other
+	 * taxonomies aside (a pattern in the schema). Listing them keeps any
+	 * other key, an "id" first, from reaching the controller's request.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return array Meta key => schema.
+	 */
+	protected function postRobotsSettingsProperties() {
+		$checkbox = array( 'type' => array( 'string', 'boolean' ) );
+
+		return array(
+			'_seopress_robots_index'                => array( 'type' => 'string' ),
+			'_seopress_robots_follow'               => $checkbox,
+			'_seopress_robots_imageindex'           => $checkbox,
+			'_seopress_robots_snippet'              => $checkbox,
+			'_seopress_robots_canonical'            => array( 'type' => 'string' ),
+			'_seopress_robots_primary_cat'          => array( 'type' => array( 'integer', 'string' ) ),
+			'_seopress_robots_breadcrumbs'          => array( 'type' => 'string' ),
+			'_seopress_robots_freeze_modified_date' => $checkbox,
+			'_seopress_robots_custom_modified_date' => array( 'type' => 'string' ),
+		);
+	}
+
+	/**
+	 * Keys of the post social update ability.
+	 *
+	 * The fields SocialSettings::processPut() saves, from the same helper,
+	 * so a field added through `seopress_api_meta_social_settings` stays
+	 * accepted. Hidden fields (attachment ID, width, height) are numbers.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return array Meta key => schema.
+	 */
+	protected function postSocialSettingsProperties() {
+		$properties = array();
+
+		foreach ( SocialSettingsHelper::getMetaKeys() as $field ) {
+			if ( ! is_array( $field ) || empty( $field['key'] ) || ! is_string( $field['key'] ) ) {
+				continue;
+			}
+
+			$properties[ $field['key'] ] = array(
+				'type' => isset( $field['type'] ) && 'hidden' === $field['type'] ? array( 'integer', 'string' ) : 'string',
+			);
+		}
+
+		return $properties;
+	}
+
+	/**
 	 * Input schema of the term settings update abilities.
 	 *
 	 * The same { term_id, settings } map as the post abilities, but the map
@@ -1556,12 +1661,44 @@ class AbilitiesApi implements ExecuteHooks {
 	}
 
 	/**
+	 * Permission callback for the abilities that read a post's SEO settings.
+	 *
+	 * The REST GET routes these abilities wrap refuse, since 10.4.0, a role
+	 * blocked under Advanced > Security from every area they cover
+	 * (seopress_metabox_can_read_post()). The abilities call the controllers
+	 * directly, past that permission_callback, so the same check is made here.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array    $input The ability input.
+	 * @param string[] $areas Metabox areas the wrapped route reads.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function canReadPost( $input, array $areas ) {
+		$allowed = $this->canEditPost( $input );
+
+		if ( true !== $allowed ) {
+			return $allowed;
+		}
+
+		if ( ! seopress_metabox_can_read_post( (int) $input['post_id'], $areas ) ) {
+			return new \WP_Error(
+				'seopress_ability_role_blocked',
+				__( 'Your role is not allowed to read the SEO data of this post.', 'wp-seopress' )
+			);
+		}
+
+		return true;
+	}
+
+	/**
 	 * Permission callback for the abilities that change a post's SEO settings.
 	 *
 	 * The REST routes these abilities wrap refuse a role blocked from the SEO
 	 * metabox under Advanced > Security. The abilities call the controllers
 	 * directly, past that permission_callback, so the block is checked here.
-	 * Reading stays allowed, as it does over REST.
+	 * Reading is checked the same way, see canReadPost().
 	 *
 	 * @since 10.4.0
 	 *
@@ -1580,6 +1717,60 @@ class AbilitiesApi implements ExecuteHooks {
 	}
 
 	/**
+	 * Whether the caller may have the given HTML analyzed and stored as the
+	 * post's content analysis.
+	 *
+	 * The /content-analysis/analyze route that takes the same HTML refuses a
+	 * role blocked from the content analysis under Advanced > Security, and the
+	 * headless route caps the payload with the
+	 * `seopress_content_analysis_max_payload_bytes` filter. The ability calls
+	 * the controller directly, so both are checked here.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param int    $post_id The analyzed post.
+	 * @param string $html    The rendered HTML sent by the caller.
+	 *
+	 * @return true|\WP_Error
+	 */
+	protected function checkAnalysisHtml( $post_id, $html ) {
+		if ( ! seopress_metabox_can_read_post( $post_id, array( 'CONTENT_ANALYSIS' ) ) ) {
+			return new \WP_Error(
+				'seopress_ability_role_blocked',
+				__( 'Your role is not allowed to run the content analysis.', 'wp-seopress' )
+			);
+		}
+
+		$max_bytes = $this->maxAnalysisHtmlBytes();
+
+		if ( $max_bytes > 0 && strlen( $html ) > $max_bytes ) {
+			return new \WP_Error(
+				'seopress_ability_content_too_large',
+				sprintf(
+					/* translators: %s: maximum size, e.g. "2 MB". */
+					__( 'The "html" input exceeds the maximum allowed size (%s).', 'wp-seopress' ),
+					size_format( $max_bytes )
+				)
+			);
+		}
+
+		return true;
+	}
+
+	/**
+	 * The largest HTML, in bytes, the content analysis accepts from a caller.
+	 * 0 or less means no limit.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return int
+	 */
+	protected function maxAnalysisHtmlBytes() {
+		/** This filter is documented in src/Actions/Api/ContentAnalysis.php */
+		return (int) apply_filters( 'seopress_content_analysis_max_payload_bytes', 2 * MB_IN_BYTES );
+	}
+
+	/**
 	 * Refuse a role blocked from the SEO metabox under Advanced > Security.
 	 *
 	 * @since 10.4.0
@@ -1591,6 +1782,25 @@ class AbilitiesApi implements ExecuteHooks {
 			return new \WP_Error(
 				'seopress_ability_role_blocked',
 				__( 'Your role is not allowed to change SEO settings.', 'wp-seopress' )
+			);
+		}
+
+		return true;
+	}
+
+	/**
+	 * Refuse a role blocked from the SEO metabox under Advanced > Security the
+	 * reading of what that metabox shows.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return true|\WP_Error
+	 */
+	protected function checkMetaboxReadRole() {
+		if ( seopress_metabox_role_is_blocked( 'GLOBAL' ) ) {
+			return new \WP_Error(
+				'seopress_ability_role_blocked',
+				__( 'Your role is not allowed to read these SEO settings.', 'wp-seopress' )
 			);
 		}
 
@@ -1638,13 +1848,37 @@ class AbilitiesApi implements ExecuteHooks {
 	}
 
 	/**
+	 * Permission callback for the abilities that read a term's SEO settings.
+	 *
+	 * A role blocked from the SEO metabox under Advanced > Security is not
+	 * shown the term metabox, and terms have no content analysis that would
+	 * still show these settings, so the role may not read them either. The
+	 * term REST routes do not apply this block: the abilities are stricter.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array $input The ability input.
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function canReadTerm( $input ) {
+		$allowed = $this->canEditTerm( $input );
+
+		if ( true !== $allowed ) {
+			return $allowed;
+		}
+
+		return $this->checkMetaboxReadRole();
+	}
+
+	/**
 	 * Permission callback for the abilities that change a term's SEO settings.
 	 *
 	 * The term counterpart of canWritePost(): a role blocked from the SEO
 	 * metabox under Advanced > Security is not shown the term metabox either,
 	 * so it may not write what that metabox writes. Unlike post meta, term meta
 	 * has no write filter that would drop the value behind its back, so this is
-	 * the only gate. Reading stays allowed, as for posts.
+	 * the only gate. Reading is refused to that role too, see canReadTerm().
 	 *
 	 * @since 10.4.0
 	 *
@@ -1666,14 +1900,20 @@ class AbilitiesApi implements ExecuteHooks {
 	 * Permission callback for the term listing ability.
 	 *
 	 * Open to whoever may manage the terms of at least one supported taxonomy.
-	 * The listing itself is then limited to those taxonomies.
+	 * The listing itself is then limited to those taxonomies. Every row carries
+	 * the term's SEO title and meta description, so a role blocked from the
+	 * SEO metabox is refused, as in canReadTerm().
 	 *
 	 * @since 10.4.0
 	 *
-	 * @return bool
+	 * @return bool|\WP_Error
 	 */
 	public function canListTerms() {
-		return ! empty( $this->editableTaxonomies() );
+		if ( empty( $this->editableTaxonomies() ) ) {
+			return false;
+		}
+
+		return $this->checkMetaboxReadRole();
 	}
 
 	/**
@@ -1874,13 +2114,18 @@ class AbilitiesApi implements ExecuteHooks {
 	protected function runController( $controller, $method, $http_method, $post_id = null, $params = array() ) {
 		$request = new \WP_REST_Request( $http_method );
 
+		foreach ( $params as $key => $value ) {
+			// The permission callback checked $post_id: the caller's input
+			// (a settings map, for instance) never chooses another object.
+			if ( 'id' === $key ) {
+				continue;
+			}
+			$request->set_param( $key, $value );
+		}
+
 		// Option controllers act on the whole site, so they take no post id.
 		if ( null !== $post_id ) {
 			$request->set_param( 'id', $post_id );
-		}
-
-		foreach ( $params as $key => $value ) {
-			$request->set_param( $key, $value );
 		}
 
 		try {
@@ -1932,6 +2177,33 @@ class AbilitiesApi implements ExecuteHooks {
 			}
 		}
 		return false;
+	}
+
+	/**
+	 * Permission callback of list-posts-by-content-score.
+	 *
+	 * The listing returns the stored verdict of the content analysis. The
+	 * /posts/{id}/content-analysis route refuses a role blocked from the
+	 * content analysis under Advanced > Security, and the metabox hides that
+	 * tab from it, so the listing refuses that role too.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return bool|\WP_Error
+	 */
+	public function canListContentScores() {
+		if ( ! $this->canListPosts() ) {
+			return false;
+		}
+
+		if ( seopress_metabox_role_is_blocked( 'CONTENT_ANALYSIS' ) ) {
+			return new \WP_Error(
+				'seopress_ability_role_blocked',
+				__( 'Your role is not allowed to read the content analysis.', 'wp-seopress' )
+			);
+		}
+
+		return true;
 	}
 
 	/**
@@ -2000,11 +2272,11 @@ class AbilitiesApi implements ExecuteHooks {
 			'permalink'        => array( 'type' => 'string' ),
 			'seo_title'        => array(
 				'type'        => 'string',
-				'description' => __( 'The custom SEO title, empty when the global template applies.', 'wp-seopress' ),
+				'description' => __( 'The custom SEO title, empty when the global template applies. Left out when the role of the current user is blocked from the SEO metabox and the content analysis.', 'wp-seopress' ),
 			),
 			'meta_description' => array(
 				'type'        => 'string',
-				'description' => __( 'The custom meta description, empty when the global template applies.', 'wp-seopress' ),
+				'description' => __( 'The custom meta description, empty when the global template applies. Left out when the role of the current user is blocked from the SEO metabox and the content analysis.', 'wp-seopress' ),
 			),
 		);
 
@@ -2227,15 +2499,44 @@ class AbilitiesApi implements ExecuteHooks {
 	 * @return array
 	 */
 	protected function postPayload( $post ) {
-		return array(
-			'id'               => (int) $post->ID,
-			'title'            => $this->postTitle( $post ),
-			'post_type'        => (string) $post->post_type,
-			'status'           => (string) $post->post_status,
-			'permalink'        => (string) get_permalink( $post ),
-			'seo_title'        => (string) get_post_meta( $post->ID, '_seopress_titles_title', true ),
-			'meta_description' => (string) get_post_meta( $post->ID, '_seopress_titles_desc', true ),
+		$payload = array(
+			'id'        => (int) $post->ID,
+			'title'     => $this->postTitle( $post ),
+			'post_type' => (string) $post->post_type,
+			'status'    => (string) $post->post_status,
+			'permalink' => (string) get_permalink( $post ),
 		);
+
+		if ( ! $this->roleMayReadPostSeoFields() ) {
+			return $payload;
+		}
+
+		$payload['seo_title']        = (string) get_post_meta( $post->ID, '_seopress_titles_title', true );
+		$payload['meta_description'] = (string) get_post_meta( $post->ID, '_seopress_titles_desc', true );
+
+		return $payload;
+	}
+
+	/**
+	 * Whether the listings may show the SEO title and meta description.
+	 *
+	 * GET /posts/{id}/title-description-metas refuses a role blocked under
+	 * Advanced > Security from both the SEO metabox and the content analysis,
+	 * so the listings leave those two fields out for that role. The row stays,
+	 * as the post itself is not hidden from the role.
+	 *
+	 * Only the role block is checked here, not edit_post as in
+	 * seopress_metabox_can_read_post(): the listings also return published
+	 * posts the caller may read without editing them, and they did show the
+	 * two fields for those posts before the block applied.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return bool
+	 */
+	protected function roleMayReadPostSeoFields() {
+		return ! seopress_metabox_role_is_blocked( 'GLOBAL' )
+			|| ! seopress_metabox_role_is_blocked( 'CONTENT_ANALYSIS' );
 	}
 
 	/**

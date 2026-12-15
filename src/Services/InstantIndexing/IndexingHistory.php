@@ -412,17 +412,98 @@ class IndexingHistory {
 		$code      = (int) $row['status_code'];
 
 		return array(
-			'id'          => (int) $row['id'],
-			'url'         => $row['url'],
-			'post_id'     => (int) $row['post_id'],
-			'engine'      => $row['engine'],
-			'source'      => $row['source'],
-			'status_code' => $code,
-			'success'     => $code >= 200 && $code < 300,
-			'message'     => $row['message'],
-			'date_gmt'    => false === $timestamp ? '' : gmdate( 'c', $timestamp ),
-			'date'        => false === $timestamp ? '' : wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $timestamp ),
+			'id'            => (int) $row['id'],
+			'url'           => $row['url'],
+			'post_id'       => (int) $row['post_id'],
+			'engine'        => $row['engine'],
+			'source'        => $row['source'],
+			'status_code'   => $code,
+			'success'       => $code >= 200 && $code < 300,
+			'message'       => $row['message'],
+			'status_detail' => $this->describe_status_code( $row['engine'], $code ),
+			'date_gmt'      => false === $timestamp ? '' : gmdate( 'c', $timestamp ),
+			'date'          => false === $timestamp ? '' : wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $timestamp ),
 		);
+	}
+
+	/**
+	 * What each documented status code means, per engine.
+	 *
+	 * Shared by the history rows and the "Latest indexing request" of the
+	 * General tab, so a code reads the same everywhere.
+	 *
+	 * @see https://www.indexnow.org/documentation#response
+	 * @see https://developers.google.com/search/apis/indexing-api/v3/core-errors
+	 *
+	 * @return array Keyed by engine (indexnow|google), then by status code, each with a `label` and a `detail`.
+	 */
+	public function get_status_codes() {
+		return array(
+			'indexnow' => array(
+				200 => array(
+					'label'  => __( 'OK (200)', 'wp-seopress' ),
+					'detail' => __( 'URLs submitted successfully.', 'wp-seopress' ),
+				),
+				202 => array(
+					'label'  => __( 'Accepted (202)', 'wp-seopress' ),
+					'detail' => __( 'IndexNow received the URLs and will validate your key.', 'wp-seopress' ),
+				),
+				400 => array(
+					'label'  => __( 'Bad request (400)', 'wp-seopress' ),
+					'detail' => __( 'IndexNow could not read the request.', 'wp-seopress' ),
+				),
+				403 => array(
+					'label'  => __( 'Forbidden (403)', 'wp-seopress' ),
+					'detail' => __( 'The IndexNow key is not valid, or the key file cannot be reached on your site.', 'wp-seopress' ),
+				),
+				422 => array(
+					'label'  => __( 'Unprocessable entity (422)', 'wp-seopress' ),
+					'detail' => __( 'The URLs do not belong to this host, or the key does not have a valid format.', 'wp-seopress' ),
+				),
+				429 => array(
+					'label'  => __( 'Too many requests (429)', 'wp-seopress' ),
+					'detail' => __( 'IndexNow received too many requests from this site. Try again later.', 'wp-seopress' ),
+				),
+			),
+			'google'   => array(
+				200 => array(
+					'label'  => __( 'OK (200)', 'wp-seopress' ),
+					'detail' => __( 'Google received the request.', 'wp-seopress' ),
+				),
+				400 => array(
+					'label'  => __( 'Bad request (400)', 'wp-seopress' ),
+					'detail' => __( 'Google could not read the request. Check the URL.', 'wp-seopress' ),
+				),
+				401 => array(
+					'label'  => __( 'Unauthorized (401)', 'wp-seopress' ),
+					'detail' => __( 'The service account key is not valid.', 'wp-seopress' ),
+				),
+				403 => array(
+					'label'  => __( 'Forbidden (403)', 'wp-seopress' ),
+					'detail' => __( 'The service account is not an owner of this property in Search Console, or the Indexing API is not enabled in its Google Cloud project.', 'wp-seopress' ),
+				),
+				429 => array(
+					'label'  => __( 'Too many requests (429)', 'wp-seopress' ),
+					'detail' => __( 'Too many requests to the Indexing API, per minute or per day. Try again later.', 'wp-seopress' ),
+				),
+			),
+		);
+	}
+
+	/**
+	 * What a status code means for an engine, eg. that a 202 is the normal
+	 * IndexNow answer.
+	 *
+	 * @param string $engine indexnow|google.
+	 * @param int    $code   HTTP status code.
+	 *
+	 * @return string Empty when the code has no documented meaning.
+	 */
+	public function describe_status_code( $engine, $code ) {
+		$codes = $this->get_status_codes();
+		$code  = (int) $code;
+
+		return isset( $codes[ $engine ][ $code ] ) ? $codes[ $engine ][ $code ]['detail'] : '';
 	}
 
 	/**

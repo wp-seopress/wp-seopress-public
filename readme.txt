@@ -4,9 +4,9 @@ Contributors: seopress, rainbowgeek, corsonr, gmulti, juliobox, maigret, mgris, 
 Donate link: https://www.seopress.org/
 Tags: seo, ai seo, schema, xml sitemap, google search console
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 10.4
+Stable tag: 10.5
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -33,22 +33,22 @@ WordPress SEO plugin with AI SEO metadata, schema, XML sitemap, redirections & S
 
 <a href="https://www.seopress.org/features/" target="_blank">Features</a> | <a href="https://www.seopress.org/solutions/migrate-from/" target="_blank">Migrate</a> | <a href="https://www.seopress.org/wordpress-seo-plugins/pro/" target="_blank">PRO</a> | <a href="https://www.seopress.org/integrations/" target="_blank">Integrations</a> | <a href="https://www.seopress.org/support/" target="_blank">Support</a> | <a href="https://www.seopress.org/features/seopress-white-label/" target="_blank">White Label</a> | <a href="https://www.seopress.org/features/openai/" target="_blank">AI</a>
 
-<h3>What's new in SEOPress 10.4</h3>
+<h3>What's new in SEOPress 10.5</h3>
 
-Cookie consent by category, a history of your Instant Indexing submissions, taxonomy SEO from your AI assistant, and AI suggestions you review before they go live.
+Your SEO settings in the native editor sidebar, a cookie banner that holds back video and map embeds, generated social images, and a lighter footprint on every page.
 
 <ul>
-	<li><strong>🍪 Consent by category</strong>: Visitors can accept analytics and refuse advertising, or the other way round. Each Google Consent Mode v2 signal follows its own category, still with no third-party script and still compatible with page cache plugins.</li>
-	<li><strong>🕒 Instant Indexing history</strong>: Every URL sent to Google or IndexNow is recorded, manual or automatic, with the date and the search engine's answer. Search them in the new History tab, or see each post's submissions in the SEO metabox.</li>
-	<li><strong>🤖 Your AI assistant now handles categories and tags</strong>: 7 new MCP tools to fill the SEO title, meta description, robots and social settings of your taxonomy terms, plus AI suggestions for terms (PRO). Easier connection on hosts that block OAuth.</li>
-	<li><strong>✅ Review AI suggestions before they are saved</strong> (PRO): Bulk AI actions on posts and images now open a review window. Edit, approve or discard each suggestion: only what you approve is saved.</li>
-	<li><strong>🏷️ A primary term for every taxonomy</strong>: Not only categories and product categories, but every public hierarchical taxonomy. Breadcrumbs follow it (PRO).</li>
-	<li><strong>📋 Content analysis at a glance</strong>: The Score column shows the number of checks passed, such as 12/17, and the notification center warns you when a whole post type is set to noindex.</li>
-	<li><strong>🔁 Smoother migration from Yoast SEO</strong>: The home title template is imported, and Yoast variables are converted instead of being printed as plain text.</li>
-	<li><strong>🛠️ Other enhancements and fixes</strong>: Canonical URLs of paginated loops, WPML taxonomy sitemaps, Site Audit pages that could not be fetched (PRO), and more.</li>
+	<li><strong>🧭 SEO in the native editor sidebar</strong>: The SEO settings move into the WordPress block editor sidebar, drawn with core's own components, and the AI Assistant joins them (PRO). Links also get sponsored, nofollow and UGC toggles.</li>
+	<li><strong>🍪 Embeds that wait for consent</strong>: YouTube, Vimeo and Google Maps embeds load only once the visitor agrees. A new setting keeps the Google ad signals denied on sites without advertising, and the visitor's choice is shared with the WP Consent API.</li>
+	<li><strong>🖼️ Social images generated for you</strong> (PRO): Posts with no social image get a branded one, designed in the settings with a live preview of the real file.</li>
+	<li><strong>⚡ Lighter on every page</strong>: The front-end overhead drops from 5.4 ms to 3.1 ms per request.</li>
+	<li><strong>🧩 More schemas</strong> (PRO): Movie with the all-in-one movie carousel, Carousel, Course list and Collection page, new rules for automatic schemas, multiple Book editions, and every Rank Math schema type imported.</li>
+	<li><strong>↪️ Redirections and links</strong> (PRO): Find redirect chains and loops in one scan, redirect an old domain to the same path, and see your internal linking as a graph.</li>
+	<li><strong>🔁 Smoother migrations</strong>: Yoast SEO Premium redirects and Yoast primary terms are imported, and the SmartCrawl import covers more post types and taxonomies.</li>
+	<li><strong>🛠️ Other enhancements and fixes</strong>: Save changes in the admin header, sitemaps readable in browsers without XSLT, Instant Indexing by post type or taxonomy, Classic Editor custom fields kept safe, and more.</li>
 </ul>
 
-<a href="https://www.seopress.org/newsroom/product-news/seopress-10-4/" target="_blank"><strong>Read the full 10.4 release notes →</strong></a>
+<a href="https://www.seopress.org/newsroom/product-news/seopress-10-5/" target="_blank"><strong>Read the full 10.5 release notes →</strong></a>
 
 <h3>Why SEOPress is the best WordPress SEO plugin?</h3>
 
@@ -315,45 +315,62 @@ By using our contact form (select Misc as subject), or directly from <a href="ht
 11. Schema metabox
 
 == Changelog ==
-= 10.4 <a href="https://www.seopress.org/newsroom/product-news/seopress-10-4/">Read the blog post update</a> =
-NEW Cookie banner: visitors can allow analytics and advertising separately, each Google Consent Mode v2 signal following its own category
-NEW Instant Indexing: history of every submitted URL (manual and automatic, Google and IndexNow), with a History tab and a per-post view in the metabox
-NEW Instant Indexing: IndexNow is notified when a published post is moved to the trash
-NEW MCP server: 7 new tools to read and update the SEO title, meta description, robots and social settings of taxonomy terms, plus AI suggestions for terms (PRO)
-NEW MCP server: easier connection, with an Application Password fallback when the host blocks OAuth, sign-in steps for each client, a troubleshooting section and a card in the SEO dashboard
-NEW AI: review, edit, approve or discard bulk AI suggestions before they are saved, for posts and the Media Library (PRO)
-NEW Primary term on every public hierarchical taxonomy, not only categories and product categories, followed by the breadcrumbs (PRO)
-NEW Content analysis: the Score column shows the number of checks passed (e.g. 12/17)
-NEW Notification center: alert when a post type with published content is set to noindex
-NEW Schemas: optional single @graph output for the WebSite and Knowledge Graph schemas
-NEW Internal linking suggestions now read the text of ACF and Secure Custom Fields fields (PRO)
-NEW Developers: filters for page builders that keep their content outside the post content (seopress_content_analysis_word_count_content, seopress_content_analysis_internal_links_ids), and to hide the primary term dropdown (seopress_primary_term_inline_selector)
+= 10.5 <a href="https://www.seopress.org/newsroom/product-news/seopress-10-5/">Read the blog post update</a> =
+NEW Block editor: the SEO settings now live in the native WordPress sidebar, drawn with core components, and the AI Assistant moves into it (PRO)
+NEW Block editor: sponsored, nofollow and UGC toggles on links
+NEW FAQ block: questions saved as headings, default styles and three variations for the question block, and a conversion from the legacy FAQ block
+NEW Cookie banner: YouTube, Vimeo and Google Maps embeds are held back until the visitor consents
+NEW Cookie banner: a "This site does not use advertising" setting keeps the Google ad signals denied, and the visitor's choice is relayed to the WP Consent API
+NEW Social image generator: a branded image is generated for posts with no social image, designed with a live preview in the settings (PRO)
+NEW Links graph: see the internal linking of your site as a graph (PRO)
+NEW Schemas: Movie (with the all-in-one movie carousel), Carousel (ItemList) and Course list schemas, Collection page on term archives, Taxonomy and View (Single / Archive) rules for automatic schemas, multiple editions for the Book schema (PRO)
+NEW Rank Math import: every schema type, on schema templates and on single posts, is imported as automatic or manual schemas (PRO)
+NEW Yoast migration: Yoast SEO Premium redirects are imported, and primary terms are imported even when Yoast is not active
+NEW Instant Indexing: add every URL of a post type or a taxonomy to the batch, and each response code is explained
+NEW Titles: configurable pagination text for %%page%%
+NEW A post can be indexed even when its post type is set to noindex
+NEW Redirections: scan every redirection for chains and loops, redirect a site alias to the same path on the home URL, and let a role manage redirections from Advanced > Security (PRO)
+NEW Redirections: regular expressions accepted in "Exclude paths from 404 logging" (PRO)
+NEW AI: custom instructions for image metadata, optionally with the title and keywords of the parent post, and metadata generated from the unsaved editor content (PRO)
+NEW Matomo: ecommerce tracking for WooCommerce and Easy Digital Downloads (PRO)
+NEW MCP server: abilities for internal link suggestions and Site Audit issues (PRO)
+NEW Agent Readiness: option to serve Markdown only on ?format=md, so page caches can store it (PRO)
+NEW Content analysis: the text and links of ACF fields are counted
+NEW XML image sitemap: Kadence Advanced Gallery images are listed
+NEW Developers: seopress_sitemaps_stylesheet filter, add-ons can add a tab to Social Networks, and the PagesAdmin filters receive the page and the area
 INFO Security hardening
-INFO Yoast SEO import: the home title template is imported, Yoast variables are converted and get a readable label, and the title separator is kept as a plain character
-INFO Content analysis: the column, the editor and the MCP tools count the same checks, titles with variables are measured as rendered, and image checks are faster
-INFO Schemas: stable identifiers for Local Business, Service and breadcrumbs, the automatic Article and Video publisher linked to the Knowledge Graph, and a Schema Markup Validator link in the metabox (PRO)
-INFO Google Analytics: reports are read through Google's REST API, and seven Google libraries are no longer bundled (PRO)
-INFO Site Audit: pages that could not be fetched are reported, and a scan that analyzed no page no longer gets a 100/100 score (PRO)
-INFO Dashboard: dates along the axis of the Site overview, Google Analytics and Matomo charts, and Matomo sync errors explained (PRO)
-INFO Custom term variables: the value filter is now seopress_get_tag__ct_{slug}_value, the same form as custom fields and user meta. The old seopress_get_tag_ct_{slug}_value still runs, deprecated
-INFO WooCommerce: supported versions and HPOS / Cart and Checkout blocks compatibility declared (PRO)
-FIX Setup wizard no longer saves the admin email as the Knowledge Graph email published in the Organization schema
-FIX Canonical URL of paginated loops on pages and posts, and of ?paged=N URLs with plain permalinks
-FIX SEO metabox: the SEO title and meta description could be erased on Update in the Classic Editor when the metabox request failed
-FIX SEO metabox: administrators holding a blocked secondary role lost the metabox tabs
-FIX XML sitemaps: taxonomy sitemaps are paginated correctly and list the terms of every WPML language
-FIX WPML: category rewrite rules are built for every language
-FIX Cookie banner no longer broken by JavaScript optimization plugins
-FIX Open Graph: no more empty fb:app_id and fb:pages tags, and the site icon is used as og:image when no default image was ever saved
-FIX Dynamic variables: %%archive_date%% and %%archive_title%% on archives, several %%_ct_%% in one template, and Bricks content for %%post_excerpt%% and %%post_content%%
-FIX Knowledge Graph: Person photo published as image, and X account saved as a full URL read correctly
-FIX GTranslate hreflang tags removed on noindex pages
-FIX MCP server no longer answers the OAuth discovery requests meant for another plugin's MCP server on the same site
-FIX Front-end SEO panel no longer styled by the theme (Enfold and others)
-FIX Product schema: BackOrder availability, shipping rates on the shop's tax display, and no empty energy or review blocks (PRO)
-FIX Custom schemas accept variables without quotes, and the Book schema date and cover are fixed (PRO)
-FIX AI: unsupported image types are refused before sending, a model the account cannot use is replaced, and the AI Assistant no longer renders the page on every editor open (PRO)
-FIX White label applied to the PRO admin screens (PRO)
+INFO Performance: front-end overhead cut from 5.4 ms to 3.1 ms per request, and the analysed content is rendered once per post
+INFO Settings: Save changes moved into the admin header, with a modal asking about unsaved changes, on Free and PRO screens
+INFO XML sitemaps: readable in browsers that no longer run XSLT (Chrome 158 and later), with a CSS stylesheet, news and video sitemaps included (PRO)
+INFO Titles & Metas > Home: with a static front page, empty Home templates use the Pages templates, the page excerpt is the fallback description, and a notice says when the page has its own title or description
+INFO Uninstall removes all SEOPress Free and PRO data, the uploads/seopress folder included
+INFO Dashboard: menu entries of turned-off modules are hidden, and the admin bar counter says what it counts
+INFO PageSpeed Insights: the daily analysis is opt-in, the last result is kept when a run fails, and the capture date is shown (PRO)
+INFO The en dash is the default title separator on a fresh install
+INFO WordPress 7.2 compatibility
+FIX XML sitemaps: posts of a noindex post type, redirected content, non-viewable post types and taxonomies, the unpublished Posts page and images of noimageindex posts are left out (news, video and llms.txt included, PRO)
+FIX XML sitemaps: taxonomy sitemaps no longer time out on large taxonomies, the author sitemap is paginated and lists Ultimate Member profiles, and every attachment sitemap page is in the index
+FIX XML sitemaps: XML-illegal characters stripped, no double slash with a WPML language directory, no trailing slash on query-string archive links, and each Google News entry tagged with its WPML language (PRO)
+FIX Canonical: the first page of an archive points at itself with plain permalinks
+FIX WooCommerce: the Shop page's own meta title and description are printed on the products archive, and automatic schemas print on the shop and posts pages (PRO)
+FIX Classic Editor: the SEO metabox no longer overwrites custom fields named title or description, nor other custom fields through its schema fields
+FIX SEO metabox: saves go through the admin-ajax proxy and show the HTTP status when they fail, translations of every section are loaded, and the Google preview stays filled when the page preview is blocked
+FIX Dynamic variables: hidden blocks left out of %%post_excerpt%% and %%post_content%%, no double spaces left by empty variables, and nothing from password-protected posts in descriptions
+FIX Content analysis: inbound links from post types excluded from search are found, keywords match case-insensitively in non-Latin scripts, and the reason a blocked analysis failed is shown
+FIX A single noindex robots tag on wp-signup.php and wp-activate.php
+FIX Site title back in the default post type archive title, and custom term value filters applied to the published title
+FIX SmartCrawl import: redirect origins stored without a leading slash, and post types and taxonomies with no sitemap flag included
+FIX X profile URL accepted in the X Username field, and no false noindex warning when blog_public is cached as an integer
+FIX Cookie banner: styles kept out of WP Rocket's Remove Unused CSS, full-width bar centered, and the separator between cookie categories restored
+FIX Fatal error when another plugin's plugin_action_links filter returns a non-array
+FIX Schemas: Article and Video publisher use the Knowledge Graph organization type, author schemas no longer publish the Gravatar placeholder, the login or the Gravatar hash, and invalid Recipe durations are omitted (PRO)
+FIX Product schema: sale price only while the sale runs, free shipping only when the product reaches its minimum amount, and Price left on None when chosen (PRO)
+FIX Redirections: regex origins keep named groups and lookbehinds, Yoast Premium CSV regex redirects imported as regex, URLs with & or quotes from the 404 log redirect correctly, and exports keep quotes, plus signs and backslashes (PRO)
+FIX Site Audit: batches keep running with DISABLE_WP_CRON, ignored issues counted once, noindex reported only when the post is set to noindex, and the real error shown when a page cannot be fetched (PRO)
+FIX Breadcrumbs skip a parent that no longer exists (PRO)
+FIX Search Console: the import says what failed, and the columns and AI bulk actions show on every post type (PRO)
+FIX Internal linking: custom fields of existing, imported and programmatically updated posts are indexed (PRO)
+FIX AI Assistant: generated alt text is saved, and the WordPress AI alt text button is hidden when SEOPress AI can generate it (PRO)
 
 <a href="https://www.seopress.org/changelog/" target="_blank">View our complete changelog</a>
 <a href="https://www.seopress.org/support/guides/how-to-downgrade-seopress-pro-to-a-previous-version/" target="_blank">Need to downgrade/rollback?</a>

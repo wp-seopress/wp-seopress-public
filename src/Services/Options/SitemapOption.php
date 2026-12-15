@@ -77,6 +77,75 @@ class SitemapOption {
 	}
 
 	/**
+	 * The post type or taxonomy names the settings screen offers.
+	 *
+	 * The screen builds both lists from `WordPressData` (see
+	 * `Actions\Admin\ModuleSettings::getSitemapPostTypes()`), so the sitemap
+	 * asks the same service instead of re-deriving the rule. Repeating
+	 * `is_post_type_viewable()` here would diverge in both directions: a
+	 * `public => false, publicly_queryable => true` type is viewable yet absent
+	 * from the screen, and a type added back through the `seopress_post_types`
+	 * or `seopress_get_taxonomies_list` filters is on the screen yet would be
+	 * dropped from the sitemap. Either way the user sees a ticked box that does
+	 * not match what `/sitemaps.xml` serves.
+	 *
+	 * Not cached, although a single sitemap render asks six times between the
+	 * index template, the per-type routes and PRO: both getters read registries
+	 * that are already in memory and run no query, measured at 0.02 ms for the
+	 * six calls on a site with 24 post types and 16 taxonomies. A cache would
+	 * only add a way to serve a list built before a late registration or a late
+	 * filter.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param string $kind `post_types` or `taxonomies`.
+	 *
+	 * @return array List of names, empty when the service is unavailable.
+	 */
+	protected function getOfferedNames( $kind ) { // phpcs:ignore -- matches the camelCase used across this service.
+		$data = seopress_get_service( 'WordPressData' );
+
+		if ( null === $data ) {
+			return array();
+		}
+
+		$offered = 'taxonomies' === $kind ? $data->getTaxonomies() : $data->getSitemapPostTypes();
+
+		return array_keys( (array) $offered );
+	}
+
+	/**
+	 * Drop the entries the settings screen does not offer.
+	 *
+	 * An empty offered list means the service answered nothing, which on a real
+	 * install cannot happen (`post` and `page` are always there). Treating it as
+	 * "nothing is allowed" would empty the whole sitemap on a broken request, so
+	 * the stored list is returned untouched instead.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array  $list The stored include list.
+	 * @param string $kind `post_types` or `taxonomies`.
+	 *
+	 * @return array
+	 */
+	protected function keepOfferedOnly( $list, $kind ) { // phpcs:ignore -- matches the camelCase used across this service.
+		$offered = $this->getOfferedNames( $kind );
+
+		if ( empty( $offered ) ) {
+			return $list;
+		}
+
+		foreach ( array_keys( $list ) as $name ) {
+			if ( ! in_array( $name, $offered, true ) ) {
+				unset( $list[ $name ] );
+			}
+		}
+
+		return $list;
+	}
+
+	/**
 	 * The getPostTypesList function.
 	 *
 	 * @since 4.3.0
@@ -90,35 +159,30 @@ class SitemapOption {
 		// Insights rankings/backlinks) are non-public storage: never expose them
 		// in a sitemap, even if a hand-edited or imported option flags them as
 		// included. The settings UI never offers them, so such an entry can only
-		// come from outside the UI.
+		// come from outside the UI. Kept as its own pass because it also applies
+		// before `init`, when the offered list is not available yet.
 		if ( is_array( $post_types ) ) {
 			foreach ( self::INTERNAL_POST_TYPES as $internal_post_type ) {
 				unset( $post_types[ $internal_post_type ] );
 			}
 
 			// Unticking a post type only clears its `include` flag, so the key
-			// survives forever — including after the plugin that registered the
-			// post type is uninstalled. Its posts stay in the database, and
-			// WP_Query happily returns them because it filters on the
-			// `post_type` column without checking that anything registered it.
-			// The HTML sitemap then listed those orphans with permalinks that
-			// 404, since the rewrite rules are gone too.
-			//
-			// Two callers already guarded against this on their own
-			// (Actions\Sitemap\Render and the XML index template); four others,
-			// here and in PRO, did not. Filtering once here is what stops the
-			// next caller repeating it.
+			// survives forever, including after the plugin that registered the
+			// post type is uninstalled or switched it to `public => false`. Its
+			// posts stay in the database, and WP_Query happily returns them
+			// because it filters on the `post_type` column without checking that
+			// anything registered it. The sitemap then listed a post type the
+			// settings screen no longer shows, so the user could not untick it,
+			// with permalinks that 404 (issues #1948 and #2307). The stored entry
+			// is left alone, so the post type is back as soon as it is offered
+			// again.
 			//
 			// Only once `init` has run: post types are registered on that hook,
 			// so filtering before it would drop every custom post type from a
 			// caller that asked early, which is a far worse failure than the one
 			// being fixed.
 			if ( did_action( 'init' ) ) {
-				foreach ( array_keys( $post_types ) as $post_type ) {
-					if ( ! post_type_exists( $post_type ) ) {
-						unset( $post_types[ $post_type ] );
-					}
-				}
+				$post_types = $this->keepOfferedOnly( $post_types, 'post_types' );
 			}
 		}
 
@@ -133,9 +197,17 @@ class SitemapOption {
 	 * @return string|null
 	 */
 	public function getTaxonomiesList() { // phpcs:ignore -- TODO: check if method is outside this class before renaming.
-		return $this->normalizeIncludeList(
-			$this->searchOptionByKey( 'seopress_xml_sitemap_taxonomies_list' )
-		);
+		$taxonomies = $this->searchOptionByKey( 'seopress_xml_sitemap_taxonomies_list' );
+
+		// Same rule, and the same source of truth, as getPostTypesList(): a
+		// taxonomy that is gone, or that the settings screen stopped offering
+		// after it was ticked, must leave the sitemaps since the user can no
+		// longer untick it (issue #2307).
+		if ( is_array( $taxonomies ) && did_action( 'init' ) ) {
+			$taxonomies = $this->keepOfferedOnly( $taxonomies, 'taxonomies' );
+		}
+
+		return $this->normalizeIncludeList( $taxonomies );
 	}
 
 	/**

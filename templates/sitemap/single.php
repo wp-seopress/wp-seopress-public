@@ -34,7 +34,7 @@ $home_url = home_url() . '/';
 
 $home_url = apply_filters( 'seopress_sitemaps_home_url', $home_url );
 echo '<?xml version="1.0" encoding="UTF-8"?>';
-printf( '<?xml-stylesheet type="text/xsl" href="%s"?>', esc_url( $home_url . 'sitemaps_xsl.xsl' ) );
+echo seopress_sitemaps_stylesheet_pi( 'post_type' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Processing instruction, its type and href escaped when built.
 
 $urlset = '<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">';
 
@@ -57,7 +57,8 @@ if ( get_post_type_archive_link( $path ) && 0 === $offset ) {
 		 * `product` is the WooCommerce shop page. Both are ordinary pages whose
 		 * per-page noindex checkbox promises an exclusion from the XML and HTML
 		 * sitemaps, while the setting checked above is the global "noindex" of
-		 * the post type and never looks at them.
+		 * the post type and never looks at them. The Posts page is also left
+		 * out while it is not published.
 		 *
 		 * @param string   $link    Archive URL.
 		 * @param int|null $page_id Page behind that URL when the caller already
@@ -77,7 +78,21 @@ if ( get_post_type_archive_link( $path ) && 0 === $offset ) {
 				return;
 			}
 
-			$archive_links[] = htmlspecialchars( urldecode( user_trailingslashit( $link ) ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 );
+			// The posts index of a static front page only has the address of the
+			// Posts page, a `?page_id=` URL while that page is not published.
+			// WooCommerce serves the shop archive on its own rewrite rule whatever
+			// the status of the shop page, so `product` keeps its link.
+			if ( 'post' === $path && seopress_sitemap_is_page_unpublished( $page_id ) ) {
+				return;
+			}
+
+			// The archive of a post type without rewrite is a query-string URL,
+			// where a trailing slash would end up in the parameter value.
+			if ( false === strpos( $link, '?' ) ) {
+				$link = user_trailingslashit( $link );
+			}
+
+			$archive_links[] = htmlspecialchars( seopress_sitemap_xml_clean( urldecode( $link ) ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 );
 		};
 
 		// WPML Workaround.
@@ -271,6 +286,9 @@ if ( defined( 'POLYLANG_VERSION' ) && function_exists( 'PLL' ) && isset( PLL()->
 	}
 }
 
+// A noindex post type only lists the posts set to index.
+$args = \SEOPress\Helpers\NoIndexPostTypes::restrict_query( $args, $path );
+
 $args = apply_filters( 'seopress_sitemaps_single_query', $args, $path );
 
 $postslist = get_posts( $args );
@@ -310,6 +328,14 @@ if ( ! function_exists( 'seopress_sitemaps_primary_cat_hook' ) ) {
 			return $cats_0;
 		}
 	}
+}
+
+// Galleries that keep their images in block attributes (Kadence Advanced
+// Gallery), read once for the whole page so their attachments load a chunk at
+// a time instead of one by one. See #2353.
+$seopress_gallery_images = null;
+if ( '1' === seopress_get_service( 'SitemapOption' )->imageIsEnable() ) {
+	$seopress_gallery_images = new \SEOPress\Helpers\SitemapGalleryImages( $postslist );
 }
 
 foreach ( $postslist as $post ) {
@@ -352,7 +378,7 @@ foreach ( $postslist as $post ) {
 
 	// array with all the information needed for a sitemap url.
 	$seopress_url = array(
-		'loc'    => htmlspecialchars( urldecode( get_permalink( $post ) ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ),
+		'loc'    => htmlspecialchars( seopress_sitemap_xml_clean( urldecode( get_permalink( $post ) ) ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ),
 		'mod'    => $seopress_mod,
 		'images' => array(),
 	);
@@ -364,8 +390,8 @@ foreach ( $postslist as $post ) {
 
 		// XML Image Sitemaps.
 		if ( '1' === seopress_get_service( 'SitemapOption' )->imageIsEnable() ) {
-			// noimageindex?
-			if ( 'yes' !== get_post_meta( $post, '_seopress_robots_imageindex', true ) ) {
+			// noimageindex? By ID: get_post_meta() returns false for a WP_Post object. See #2366.
+			if ( 'yes' !== get_post_meta( $post->ID, '_seopress_robots_imageindex', true ) ) {
 				// Standard images.
 				$post_content    = '';
 				$dom             = new domDocument();
@@ -431,7 +457,7 @@ foreach ( $postslist as $post ) {
 										}
 
 										// cleaning url.
-										$url = htmlspecialchars( urldecode( esc_attr( wp_filter_nohtml_kses( $url ) ) ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 );
+										$url = htmlspecialchars( seopress_sitemap_xml_clean( urldecode( esc_attr( wp_filter_nohtml_kses( $url ) ) ) ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 );
 
 										// remove query strings.
 										$parse_url = wp_parse_url( $url );
@@ -491,6 +517,23 @@ foreach ( $postslist as $post ) {
 					}
 				}
 
+				// Gallery blocks rendered on the server (Kadence Advanced Gallery):
+				// their images are in the block attributes, not in the content.
+				// Listed last, without the images this post already lists. See #2353.
+				if ( null !== $seopress_gallery_images ) {
+					foreach ( $seopress_gallery_images->get_image_urls( $post->ID, wp_list_pluck( $seopress_url['images'], 'src' ) ) as $gallery_image_url ) {
+						$seopress_image_loc = '<![CDATA[' . esc_attr( wp_filter_nohtml_kses( $gallery_image_url ) ) . ']]>';
+
+						$seopress_url['images'][] = array(
+							'src' => $seopress_image_loc,
+						);
+
+						$sitemap_data .= sprintf( "\n<image:image>\n<image:loc>%s</image:loc>", $seopress_image_loc );
+
+						$sitemap_data .= "\n</image:image>";
+					}
+				}
+
 				$sitemap_data = apply_filters( 'seopress_sitemaps_single_img', $sitemap_data, $post );
 			}
 		}
@@ -499,6 +542,11 @@ foreach ( $postslist as $post ) {
 
 	echo apply_filters( 'seopress_sitemaps_url', $sitemap_data, $seopress_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered markup, third parties are expected to return HTML.
 }
+
+if ( null !== $seopress_gallery_images ) {
+	$seopress_gallery_images->release();
+}
+
 wp_reset_postdata();
 ?>
 </urlset>

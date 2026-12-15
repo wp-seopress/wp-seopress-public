@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Sitemaps Settings
  */
-class SitemapsSettings implements ExecuteHooks {
+class SitemapsSettings implements ExecuteHooksRestApi {
 	/**
 	 * The Sitemaps Settings hooks.
 	 *
@@ -88,7 +88,7 @@ class SitemapsSettings implements ExecuteHooks {
 		}
 
 		// Sanitize using the same function as PHP form saves.
-		$sanitized_options = seopress_sanitize_options_fields( $new_options );
+		$sanitized_options = seopress_sanitize_options_fields( $new_options, 'seopress_xml_sitemap_option_name' );
 
 		// The screen rewrites only the entry the user toggled, so without this a
 		// save carries every other malformed entry straight back into the

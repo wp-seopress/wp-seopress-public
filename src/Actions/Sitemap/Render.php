@@ -202,6 +202,14 @@ class Render implements ExecuteHooksFrontend {
 			return;
 		}
 
+		// Paginated author sitemap (author-sitemap{n}.xml), past the post types
+		// and taxonomies so a CPT named "author" keeps its own sitemap.
+		if ( 'author' === $cpt && '1' === seopress_get_service( 'SitemapOption' )->authorIsEnable()
+			&& absint( get_query_var( 'seopress_paged' ) ) <= \SEOPress\Helpers\SitemapAuthors::get_page_count() ) {
+			$this->render_template( 'template-xml-sitemaps-author.php' );
+			return;
+		}
+
 		// Not found - return 404.
 		global $wp_query;
 		$wp_query->set_404();
@@ -242,7 +250,7 @@ class Render implements ExecuteHooksFrontend {
 		);
 
 		if ( in_array( $last_part, $redirect_paths, true ) ) {
-			wp_safe_redirect( get_home_url() . '/sitemaps.xml', 301 );
+			wp_safe_redirect( home_url( '/sitemaps.xml' ), 301 );
 			exit();
 		}
 	}

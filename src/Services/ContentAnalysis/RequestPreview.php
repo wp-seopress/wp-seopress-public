@@ -20,6 +20,42 @@ class RequestPreview {
 	const LOOPBACK_NONE = 'none';
 
 	/**
+	 * The pass of a local origin tried before the public URL, because the
+	 * seopress_real_preview_force_loopback filter asked for it.
+	 *
+	 * @var string
+	 */
+	const LOOPBACK_PASS_FORCED = 'forced';
+
+	/**
+	 * The pass of a local origin tried after the public URL was blocked or
+	 * failed.
+	 *
+	 * @var string
+	 */
+	const LOOPBACK_PASS_FALLBACK = 'fallback';
+
+	/**
+	 * The local origins tried by the last requestPreview() call and why each
+	 * was refused. Returned with an `unreachable` result so the caller can say
+	 * what was tried, not only that the page could not be fetched. The same IP
+	 * is listed twice when both passes tried it: `pass` tells them apart.
+	 *
+	 * @var array
+	 */
+	private $loopback_attempts = array();
+
+	/**
+	 * Whether the last requestPreview() call tried no local origin at all
+	 * because none of them answered a few minutes earlier. False when the forced
+	 * pass tried some, even if the fallback pass was then skipped: the attempts
+	 * already say what was tried.
+	 *
+	 * @var bool
+	 */
+	private $loopback_skipped = false;
+
+	/**
 	 * The getLinkRequest function.
 	 *
 	 * @param int    $id The id.
@@ -161,10 +197,20 @@ class RequestPreview {
 		try {
 			$response = $this->requestPreview( $link, $args, $is_self, $id, $taxname );
 
+			// Keep the transport error (cURL timeout, SSL, DNS, a WP_Error
+			// returned by a pre_http_request filter...) and the local origins
+			// that were tried: "unreachable" alone gives the site owner and
+			// their host nothing to look for.
 			if ( is_wp_error( $response ) ) {
 				return array(
-					'success' => false,
-					'code'    => 'unreachable',
+					'success'    => false,
+					'code'       => 'unreachable',
+					'error_code' => (string) $response->get_error_code(),
+					'error'      => (string) $response->get_error_message(),
+					'loopback'   => array(
+						'attempts' => $this->loopback_attempts,
+						'skipped'  => $this->loopback_skipped,
+					),
 				);
 			}
 
@@ -192,10 +238,16 @@ class RequestPreview {
 			// Still blocked after the loop-back attempts (no local origin
 			// reachable): surface an explicit message rather than analyzing a
 			// challenge interstitial or an error page as if it were the post.
+			// The real status and the matched challenge signature are kept so
+			// the message says what blocked the request: a 200 carrying a
+			// challenge script is not a 403, and users look for one in their
+			// CDN logs.
 			if ( $this->looksBlocked( $response ) ) {
 				return array(
 					'success' => false,
 					'code'    => 'blocked',
+					'status'  => $code_response,
+					'marker'  => $this->isBlockedStatus( $code_response ) ? '' : $this->findChallengeMarker( wp_remote_retrieve_body( $response ) ),
 				);
 			}
 
@@ -236,11 +288,17 @@ class RequestPreview {
 	 * message: the editor shows it in place of the title, and an empty string
 	 * would leave a blank title field and preview.
 	 *
-	 * @param int|string $code The `code` returned by getDomById().
+	 * @param int|string $code   The `code` returned by getDomById().
+	 * @param array      $result Optional. The whole getDomById() result, whose
+	 *                           `status` and `marker` keys detail a `blocked` code.
 	 *
 	 * @return string
 	 */
-	public function getFailureMessage( $code ) {
+	public function getFailureMessage( $code, $result = array() ) {
+		if ( 'blocked' === $code ) {
+			return $this->getBlockedMessage( is_array( $result ) ? $result : array() );
+		}
+
 		switch ( $code ) {
 			case 404:
 				return __( 'To get your Google snippet preview, publish your post!', 'wp-seopress' );
@@ -248,8 +306,6 @@ class RequestPreview {
 				return __( 'Your site is protected by an authentication.', 'wp-seopress' );
 			case 'redirected':
 				return __( 'This URL redirects outside your site. Turn off the redirect to get the Google preview and content analysis.', 'wp-seopress' );
-			case 'blocked':
-				return __( 'Content analysis was blocked (HTTP 403/503). A CDN, firewall or security plugin is preventing your server from loading the preview.', 'wp-seopress' );
 			case 'unreachable':
 				return __( 'Your site could not be reached for content analysis. Please check your server, DNS or firewall configuration.', 'wp-seopress' );
 			case 'http_error':
@@ -259,6 +315,38 @@ class RequestPreview {
 			default:
 				return __( 'Your page could not be loaded to build the Google preview and content analysis. Please try again.', 'wp-seopress' );
 		}
+	}
+
+	/**
+	 * The message for a `blocked` getDomById() result, with the HTTP status the
+	 * server received and, for a 200, the challenge signature found in the page.
+	 *
+	 * @param array $result The getDomById() result.
+	 *
+	 * @return string
+	 */
+	private function getBlockedMessage( $result ) {
+		$status = isset( $result['status'] ) ? (int) $result['status'] : 0;
+		$marker = isset( $result['marker'] ) ? (string) $result['marker'] : '';
+
+		if ( '' !== $marker ) {
+			return sprintf(
+				/* translators: 1: HTTP status code, such as 200. 2: the text found in the page, such as challenge-platform. */
+				__( 'Content analysis was blocked: your server loaded the preview with HTTP %1$d, but the page looks like a CDN or firewall challenge rather than your content ("%2$s" found in the page). A CDN, firewall or security plugin may be preventing your server from loading the preview.', 'wp-seopress' ),
+				$status,
+				$marker
+			);
+		}
+
+		if ( $status > 0 ) {
+			return sprintf(
+				/* translators: %d: HTTP status code, such as 403, 429 or 522. */
+				__( 'Content analysis was blocked (HTTP %d). A CDN, firewall or security plugin is preventing your server from loading the preview.', 'wp-seopress' ),
+				$status
+			);
+		}
+
+		return __( 'Content analysis was blocked. A CDN, firewall or security plugin is preventing your server from loading the preview.', 'wp-seopress' );
 	}
 
 	/**
@@ -287,6 +375,9 @@ class RequestPreview {
 	 * @return array|\WP_Error
 	 */
 	private function requestPreview( $link, $args, $is_self, $id, $taxname = null ) {
+		$this->loopback_attempts = array();
+		$this->loopback_skipped  = false;
+
 		/**
 		 * Force the preview fetch through a local origin (loop-back / internal
 		 * IP) for the PRIMARY request, instead of only as a fallback when the
@@ -314,6 +405,8 @@ class RequestPreview {
 				if ( ! $this->looksBlocked( $loopback ) && $this->bodyMatchesPost( $loopback, $id, $taxname ) ) {
 					return $loopback;
 				}
+
+				$this->loopback_attempts[] = $this->describeLoopbackAttempt( $ip, $loopback, self::LOOPBACK_PASS_FORCED );
 			}
 			// No local origin served this post: fall through to the public URL
 			// so a misconfigured filter degrades to today's behavior instead of
@@ -333,6 +426,7 @@ class RequestPreview {
 		// no local origin is reachable, don't re-probe — just surface the block.
 		$transient = 'seopress_content_analysis_loopback';
 		if ( self::LOOPBACK_NONE === get_transient( $transient ) ) {
+			$this->loopback_skipped = empty( $this->loopback_attempts );
 			return $response;
 		}
 
@@ -345,6 +439,8 @@ class RequestPreview {
 			if ( ! $this->looksBlocked( $loopback ) && $this->bodyMatchesPost( $loopback, $id, $taxname ) ) {
 				return $loopback;
 			}
+
+			$this->loopback_attempts[] = $this->describeLoopbackAttempt( $ip, $loopback, self::LOOPBACK_PASS_FALLBACK );
 		}
 
 		// No local origin served this post: remember briefly so we don't probe
@@ -888,6 +984,43 @@ class RequestPreview {
 	}
 
 	/**
+	 * Why a local origin response was not used.
+	 *
+	 * `reason` is `error` for a transport error, `blocked` for a block status
+	 * or a challenge page, and `mismatch` for a page that is not this post (a
+	 * wrong vhost, an error page...). `pass` is `forced` or `fallback`.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param string          $ip       The local IP that was called.
+	 * @param array|\WP_Error $response Its response.
+	 * @param string          $pass     One of the LOOPBACK_PASS_* constants.
+	 *
+	 * @return array{ip:string,pass:string,reason:string,status:int,error_code:string,error:string}
+	 */
+	private function describeLoopbackAttempt( $ip, $response, $pass ) {
+		if ( is_wp_error( $response ) ) {
+			return array(
+				'ip'         => (string) $ip,
+				'pass'       => $pass,
+				'reason'     => 'error',
+				'status'     => 0,
+				'error_code' => (string) $response->get_error_code(),
+				'error'      => (string) $response->get_error_message(),
+			);
+		}
+
+		return array(
+			'ip'         => (string) $ip,
+			'pass'       => $pass,
+			'reason'     => $this->looksBlocked( $response ) ? 'blocked' : 'mismatch',
+			'status'     => (int) wp_remote_retrieve_response_code( $response ),
+			'error_code' => '',
+			'error'      => '',
+		);
+	}
+
+	/**
 	 * Whether the response looks blocked by a CDN/WAF (so it is worth
 	 * retrying through the loop-back).
 	 *
@@ -908,22 +1041,23 @@ class RequestPreview {
 			return true;
 		}
 
-		return $this->looksLikeChallenge( wp_remote_retrieve_body( $response ) );
+		return '' !== $this->findChallengeMarker( wp_remote_retrieve_body( $response ) );
 	}
 
 	/**
-	 * Whether a 200 body is actually a CDN/WAF JS-challenge interstitial
-	 * (Cloudflare "Under Attack" / Bot Fight Mode, Sucuri...) instead of the
-	 * rendered page. Only the head of the document is scanned: these pages are
-	 * tiny, so this avoids walking a full-size legitimate response.
+	 * The challenge signature found in a 200 body that is actually a CDN/WAF
+	 * JS-challenge interstitial (Cloudflare "Under Attack" / Bot Fight Mode,
+	 * Sucuri...) instead of the rendered page. Only the head of the document
+	 * is scanned: these pages are tiny, so this avoids walking a full-size
+	 * legitimate response.
 	 *
 	 * @param string $body The response body.
 	 *
-	 * @return bool
+	 * @return string The matched signature, or an empty string when none matched.
 	 */
-	private function looksLikeChallenge( $body ) {
+	private function findChallengeMarker( $body ) {
 		if ( empty( $body ) ) {
-			return false;
+			return '';
 		}
 
 		$head = substr( $body, 0, 8000 );
@@ -939,12 +1073,23 @@ class RequestPreview {
 		);
 
 		foreach ( $signatures as $signature ) {
-			if ( false !== stripos( $head, $signature ) ) {
-				return true;
+			if ( 'challenge-platform' === $signature ) {
+				// Cloudflare JavaScript Detections and Bot Fight Mode add
+				// /cdn-cgi/challenge-platform/scripts/jsd/main.js (or
+				// /cdn-cgi/challenge-platform/h/<x>/scripts/jsd/...) to the
+				// normal pages they let through. That script alone is the
+				// page, not a challenge.
+				$found = 1 === preg_match( '#challenge-platform(?!(?:/h/[a-z0-9]+)?/scripts/jsd/)#i', $head );
+			} else {
+				$found = false !== stripos( $head, $signature );
+			}
+
+			if ( $found ) {
+				return $signature;
 			}
 		}
 
-		return false;
+		return '';
 	}
 
 	/**

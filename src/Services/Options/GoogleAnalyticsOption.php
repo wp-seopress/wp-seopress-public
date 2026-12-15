@@ -317,6 +317,34 @@ class GoogleAnalyticsOption {
 	}
 
 	/**
+	 * Whether the site declares it runs no advertising.
+	 *
+	 * Off unless it was turned on: a site that never saved the setting keeps
+	 * the Advertising category.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return bool
+	 */
+	public function is_advertising_disabled() {
+		return '1' === $this->searchOptionByKey( 'seopress_google_analytics_cb_no_advertising' );
+	}
+
+	/**
+	 * Whether the cookie banner holds back third-party embeds until consent.
+	 *
+	 * Off unless it was turned on: a site that never saved the setting keeps
+	 * its YouTube, Vimeo and Google Maps embeds loading as before.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return bool
+	 */
+	public function is_embed_consent_enabled() {
+		return '1' === $this->searchOptionByKey( 'seopress_google_analytics_cb_embeds' );
+	}
+
+	/**
 	 * Ads
 	 *
 	 * @since 5.8.0

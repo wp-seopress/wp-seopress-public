@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksBackend;
 
 /**
  * Enqueue the React-powered SEOPress admin header on every SEOPress page.
@@ -18,7 +18,7 @@ use SEOPress\Core\Hooks\ExecuteHooks;
  *
  * @since 9.9.0
  */
-class ModuleAdminHeader implements ExecuteHooks {
+class ModuleAdminHeader implements ExecuteHooksBackend {
 
 	/**
 	 * Register hooks.
@@ -122,15 +122,26 @@ class ModuleAdminHeader implements ExecuteHooks {
 	/**
 	 * Build the breadcrumb payload — "SEO / <page title>".
 	 *
+	 * The root links to the dashboard only for a user who may open it. A role
+	 * granted one feature (redirections, broken links) through
+	 * `seopress_capability` reaches these screens without that right, and a
+	 * link to "Sorry, you are not allowed to access this page" is worse than
+	 * no link.
+	 *
+	 * Public so the payload can be read in a test without going through
+	 * wp_localize_script().
+	 *
 	 * @param string $page Current page slug.
 	 * @return array
 	 */
-	private function getBreadcrumb( $page ) {
+	public function getBreadcrumb( $page ) {
 		$page_title = get_admin_page_title();
 
 		return array(
 			'rootLabel'   => __( 'SEO', 'wp-seopress' ),
-			'rootUrl'     => admin_url( 'admin.php?page=seopress-option' ),
+			'rootUrl'     => current_user_can( seopress_capability( 'manage_options', 'menu' ) )
+				? admin_url( 'admin.php?page=seopress-option' )
+				: '',
 			'currentPage' => is_string( $page_title ) ? $page_title : '',
 		);
 	}
@@ -297,9 +308,23 @@ class ModuleAdminHeader implements ExecuteHooks {
 	 * React. The React panel injects the strings through
 	 * dangerouslySetInnerHTML.
 	 *
-	 * @return array
+	 * Null for a user who may not open the dashboard, and the header then
+	 * drops the Notifications button. A role granted one feature (redirections,
+	 * broken links) through `seopress_capability` reaches the screens that
+	 * carry the header, but the "hide" requests of the panel are refused for
+	 * it (seopress_hide_notices()) and its links lead to settings screens it
+	 * cannot open.
+	 *
+	 * Public so the payload can be read in a test without going through
+	 * wp_localize_script().
+	 *
+	 * @return array|null
 	 */
-	private function getNotificationsPayload() {
+	public function getNotificationsPayload() {
+		if ( ! current_user_can( seopress_capability( 'manage_options', 'dashboard' ) ) ) {
+			return null;
+		}
+
 		$service = seopress_get_service( 'Notifications' );
 
 		$severity = $service->getSeverityNotification( 'all' );

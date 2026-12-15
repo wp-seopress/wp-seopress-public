@@ -1231,6 +1231,15 @@ class McpOauth implements ExecuteHooks {
 			);
 		}
 
+		// The account may have lost its access between the consent and now.
+		if ( ! McpExposure::user_can_use_a_tool( $user_id ) ) {
+			return self::oauth_error(
+				'invalid_grant',
+				__( 'The WordPress account this authorization was granted by cannot use any of the tools this server serves.', 'wp-seopress' ),
+				400
+			);
+		}
+
 		// The scope travels on the authorization code, because it is the choice
 		// the person made on the consent screen and nothing the client sends
 		// may widen it afterwards.
@@ -1320,6 +1329,18 @@ class McpOauth implements ExecuteHooks {
 			return self::oauth_error(
 				'invalid_grant',
 				__( 'The WordPress account this token belongs to no longer exists.', 'wp-seopress' ),
+				400
+			);
+		}
+
+		// An account that lost its access keeps nothing to refresh: the
+		// connection goes, and with it the client slot it held.
+		if ( ! McpExposure::user_can_use_a_tool( $found['user_id'] ) ) {
+			McpOauthStore::revoke_connection( $found['user_id'], $record['uuid'] );
+
+			return self::oauth_error(
+				'invalid_grant',
+				__( 'The WordPress account this token belongs to can no longer use any of the tools this server serves. Connect again with an account that can.', 'wp-seopress' ),
 				400
 			);
 		}

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksBackend;
 use SEOPress\Helpers\WhiteLabel;
 
 /**
@@ -19,7 +19,7 @@ use SEOPress\Helpers\WhiteLabel;
  *
  * @since 9.9.0
  */
-class ModuleDashboard implements ExecuteHooks {
+class ModuleDashboard implements ExecuteHooksBackend {
 
 	/**
 	 * Page slug for the main SEOPress dashboard.
@@ -200,7 +200,7 @@ class ModuleDashboard implements ExecuteHooks {
 				),
 				'ctaLabel' => __( 'Start Setup Wizard', 'wp-seopress' ),
 				'ctaUrl'   => $wizard_url,
-				'helper'   => __( 'Takes only 2 minutes', 'wp-seopress' ),
+				'helper'   => __( 'Takes about 3 minutes', 'wp-seopress' ),
 			);
 		}
 

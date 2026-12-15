@@ -243,7 +243,9 @@ class SchemaGraph {
 			return '';
 		}
 
-		$html = '<script id="seopress-schema-graph" type="application/ld+json">' . $encoded . '</script>' . "\n";
+		// `type` first: some translation plugins (Weglot) only find JSON-LD
+		// whose tag opens with `<script type=`.
+		$html = '<script type="application/ld+json" id="seopress-schema-graph">' . $encoded . '</script>' . "\n";
 
 		/**
 		 * Filter the whole graph block.

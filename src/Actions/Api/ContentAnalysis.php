@@ -6,14 +6,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 use SEOPress\Helpers\ContentAnalysis as ContentAnalysisHelper;
 use SEOPress\ManualHooks\ApiHeader;
 
 /**
  * Content Analysis
  */
-class ContentAnalysis implements ExecuteHooks {
+class ContentAnalysis implements ExecuteHooksRestApi {
 
 	/**
 	 * Default number of content-analysis requests allowed per minute and
@@ -155,7 +155,9 @@ class ContentAnalysis implements ExecuteHooks {
 				'permission_callback' => function ( $request ) {
 					$post_id = (int) $request->get_param( 'post_id' );
 					if ( $post_id > 0 ) {
-						return current_user_can( 'edit_post', $post_id );
+						// With a post_id the analysis is stored for the post and
+						// its score returned: same rule as the per-post routes.
+						return seopress_metabox_can_read_post( $post_id, array( 'CONTENT_ANALYSIS' ) );
 					}
 					return current_user_can( 'edit_posts' );
 				},
@@ -270,7 +272,7 @@ class ContentAnalysis implements ExecuteHooks {
 			if ( ! $dom_result['success'] ) {
 				return new \WP_REST_Response(
 					array(
-						'title'     => $request_preview->getFailureMessage( $dom_result['code'] ),
+						'title'     => $request_preview->getFailureMessage( $dom_result['code'], $dom_result ),
 						'meta_desc' => '...',
 					)
 				);

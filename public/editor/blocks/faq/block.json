@@ -17,6 +17,7 @@
   ],
   "supports": {
     "html": false,
+    "inserter": false,
     "color": {
       "background": true,
       "gradients": true,

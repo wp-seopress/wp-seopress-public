@@ -100,10 +100,15 @@ class HTMLSitemapService {
 			}
 
 			if ( ! empty( $atts['cpt'] ) ) {
-				unset( $post_types_list );
-				$cpt = explode( ',', $atts['cpt'] );
-				foreach ( $cpt as $value ) {
-					$post_types_list[ $value ] = array( 'include' => '1' );
+				// The attribute comes from post content, so any author picks
+				// the post types. Only those a visitor may browse are listed:
+				// a non-public type such as WooCommerce coupons (whose titles
+				// are the codes) must not be printed on a page.
+				$post_types_list = array();
+				foreach ( array_map( 'trim', explode( ',', (string) $atts['cpt'] ) ) as $value ) {
+					if ( '' !== $value && post_type_exists( $value ) && is_post_type_viewable( $value ) ) {
+						$post_types_list[ $value ] = array( 'include' => '1' );
+					}
 				}
 			}
 
@@ -139,16 +144,20 @@ class HTMLSitemapService {
 					$html .= '<div class="sp-wrap-cpt">';
 				}
 
-				$obj = get_post_type_object( $cpt_key );
+				$obj     = get_post_type_object( $cpt_key );
+				$heading = strlen( $html );
+				$archive = '';
 				if ( $obj ) {
 					$cpt_name = apply_filters( 'seopress_sitemaps_html_cpt_name', $obj->labels->name, $obj->name );
 					$html    .= '<h2 class="sp-cpt-name">' . $cpt_name . '</h2>';
 
 					// Add archive link if post type has archives enabled.
 					if ( $this->hasPostTypeArchive( $cpt_key ) ) {
-						$html .= $this->renderArchiveLink( $cpt_key, $obj );
+						$archive = $this->renderArchiveLink( $cpt_key, $obj );
+						$html   .= $archive;
 					}
 				}
+				$content = strlen( $html );
 
 				foreach ( $cpt_value as $_cpt_key => $_cpt_value ) {
 					if ( '1' === $_cpt_value ) {
@@ -172,6 +181,11 @@ class HTMLSitemapService {
 							$html .= $this->renderFlatSitemap( $cpt_key, $args );
 						}
 					}
+				}
+
+				// A noindex post type may have nothing to list: no heading alone.
+				if ( '' === $archive && strlen( $html ) === $content && \SEOPress\Helpers\NoIndexPostTypes::is_excluded( $cpt_key ) ) {
+					$html = substr( $html, 0, $heading );
 				}
 
 				if ( ! empty( $cpt_value ) ) {
@@ -272,7 +286,7 @@ class HTMLSitemapService {
 	 * @return array
 	 */
 	private function getQueryArgs( $cpt_key, $exclude_option, $order_option, $orderby_option ) { // phpcs:ignore -- TODO: check if method is outside this class before renaming.
-		return array(
+		$args = array(
 			'posts_per_page'   => 1000,
 			'order'            => $order_option,
 			'orderby'          => $orderby_option,
@@ -301,6 +315,9 @@ class HTMLSitemapService {
 			'no_found_rows'    => true,
 			'nopaging'         => true,
 		);
+
+		// A noindex post type only lists the posts set to index.
+		return \SEOPress\Helpers\NoIndexPostTypes::restrict_query( $args, $cpt_key );
 	}
 
 	/**

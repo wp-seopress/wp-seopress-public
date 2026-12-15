@@ -43,8 +43,10 @@ class DomAnalysis {
 				continue;
 			}
 
-			if ( preg_match_all( '@(?<![\w-])' . preg_quote( $kw, '@' ) . '(?![\w-])@is', $normalized_content, $matches ) ) {
-				$data[ $kw ][] = $matches[0];
+			$matches = ContentAnalysis::findKeyword( $kw, $normalized_content );
+
+			if ( ! empty( $matches ) ) {
+				$data[ $kw ][] = $matches;
 			}
 		}
 

@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Get Post
  */
-class GetPost implements ExecuteHooks {
+class GetPost implements ExecuteHooksRestApi {
 
 	/**
 	 * The Get Post hooks.

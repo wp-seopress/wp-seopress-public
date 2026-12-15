@@ -438,9 +438,12 @@ abstract class PrimaryTerm {
 			return $primary;
 		}
 
-		$terms = wp_get_post_terms( (int) $post_id, $taxonomy );
+		// get_the_terms() reads the object term cache WP_Query primes for the
+		// posts it loads; wp_get_post_terms() queries the database on every call.
+		// Both return the terms ordered by name.
+		$terms = get_the_terms( (int) $post_id, $taxonomy );
 
-		if ( is_wp_error( $terms ) || ! isset( $terms[0] ) || ! $terms[0] instanceof \WP_Term ) {
+		if ( ! is_array( $terms ) || ! isset( $terms[0] ) || ! $terms[0] instanceof \WP_Term ) {
 			return null;
 		}
 

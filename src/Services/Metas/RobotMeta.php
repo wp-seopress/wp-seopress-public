@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use SEOPress\Helpers\Metas\RobotIndex;
 use SEOPress\Helpers\Metas\RobotSettings;
 
 /**
@@ -72,6 +73,17 @@ class RobotMeta {
 		foreach ( $metas as $key => $value ) {
 			$name = $this->getKeyValue( $value['key'] );
 			if ( null === $name ) {
+				continue;
+			}
+
+			// Not a plain checkbox on a post, which may follow its post type.
+			if ( RobotIndex::META_KEY === $value['key'] ) {
+				if ( $use_default && 'get_post_meta' === $callback ) {
+					$data[ $name ] = RobotIndex::is_noindex( $id );
+				} else {
+					$result        = $callback( $id, $value['key'], true );
+					$data[ $name ] = ( $use_default && $value['use_default'] ) || true === $result || RobotIndex::NOINDEX === $result;
+				}
 				continue;
 			}
 

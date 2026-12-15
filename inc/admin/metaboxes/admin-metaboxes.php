@@ -398,11 +398,11 @@ function seopress_display_seo_metaboxe() {
 		$seopress_titles_desc  = get_post_meta( $post->ID, '_seopress_titles_desc', true );
 
 		$disabled['robots_index'] = '';
-		if ( seopress_get_service( 'TitleOption' )->getSingleCptNoIndex() || seopress_get_service( 'TitleOption' )->getTitleNoIndex() || true === post_password_required( $post->ID ) ) {
+		if ( \SEOPress\Helpers\Metas\RobotIndex::is_locked( $post->ID ) ) {
 			$seopress_robots_index    = 'yes';
 			$disabled['robots_index'] = 'disabled';
 		} else {
-			$seopress_robots_index = get_post_meta( $post->ID, '_seopress_robots_index', true );
+			$seopress_robots_index = \SEOPress\Helpers\Metas\RobotIndex::get_choice( $post->ID );
 		}
 
 		$disabled['robots_follow'] = '';
@@ -503,10 +503,15 @@ function seopress_display_seo_metaboxe() {
 				}
 			}
 			if ( in_array( 'advanced-tab', $seo_tabs, true ) ) {
-				if ( isset( $_POST['seopress_robots_index'] ) ) {
-					update_post_meta( $post_id, '_seopress_robots_index', 'yes' );
-				} else {
-					delete_post_meta( $post_id, '_seopress_robots_index' );
+				// A disabled field is not submitted: the choice made for this
+				// post stays, for when the site is no longer noindex.
+				if ( ! \SEOPress\Helpers\Metas\RobotIndex::is_locked( $post_id ) ) {
+					$seopress_robots_index = isset( $_POST['seopress_robots_index'] ) ? sanitize_text_field( wp_unslash( $_POST['seopress_robots_index'] ) ) : '';
+					if ( in_array( $seopress_robots_index, array( 'yes', 'index' ), true ) ) {
+						update_post_meta( $post_id, '_seopress_robots_index', $seopress_robots_index );
+					} else {
+						delete_post_meta( $post_id, '_seopress_robots_index' );
+					}
 				}
 				if ( isset( $_POST['seopress_robots_follow'] ) ) {
 					update_post_meta( $post_id, '_seopress_robots_follow', 'yes' );
@@ -728,11 +733,7 @@ function seopress_display_ca_metaboxe() {
 		$seopress_titles_title       = get_post_meta( $post->ID, '_seopress_titles_title', true );
 		$seopress_titles_desc        = get_post_meta( $post->ID, '_seopress_titles_desc', true );
 
-		if ( seopress_get_service( 'TitleOption' )->getSingleCptNoIndex() || seopress_get_service( 'TitleOption' )->getTitleNoIndex() || true === post_password_required( $post->ID ) ) {
-			$seopress_robots_index = 'yes';
-		} else {
-			$seopress_robots_index = get_post_meta( $post->ID, '_seopress_robots_index', true );
-		}
+		$seopress_robots_index = \SEOPress\Helpers\Metas\RobotIndex::is_noindex( $post->ID ) ? 'yes' : '';
 
 		if ( seopress_get_service( 'TitleOption' )->getSingleCptNoFollow() || seopress_get_service( 'TitleOption' )->getTitleNoFollow() ) {
 			$seopress_robots_follow = 'yes';

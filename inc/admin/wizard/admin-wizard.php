@@ -49,6 +49,13 @@ class SEOPRESS_Admin_Setup_Wizard {
 	public $plugin_slug = 'seopress-setup';
 
 	/**
+	 * Home title template the site step shows as the placeholder of its Site title field.
+	 *
+	 * @var string
+	 */
+	const DEFAULT_SITE_TITLE = '%%sitetitle%% %%sep%% %%tagline%%';
+
+	/**
 	 * Hook in tabs.
 	 */
 	public function __construct() {
@@ -477,6 +484,17 @@ class SEOPRESS_Admin_Setup_Wizard {
 	}
 
 	/**
+	 * Whether the site step shows a saved Home title as an empty field.
+	 *
+	 * @param string $site_title The saved Home title.
+	 * @return bool
+	 */
+	private static function is_hidden_site_title( $site_title ) {
+		return '' !== $site_title
+			&& ( self::DEFAULT_SITE_TITLE === $site_title || (string) get_bloginfo( 'name' ) === $site_title );
+	}
+
+	/**
 	 * Build the initial form values for the React wizard from the existing
 	 * SEOPress options.
 	 *
@@ -486,11 +504,11 @@ class SEOPRESS_Admin_Setup_Wizard {
 		$titles = get_option( 'seopress_titles_option_name' );
 		$social = get_option( 'seopress_social_option_name' );
 
-		$default_site_title = '%%sitetitle%% %%sep%% %%tagline%%';
+		$default_site_title = self::DEFAULT_SITE_TITLE;
 		$saved_site_title   = isset( $titles['seopress_titles_home_site_title'] ) ? (string) $titles['seopress_titles_home_site_title'] : '';
 		// Treat the built-in default template as "unset" so the input shows it as a
 		// placeholder rather than a pre-filled value.
-		if ( $saved_site_title === $default_site_title || $saved_site_title === (string) get_bloginfo( 'name' ) ) {
+		if ( self::is_hidden_site_title( $saved_site_title ) ) {
 			$saved_site_title = '';
 		}
 
@@ -728,8 +746,9 @@ class SEOPRESS_Admin_Setup_Wizard {
 		}
 
 		return array(
-			'PLUGINS'        => array_values( $out ),
-			'ACTIVE_PLUGINS' => array_values( array_unique( $active ) ),
+			'PLUGINS'         => array_values( $out ),
+			'ACTIVE_PLUGINS'  => array_values( array_unique( $active ) ),
+			'YOAST_REDIRECTS' => \SEOPress\Helpers\YoastRedirects::screen_data(),
 		);
 	}
 
@@ -794,8 +813,21 @@ class SEOPRESS_Admin_Setup_Wizard {
 		$seopress_social_option = get_option( 'seopress_social_option_name' );
 
 		// Titles.
+		$previous_site_title = isset( $seopress_titles_option['seopress_titles_home_site_title'] ) ? (string) $seopress_titles_option['seopress_titles_home_site_title'] : '';
+
 		$seopress_titles_option['seopress_titles_home_site_title']     = isset( $_POST['site_title'] ) ? sanitize_text_field( wp_unslash( $_POST['site_title'] ) ) : '';
 		$seopress_titles_option['seopress_titles_home_site_title_alt'] = isset( $_POST['alt_site_title'] ) ? sanitize_text_field( wp_unslash( $_POST['alt_site_title'] ) ) : '';
+
+		// The step shows an empty field when the saved Home title is the default
+		// template or the site name (get_react_initial_values()). An empty Home
+		// title prints neither of them, so leaving that field empty keeps the
+		// saved value instead of emptying it. An empty saved value (for example
+		// after a Yoast import) stays empty.
+		if ( '' === $seopress_titles_option['seopress_titles_home_site_title']
+			&& self::is_hidden_site_title( $previous_site_title )
+		) {
+			$seopress_titles_option['seopress_titles_home_site_title'] = $previous_site_title;
+		}
 
 		// Social.
 		$seopress_social_option['seopress_social_knowledge_type']   = isset( $_POST['knowledge_type'] ) ? esc_attr( wp_unslash( $_POST['knowledge_type'] ) ) : '';

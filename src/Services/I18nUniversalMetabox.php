@@ -42,11 +42,19 @@ class I18nUniversalMetabox {
 
 		return array(
 			'generic'        => array(
-				'pixels'                  => __( 'pixels', 'wp-seopress' ),
+				'pixels'                  => __( 'px', 'wp-seopress' ),
 				'save'                    => __( 'Save', 'wp-seopress' ),
 				'save_settings'           => __( 'Your settings have been saved.', 'wp-seopress' ),
 				'save_error'              => __( 'We could not save your settings. The REST API may be disabled or unreachable.', 'wp-seopress' ),
+				/* translators: %s: HTTP status code, e.g. 403. */
+				'save_error_status'       => __( 'We could not save your settings. The server answered with HTTP %s.', 'wp-seopress' ),
+				/* translators: 1: HTTP status code, e.g. 403. 2: error returned by WordPress, e.g. "Cookie check failed (rest_cookie_invalid_nonce)". */
+				'save_error_rest'         => __( 'We could not save your settings. The server answered with HTTP %1$s: %2$s', 'wp-seopress' ),
+				/* translators: %s: HTTP status code, e.g. 403. */
+				'save_error_blocked'      => __( 'We could not save your settings. The request was blocked before it reached WordPress (HTTP %s), for example by a firewall or a security rule on the server.', 'wp-seopress' ),
 				'yes'                     => __( 'Yes', 'wp-seopress' ),
+				'cancel'                  => __( 'Cancel', 'wp-seopress' ),
+				'confirm_remove_body'     => __( 'What was typed into it is lost. Nothing is removed until the post is saved.', 'wp-seopress' ),
 				'good'                    => __( 'Good', 'wp-seopress' ),
 				'expand'                  => __( 'Expand', 'wp-seopress' ),
 				'close'                   => __( 'Close', 'wp-seopress' ),
@@ -54,6 +62,11 @@ class I18nUniversalMetabox {
 				'twitter'                 => __( 'X', 'wp-seopress' ),
 				'maximum_limit'           => __( 'maximum limit', 'wp-seopress' ),
 				'choose_image'            => __( 'Choose an image', 'wp-seopress' ),
+				'replace_image'           => __( 'Replace the image', 'wp-seopress' ),
+				// The image field's URL is collapsed where the panel is
+				// narrow: it is long, it wraps, and it is rarely read.
+				'show_url'                => __( 'Show URL', 'wp-seopress' ),
+				'hide_url'                => __( 'Hide URL', 'wp-seopress' ),
 				'opening_hours_morning'   => __( 'Open in the morning?', 'wp-seopress' ),
 				'opening_hours_afternoon' => __( 'Open in the afternoon?', 'wp-seopress' ),
 				'opening_hours_closed'    => __( 'Closed all the day?', 'wp-seopress' ),
@@ -435,19 +448,35 @@ class I18nUniversalMetabox {
 					'google_news'      => __( 'Google News', 'wp-seopress' ),
 					'video_sitemap'    => __( 'Video Sitemap', 'wp-seopress' ),
 					'overview'         => __( 'Overview', 'wp-seopress' ),
-					'inspect_url'      => __( 'Inspect with Google', 'wp-seopress' ),
-					'internal_linking' => __( 'Internal Linking', 'wp-seopress' ),
+					'inspect_url'      => __( 'Inspect URL', 'wp-seopress' ),
+					'internal_linking' => __( 'Internal Link', 'wp-seopress' ),
 					'indexing_history' => __( 'Indexing history', 'wp-seopress' ),
 					'schema_manual'    => __( 'Manual', 'wp-seopress' ),
 					'schema_automatic' => __( 'Automatic', 'wp-seopress' ),
+				),
+				// The Gutenberg sidebar lists one section per feature area,
+				// so two of them name the area where the overlay's rail
+				// named the view inside it.
+				'sections' => array(
+					'titles_description'    => __( 'Titles & Description', 'wp-seopress' ),
+					'structured_data_types' => __( 'Structured Data Types', 'wp-seopress' ),
 				),
 			),
 			'seo_bar'        => array(
 				'title' => __( 'SEO', 'wp-seopress' ),
 			),
+			'sidebar'        => array(
+				'ai_assistant'             => __( 'AI Assistant', 'wp-seopress' ),
+				// Shown in the AI Assistant tab while PRO does not fill it,
+				// one per reason (ModuleMetabox::getAiAssistantState()).
+				'ai_assistant_pro'         => __( 'The AI Assistant comes with PRO: chat with your content, rewrite a block, generate your metas.', 'wp-seopress' ),
+				'ai_assistant_off'         => __( 'The AI Assistant is turned off, or not available to your role.', 'wp-seopress' ),
+				'ai_assistant_elsewhere'   => __( 'The AI Assistant opens in its own panel with this version. Update your plugins to have it here.', 'wp-seopress' ),
+				'resize'                   => __( 'Resize the SEO sidebar', 'wp-seopress' ),
+			),
 			'forms'          => array(
 				'maximum_limit'                  => __( 'maximum limit', 'wp-seopress' ),
-				'maximum_recommended_limit'      => __( 'maximum recommended limit', 'wp-seopress' ),
+				'maximum_recommended_limit'      => __( 'max recommended limit', 'wp-seopress' ),
 				'meta_title_description'         => array(
 					'section_description'                => __( 'Customize how your page appears in search results. The title and meta description are used by search engines to display your page in search results.', 'wp-seopress' ),
 					'title'                              => __( 'Title', 'wp-seopress' ),
@@ -528,7 +557,8 @@ class I18nUniversalMetabox {
 					'How your page will look in Google search results once published.',
 					'wp-seopress'
 				),
-				'mobile_title' => __( 'Mobile Preview', 'wp-seopress' ),
+				'desktop_title' => __( 'Desktop', 'wp-seopress' ),
+				'mobile_title' => __( 'Mobile', 'wp-seopress' ),
 			),
 			'components'     => array(
 				'repeated_faq' => array(
@@ -753,6 +783,8 @@ class I18nUniversalMetabox {
 						'No data found, click Inspect URL button above.',
 						'wp-seopress'
 					),
+					'notice_no_api_key'                 => __( 'No Google API key found.', 'wp-seopress' ),
+					'fix_this'                          => __( 'Fix this', 'wp-seopress' ),
 					'btn_full_report'                   => __( 'View Full Report', 'wp-seopress' ),
 				),
 				'video_sitemap'     => array(
@@ -764,6 +796,9 @@ class I18nUniversalMetabox {
 				),
 				'internal_linking'  => array(
 					'matching'       => __( 'Matching word:', 'wp-seopress' ),
+					'copy'           => __( 'Copy link', 'wp-seopress' ),
+					'open'           => __( 'Open', 'wp-seopress' ),
+					'edit'           => __( 'Edit', 'wp-seopress' ),
 					'description_1'  => __(
 						'Internal links are important for SEO and user experience. Always try to link your content together, with quality link anchors.',
 						'wp-seopress'
@@ -787,6 +822,8 @@ class I18nUniversalMetabox {
 						'Open this link in a new window',
 						'wp-seopress'
 					),
+					/* translators: %s post title */
+					'open_link_aria' => __( 'Open %s in a new window', 'wp-seopress' ),
 					'edit_link'      => __(
 						'Edit this link in a new window',
 						'wp-seopress'
@@ -849,10 +886,16 @@ class I18nUniversalMetabox {
 				),
 				'schemas_manual'    => array(
 					'description'      => __( 'It is recommended to enter as many properties as possible to maximize the chances of getting a rich snippet in Google search results.', 'wp-seopress' ),
-					'select_data_type' => __( 'Select your data type', 'wp-seopress' ),
-					'remove'           => __( 'Delete schema', 'wp-seopress' ),
+					'schema'           => __( 'Schema', 'wp-seopress' ),
+					'select_data_type' => __( 'Select your schema type', 'wp-seopress' ),
+					'remove'           => __( 'Delete', 'wp-seopress' ),
+					'remove_confirm_title' => __( 'Delete this schema?', 'wp-seopress' ),
+					/* translators: %s schema name, e.g. "Article (WebPage)" */
+					'remove_confirm_body'  => __( 'The %s schema will be removed from this post. Nothing is deleted until the post is saved.', 'wp-seopress' ),
+					'remove_cancel'        => __( 'Cancel', 'wp-seopress' ),
 					'add'              => __( 'Add a schema', 'wp-seopress' ),
 					'validate_schema'  => __( 'Validate my schema', 'wp-seopress' ),
+					'validate_schema_many' => __( 'Validate my schemas', 'wp-seopress' ),
 					'validate_schema_unpublished' => __( 'Publish this post first to validate its schema. Google can only test a live, public URL.', 'wp-seopress' ),
 					'validate_schema_org'         => __( 'Schema Markup Validator', 'wp-seopress' ),
 					'validate_schema_hint'        => __( 'The Schema Markup Validator checks schema.org markup. Google’s test only reports supported rich result types; a missing type there does not mean your markup is absent.', 'wp-seopress' ),
@@ -868,6 +911,7 @@ class I18nUniversalMetabox {
 					'empty_state'     => __( 'No automatic schemas match this post.', 'wp-seopress' ),
 					'type_label'      => __( 'Type:', 'wp-seopress' ),
 					'validate_schema' => __( 'Validate my schema', 'wp-seopress' ),
+					'validate_schema_many' => __( 'Validate my schemas', 'wp-seopress' ),
 					'validate_schema_unpublished' => __( 'Publish this post first to validate its schema. Google can only test a live, public URL.', 'wp-seopress' ),
 					'validate_schema_org'         => __( 'Schema Markup Validator', 'wp-seopress' ),
 					'validate_schema_hint'        => __( 'The Schema Markup Validator checks schema.org markup. Google’s test only reports supported rich result types; a missing type there does not mean your markup is absent.', 'wp-seopress' ),
@@ -877,6 +921,10 @@ class I18nUniversalMetabox {
 						'LinkedIn, Instagram, WhatsApp and Pinterest use the same social metadata as Facebook. X does the same if no X Cards tags are defined below. <a href="https://developers.facebook.com/tools/debug/sharing/?q=%s" target="_blank">Ask Facebook to update its cache <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false" style="vertical-align:middle;margin-right:4px;"><path d="M19.5 4.5h-7V6h4.44l-5.97 5.97 1.06 1.06L18 7.06v4.44h1.5v-7Zm-13 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3H17v3a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h3V5.5h-3Z"></path></svg></a>',
 						'wp-seopress'
 					),
+					// Headings of the two groups of fields, each naming the
+					// platform whose metadata the fields below it describe.
+					'facebook'       => __( 'Facebook', 'wp-seopress' ),
+					'x'              => _x( 'X', 'the social network formerly known as Twitter', 'wp-seopress' ),
 					'facebook_title' => __(
 						'Ask Facebook to update its cache',
 						'wp-seopress'

@@ -26,7 +26,6 @@
     const ACCEPT_COOKIE = 'seopress-user-consent-accept';
     const DECLINE_COOKIE = 'seopress-user-consent-close';
     const CATEGORIES = ['necessary', 'analytics', 'advertising'];
-    const OPTIONAL = ['analytics', 'advertising'];
     // Each Consent Mode v2 signal, and the category that grants it.
     const SIGNALS = {
         analytics_storage: 'analytics',
@@ -47,6 +46,15 @@
         head_js: EVERYTHING,
         body_js: EVERYTHING,
         footer_js: EVERYTHING
+    };
+    // Mirrors seopress_user_consent_wp_consent_categories(): each WP Consent
+    // API category, and the categories that must all be granted to allow it.
+    const DEFAULT_WP_CONSENT_CATEGORIES = {
+        functional: ['necessary'],
+        preferences: ['analytics', 'advertising'],
+        statistics: ['analytics'],
+        'statistics-anonymous': ['analytics'],
+        marketing: ['advertising']
     };
     const BANNER_SELECTOR = '.seopress-user-consent.seopress-user-message, .seopress-user-consent-backdrop';
     const HIDE_CLASS = 'seopress-user-consent-hide';
@@ -93,6 +101,47 @@
     };
 
     /**
+     * The settings the page localized, if any.
+     *
+     * @return {Object} The settings, or an empty object.
+     */
+    const settings = function () {
+        return window.seopressAjaxGAUserConsent || {};
+    };
+
+    /**
+     * The categories the site offers, in their usual order.
+     *
+     * A site without advertising leaves it out, so nothing here can grant it,
+     * whatever a cookie or a custom banner says. A site offering all of them sends
+     * no list, like a page that lost the localized settings.
+     *
+     * @return {string[]} The categories, Necessary included.
+     */
+    const offeredCategories = function () {
+        const offered = settings().categories;
+
+        if (!Array.isArray(offered)) {
+            return CATEGORIES.slice();
+        }
+
+        return CATEGORIES.filter(function (category) {
+            return category === 'necessary' || offered.indexOf(category) > -1;
+        });
+    };
+
+    /**
+     * The categories a visitor can refuse.
+     *
+     * @return {string[]} The categories, Necessary left out.
+     */
+    const optionalCategories = function () {
+        return offeredCategories().filter(function (category) {
+            return category !== 'necessary';
+        });
+    };
+
+    /**
      * The categories this browser granted.
      *
      * A visitor who answered before categories existed keeps their answer:
@@ -105,13 +154,13 @@
 
         if (value !== undefined) {
             const granted = value.split(/\||%7C/i);
-            return CATEGORIES.filter(function (category) {
+            return offeredCategories().filter(function (category) {
                 return category === 'necessary' || granted.indexOf(category) > -1;
             });
         }
 
         if (readCookie(ACCEPT_COOKIE) === '1') {
-            return CATEGORIES.slice();
+            return offeredCategories();
         }
 
         if (readCookie(DECLINE_COOKIE) === '1') {
@@ -128,7 +177,8 @@
      * @return {string} 'accept', 'decline' or 'partial'.
      */
     const summarize = function (granted) {
-        const given = OPTIONAL.filter(function (category) {
+        const optional = optionalCategories();
+        const given = optional.filter(function (category) {
             return granted.indexOf(category) > -1;
         });
 
@@ -136,15 +186,19 @@
             return 'decline';
         }
 
-        return given.length === OPTIONAL.length ? 'accept' : 'partial';
+        return given.length === optional.length ? 'accept' : 'partial';
     };
 
     /**
      * Tell the trackers already running about a decision.
      *
      * An update rather than a default: Consent Mode ignores a second default
-     * for a signal it already knows. Both trackers are optional, since a site
+     * for a signal it already knows. Every tracker is optional, since a site
      * may well run only one of them.
+     *
+     * Matomo is only told when its snippet asked for cookie consent: with
+     * cookies disabled in the settings, giving consent would turn them on.
+     * Forgetting the consent also deletes the cookies Matomo already set.
      *
      * @param {string[]} granted The granted categories.
      */
@@ -166,6 +220,11 @@
                 ad_Storage: state('advertising'),
                 analytics_Storage: state('analytics')
             });
+        }
+
+        // An array before matomo.js has loaded, an object with push() after.
+        if (settings().matomo_cookie_consent && window._paq && typeof window._paq.push === 'function') {
+            window._paq.push([granted.indexOf('analytics') > -1 ? 'setCookieConsentGiven' : 'forgetCookieConsentGiven']);
         }
     };
 
@@ -268,15 +327,6 @@
     };
 
     /**
-     * The settings the page localized, if any.
-     *
-     * @return {Object} The settings, or an empty object.
-     */
-    const settings = function () {
-        return window.seopressAjaxGAUserConsent || {};
-    };
-
-    /**
      * Whether a deferred tracker may start for a set of granted categories.
      *
      * @param {string}   key     The payload key.
@@ -285,12 +335,64 @@
      */
     const isAllowed = function (key, granted) {
         const requirements = settings().requirements || DEFAULT_REQUIREMENTS;
-        const alternatives = requirements[key] || EVERYTHING;
 
-        return alternatives.some(function (alternative) {
+        return isGranted(requirements[key], granted);
+    };
+
+    /**
+     * Whether one of a list of alternatives is fully granted.
+     *
+     * @param {string[][]|undefined} alternatives Each a set of categories that must all be granted; everything when missing.
+     * @param {string[]}             granted      The granted categories.
+     * @return {boolean} True when one alternative is fully granted.
+     */
+    const isGranted = function (alternatives, granted) {
+        return (alternatives || [optionalCategories()]).some(function (alternative) {
             return alternative.every(function (category) {
                 return granted.indexOf(category) > -1;
             });
+        });
+    };
+
+    // Placeholders standing in for the embeds the page held back.
+    const EMBED_SELECTOR = '.seopress-consent-embed[data-seopress-consent-embed]';
+
+    /**
+     * Put one held-back embed back in the page.
+     *
+     * The iframe waits whole in a template, its URL in data-seopress-src.
+     *
+     * @param {Element|null} placeholder The placeholder.
+     */
+    const loadEmbed = function (placeholder) {
+        const template = placeholder && placeholder.querySelector('template');
+        const held = template && template.content.querySelector('iframe[data-seopress-src]');
+
+        if (!held) {
+            return;
+        }
+
+        const iframe = document.importNode(held, true);
+        iframe.setAttribute('src', iframe.getAttribute('data-seopress-src'));
+        iframe.removeAttribute('data-seopress-src');
+        placeholder.replaceWith(iframe);
+    };
+
+    /**
+     * Put back every held-back embed the granted categories allow.
+     *
+     * An embed already loaded stays: a later refusal cannot take back the
+     * cookies its player has set.
+     *
+     * @param {string[]} granted The granted categories.
+     */
+    const loadEmbeds = function (granted) {
+        const embeds = settings().embeds || {};
+
+        document.querySelectorAll(EMBED_SELECTOR).forEach(function (placeholder) {
+            if (isGranted(embeds[placeholder.getAttribute('data-seopress-consent-embed')], granted)) {
+                loadEmbed(placeholder);
+            }
         });
     };
 
@@ -362,6 +464,58 @@
         document.dispatchEvent(new CustomEvent('seopress.consent', {
             detail: { consent, categories: granted.slice() }
         }));
+    };
+
+    /**
+     * Pass a decision on to the WP Consent API, when the site runs it.
+     *
+     * Plugins supporting that API (WooCommerce order attribution, among
+     * others) read its own cookies, not ours. Only the values that differ are
+     * written, so a visitor who has yet to answer gets no cookie at all: what
+     * an earlier answer allowed is only taken back. Necessary is always
+     * granted, so what it allows stays allowed.
+     *
+     * @param {string[]|null} granted The granted categories, or null before any answer.
+     */
+    const relayConsent = function (granted) {
+        if (typeof window.wp_set_consent !== 'function') {
+            return;
+        }
+
+        const categories = window.seopressWpConsentCategories || DEFAULT_WP_CONSENT_CATEGORIES;
+        const prefix = (window.consent_api && window.consent_api.cookie_prefix) || 'wp_consent';
+
+        Object.keys(categories).forEach(function (category) {
+            const allowed = categories[category].every(function (needed) {
+                return needed === 'necessary' || (!!granted && granted.indexOf(needed) > -1);
+            });
+            const value = allowed ? 'allow' : 'deny';
+            const current = readCookie(prefix + '_' + category);
+
+            if (current === value || (!granted && current !== 'allow')) {
+                return;
+            }
+
+            window.wp_set_consent(category, value);
+        });
+    };
+
+    /**
+     * Tell the WP Consent API that this banner asks for consent, and what the
+     * visitor answered on an earlier page.
+     *
+     * Run once the page has loaded: the API's script is printed after this
+     * one. Its plugins re-read their consent on the event, so a decision
+     * frozen into a cached page by the server is corrected here.
+     */
+    const declareConsentType = function () {
+        if (typeof window.wp_set_consent !== 'function') {
+            return;
+        }
+
+        window.wp_consent_type = 'optin';
+        relayConsent(readGranted());
+        document.dispatchEvent(new CustomEvent('wp_consent_type_defined'));
     };
 
     // For trackers and integrations of the site's own: the same answer this
@@ -455,9 +609,10 @@
      */
     const checkedCategories = function () {
         const granted = ['necessary'];
+        const optional = optionalCategories();
 
         document.querySelectorAll('#seopress-user-consent-categories input[type="checkbox"]').forEach(function (box) {
-            if (box.checked && OPTIONAL.indexOf(box.value) > -1) {
+            if (box.checked && optional.indexOf(box.value) > -1) {
                 granted.push(box.value);
             }
         });
@@ -492,6 +647,8 @@
         // refusal: a visitor who changes their mind without reloading.
         updateConsent(granted);
         startTrackers(granted);
+        loadEmbeds(granted);
+        relayConsent(granted);
 
         notifyConsent(granted);
     };
@@ -508,14 +665,30 @@
      * Wire the banner up.
      */
     const init = function () {
-        if (readGranted() === null) {
+        const granted = readGranted();
+
+        if (granted === null) {
             toggleBanner(true);
+        } else {
+            // The placeholders are in the page by now: the answer of an
+            // earlier page loads the embeds it allows.
+            loadEmbeds(granted);
         }
+
+        declareConsentType();
+
+        // One embed at a time, without answering the banner.
+        document.addEventListener('click', function (event) {
+            const button = event.target instanceof Element && event.target.closest('.seopress-consent-embed-load');
+            if (button) {
+                loadEmbed(button.closest(EMBED_SELECTOR));
+            }
+        });
 
         const acceptBtn = document.getElementById('seopress-user-consent-accept');
         if (acceptBtn) {
             acceptBtn.addEventListener('click', function () {
-                saveChoice(CATEGORIES.slice());
+                saveChoice(offeredCategories());
             });
         }
 

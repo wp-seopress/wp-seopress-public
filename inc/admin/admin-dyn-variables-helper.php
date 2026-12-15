@@ -64,6 +64,7 @@ function seopress_get_dyn_variables() {
 		'%%term_description%%'                => __( 'Term description', 'wp-seopress' ),
 		'%%search_keywords%%'                 => __( 'Search keywords', 'wp-seopress' ),
 		'%%current_pagination%%'              => __( 'Current number page', 'wp-seopress' ),
+		'%%max_pages%%'                       => __( 'Total number of pages', 'wp-seopress' ),
 		'%%page%%'                            => __( 'Page number with context', 'wp-seopress' ),
 		'%%cpt_plural%%'                      => __( 'Plural Post Type Archive name', 'wp-seopress' ),
 		'%%archive_title%%'                   => __( 'Archive title', 'wp-seopress' ),

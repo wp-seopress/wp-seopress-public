@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Preview Title Description Meta
  */
-class PreviewTitleDescriptionMeta implements ExecuteHooks {
+class PreviewTitleDescriptionMeta implements ExecuteHooksRestApi {
 	/**
 	 * The Preview Title Description Meta hooks.
 	 *

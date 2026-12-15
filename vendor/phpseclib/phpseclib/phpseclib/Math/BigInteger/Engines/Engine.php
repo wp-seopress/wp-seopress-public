@@ -582,6 +582,9 @@ abstract class Engine implements \JsonSerializable
     protected function powModOuter(Engine $e, Engine $n)
     {
         $n = $this->bitmask !== \false && $this->bitmask->compare($n) < 0 ? $this->bitmask : $n->abs();
+        if ($n->equals(static::$one[static::class])) {
+            return $this->normalize(new static());
+        }
         if ($e->compare(new static()) < 0) {
             $e = $e->abs();
             $temp = $this->modInverse($n);
@@ -992,7 +995,7 @@ abstract class Engine implements \JsonSerializable
                     break 2;
             }
         }
-        if ($comp == 1) {
+        if ($g->pow($n)->compare($this) > 0) {
             $g = $g->subtract($step);
         }
         // whatever happened, g is the closest guess we can make so return it

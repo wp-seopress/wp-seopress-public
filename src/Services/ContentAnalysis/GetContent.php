@@ -41,6 +41,19 @@ class GetContent {
 	private $heading_outline_cache = array();
 
 	/**
+	 * Request-scoped memo of the rendered content and its word count, for the
+	 * post being analysed only: array( 'key' => "post ID:content hash",
+	 * 'rendered' => string, 'word_count' => int|null ). The word count and the
+	 * heading outline fallback read it up to nine times per post, and a page
+	 * builder such as Divi 5 keeps part of every render in memory for the rest
+	 * of the request. One entry is kept, not one per post, because the Site
+	 * Audit analyses many posts with this same instance.
+	 *
+	 * @var array
+	 */
+	private $rendered_content_cache = array();
+
+	/**
 	 * Request-scoped memo of the page-builder detection, keyed by post ID.
 	 *
 	 * @var array
@@ -146,8 +159,10 @@ class GetContent {
 				continue;
 			}
 
-			if ( preg_match_all( '@(?<![\w-])' . preg_quote( $kw, '@' ) . '(?![\w-])@is', $normalized_content, $matches ) ) {
-				$data[ $kw ][] = $matches[0];
+			$matches = ContentAnalysis::findKeyword( $kw, $normalized_content );
+
+			if ( ! empty( $matches ) ) {
+				$data[ $kw ][] = $matches;
 			}
 		}
 
@@ -1482,10 +1497,7 @@ class GetContent {
 
 				$issue['issue_name'] = 'canonical_duplicated';
 			}
-		} elseif ( 'yes' === get_post_meta( $post->ID, '_seopress_robots_index', true ) ) {
-				$analyzes['all_canonical']['impact'] = 'good';
-				$desc                               .= '<p><span class="dashicons dashicons-yes"></span>' . __( 'This page doesn\'t have any canonical URL because your post is set to <strong>noindex</strong>. This is normal.', 'wp-seopress' ) . '</p>';
-		} elseif ( seopress_get_service( 'TitleOption' )->getSingleCptNoIndex( $post->ID ) || seopress_get_service( 'TitleOption' )->getTitleNoIndex() || true === post_password_required( $post->ID ) ) {
+		} elseif ( \SEOPress\Helpers\Metas\RobotIndex::is_noindex( $post->ID ) ) {
 			$analyzes['all_canonical']['impact'] = 'good';
 			$desc                               .= '<p><span class="dashicons dashicons-yes"></span>' . __( 'This page doesn\'t have any canonical URL because your post is set to <strong>noindex</strong>. This is normal.', 'wp-seopress' ) . '</p>';
 		} else {
@@ -1514,16 +1526,29 @@ class GetContent {
 	 * @return int
 	 */
 	private function getContentWordCount( $post ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid
-		$content = $this->getAnalysedContent( $post );
+		$content = $this->getRenderedContent( $post );
 
 		if ( '' === $content ) {
 			return 0;
 		}
 
-		if ( function_exists( 'has_blocks' ) && has_blocks( $content ) ) {
-			$content = do_blocks( $content );
+		if ( isset( $this->rendered_content_cache['word_count'] ) ) {
+			return $this->rendered_content_cache['word_count'];
 		}
 
+		$this->rendered_content_cache['word_count'] = $this->countWords( $content );
+
+		return $this->rendered_content_cache['word_count'];
+	}
+
+	/**
+	 * Count the words of rendered content.
+	 *
+	 * @param string $content The rendered content.
+	 *
+	 * @return int
+	 */
+	private function countWords( $content ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid
 		// Shortcodes::stripTags() rather than core strip_shortcodes(): for an
 		// enclosing shortcode, core removes the tag *and everything it wraps*.
 		// A page built with Flatsome's UX Builder, WPBakery, Divi or Avada
@@ -1572,6 +1597,42 @@ class GetContent {
 		$content = apply_filters( 'seopress_content_analysis_word_count_content', (string) $post->post_content, $post );
 
 		return is_string( $content ) ? $content : '';
+	}
+
+	/**
+	 * The analysed content with its blocks rendered, rendered once per post and
+	 * content.
+	 *
+	 * @param WP_Post $post The post.
+	 *
+	 * @return string
+	 */
+	private function getRenderedContent( $post ) { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid
+		$content = $this->getAnalysedContent( $post );
+
+		if ( '' === $content ) {
+			return '';
+		}
+
+		// Keyed on the content hash so an edited post is never served the
+		// previous render.
+		$cache_key = $post->ID . ':' . md5( $content );
+
+		if ( isset( $this->rendered_content_cache['key'] ) && $cache_key === $this->rendered_content_cache['key'] ) {
+			return $this->rendered_content_cache['rendered'];
+		}
+
+		if ( function_exists( 'has_blocks' ) && has_blocks( $content ) ) {
+			$content = do_blocks( $content );
+		}
+
+		$this->rendered_content_cache = array(
+			'key'        => $cache_key,
+			'rendered'   => $content,
+			'word_count' => null,
+		);
+
+		return $content;
 	}
 
 	/**
@@ -1626,16 +1687,14 @@ class GetContent {
 		}
 
 		// Both heading checks resolve the same outline within one analysis run;
-		// memoize on the content hash so do_blocks() + DOM parsing runs once and
+		// memoize on the content hash so the DOM parsing runs once and
 		// the cache is never served stale after an edit.
 		$cache_key = $post->ID . ':' . md5( $content );
 		if ( isset( $this->heading_outline_cache[ $cache_key ] ) ) {
 			return $this->heading_outline_cache[ $cache_key ];
 		}
 
-		if ( function_exists( 'has_blocks' ) && has_blocks( $content ) ) {
-			$content = do_blocks( $content );
-		}
+		$content = $this->getRenderedContent( $post );
 
 		if ( '' === trim( wp_strip_all_tags( $content ) ) ) {
 			$this->heading_outline_cache[ $cache_key ] = array();

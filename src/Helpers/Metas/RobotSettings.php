@@ -177,10 +177,13 @@ abstract class RobotSettings {
 		$fields = array(
 			array(
 				'key'         => '_seopress_robots_index',
-				'type'        => 'checkbox',
-				'use_default' => $title_option_service->getSingleCptNoIndex( $id ) || $title_option_service->getTitleNoIndex() || true === post_password_required( $id ),
-				'default'     => 'yes',
-				'label'       => __( 'Do not display this page in search engine results / XML - HTML sitemaps (noindex)', 'wp-seopress' ),
+				'type'        => 'select',
+				'use_default' => RobotIndex::is_locked( $id ),
+				'default'     => RobotIndex::NOINDEX,
+				'is_noindex'  => RobotIndex::is_noindex( $id ),
+				'label'       => __( 'Search engine indexing', 'wp-seopress' ),
+				'description' => __( 'A page set to noindex is also removed from the XML and HTML sitemaps.', 'wp-seopress' ),
+				'options'     => RobotIndex::get_options( $id ),
 				'visible'     => true,
 			),
 			array(

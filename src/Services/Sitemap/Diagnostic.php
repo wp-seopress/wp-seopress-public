@@ -585,7 +585,11 @@ class Diagnostic {
 	}
 
 	/**
-	 * The XSL stylesheet referenced by the sitemap (browser rendering).
+	 * The stylesheet referenced by the sitemap (browser rendering).
+	 *
+	 * A CSS stylesheet since browsers are removing XSLT. An XSL one is still
+	 * checked: older SEOPress PRO versions declare it in the news and video
+	 * sitemaps, and the seopress_sitemaps_stylesheet filter can bring it back.
 	 *
 	 * @param string $body The response body.
 	 * @param string $url  The sitemap URL (for resolving relative hrefs).
@@ -593,34 +597,39 @@ class Diagnostic {
 	 * @return array|null
 	 */
 	private function checkStylesheet( $body, $url ) {
-		$label = __( 'Stylesheet (XSL)', 'wp-seopress' );
-
 		// The stylesheet processing instruction always sits at the top of the
 		// document; only scan the head to keep this fast and bounded.
 		$head = substr( $body, 0, 2048 );
 
-		if ( ! preg_match( '/<\?xml-stylesheet[^>]*href=["\']([^"\']+)["\']/i', $head, $matches ) ) {
+		if (
+			! preg_match( '/<\?xml-stylesheet([^>]*)\?>/i', $head, $instruction )
+			|| ! preg_match( '/href=["\']([^"\']+)["\']/i', $instruction[1], $matches )
+		) {
 			// No stylesheet declared. Not an error: it only affects browser display.
 			return null;
 		}
 
-		$xsl_url = $this->absoluteUrl( $matches[1], $url );
+		$is_css = 1 === preg_match( '/type=["\']text\/css["\']/i', $instruction[1] );
+		$label  = $is_css ? __( 'Stylesheet (CSS)', 'wp-seopress' ) : __( 'Stylesheet (XSL)', 'wp-seopress' );
+
+		// The href is escaped as a URL when printed (&#038; for &).
+		$stylesheet_url = $this->absoluteUrl( wp_specialchars_decode( $matches[1], ENT_QUOTES ), $url );
 
 		// SSRF guard: the href comes from the response body, so only probe a
 		// stylesheet served from the same host as the site. Anything else is
 		// skipped rather than fetched.
-		if ( ! $this->isSameHost( $xsl_url, $url ) ) {
+		if ( ! $this->isSameHost( $stylesheet_url, $url ) ) {
 			return null;
 		}
 
-		$xsl = $this->fetch( $xsl_url, 8 );
+		$stylesheet = $this->fetch( $stylesheet_url, 8 );
 
-		if ( $xsl['ok'] && 200 === $xsl['code'] && false !== strpos( $xsl['content_type'], 'xml' ) ) {
+		if ( $stylesheet['ok'] && 200 === $stylesheet['code'] && false !== strpos( $stylesheet['content_type'], $is_css ? 'css' : 'xml' ) ) {
 			return $this->check(
 				'stylesheet',
 				$label,
 				self::STATUS_PASS,
-				__( 'The XSL stylesheet loads correctly.', 'wp-seopress' )
+				$is_css ? __( 'The CSS stylesheet loads correctly.', 'wp-seopress' ) : __( 'The XSL stylesheet loads correctly.', 'wp-seopress' )
 			);
 		}
 
@@ -628,7 +637,9 @@ class Diagnostic {
 			'stylesheet',
 			$label,
 			self::STATUS_WARNING,
-			__( 'The XSL stylesheet does not load, so the sitemap looks blank in a browser. Search engines still read it, but exclude .xsl files from your cache to restore the preview.', 'wp-seopress' ),
+			$is_css
+				? __( 'The CSS stylesheet does not load, so the sitemap shows as unformatted text in a browser. Search engines still read it, but make sure your cache or security settings do not block .css files in the plugins folder.', 'wp-seopress' )
+				: __( 'The XSL stylesheet does not load, so the sitemap looks blank in a browser. Search engines still read it, but exclude .xsl files from your cache to restore the preview.', 'wp-seopress' ),
 			$this->doc( array( 'sitemaps', 'error', 'blank' ) )
 		);
 	}
@@ -991,12 +1002,32 @@ class Diagnostic {
 			);
 		}
 
-		if ( false !== stripos( $body, 'sitemap' ) && preg_match( '/^\s*Sitemap:\s*\S+/im', $body ) ) {
+		// The spaces stay on the line: \s would read the next directive as the value of an empty one.
+		preg_match_all( '/^[ \t]*Sitemap[ \t]*:[ \t]*([^\s#]+)/im', $body, $matches );
+		$advertised = array_values( array_unique( $matches[1] ) );
+
+		foreach ( $advertised as $sitemap ) {
+			if ( $this->isOurSitemap( $sitemap, $url ) ) {
+				return $this->check(
+					'robots_txt',
+					$label,
+					self::STATUS_PASS,
+					__( 'The sitemap is advertised in robots.txt.', 'wp-seopress' )
+				);
+			}
+		}
+
+		if ( ! empty( $advertised ) ) {
 			return $this->check(
 				'robots_txt',
 				$label,
-				self::STATUS_PASS,
-				__( 'The sitemap is advertised in robots.txt.', 'wp-seopress' )
+				self::STATUS_WARNING,
+				sprintf(
+					/* translators: 1: comma-separated list of sitemap URLs found in robots.txt, 2: expected sitemap URL. */
+					__( 'Your robots.txt advertises another sitemap (%1$s) instead of yours. Add the line "Sitemap: %2$s", and remove the other one if it is out of date.', 'wp-seopress' ),
+					implode( ', ', $advertised ),
+					$url
+				)
 			);
 		}
 
@@ -1006,6 +1037,65 @@ class Diagnostic {
 			self::STATUS_INFO,
 			__( 'No Sitemap directive was found in robots.txt. Adding one helps search engines discover the sitemap faster.', 'wp-seopress' )
 		);
+	}
+
+	/**
+	 * Whether a URL advertised in robots.txt is our sitemap index.
+	 *
+	 * The scheme, a trailing slash and repeated slashes are ignored. The files
+	 * redirected to the index (see Render::sitemapShortcut()) are accepted, and
+	 * so is the index in another language, which lists the same sitemaps.
+	 *
+	 * @param string $sitemap The advertised URL.
+	 * @param string $url     Our sitemap URL.
+	 *
+	 * @return bool
+	 */
+	private function isOurSitemap( $sitemap, $url ) {
+		$sitemap = $this->comparableUrl( $sitemap );
+		$names   = array( 'sitemaps.xml', 'sitemap.xml', 'wp-sitemap.xml', 'sitemap_index.xml' );
+
+		if ( ! in_array( basename( $sitemap ), $names, true ) ) {
+			return false;
+		}
+
+		$expected = dirname( $this->comparableUrl( $url ) );
+		$home     = $this->comparableUrl( get_option( 'home' ) );
+		$bases    = array( $expected, $home );
+
+		// Through the setting: wpml_active_languages builds the language switcher.
+		$codes = apply_filters( 'wpml_setting', array(), 'active_languages' );
+		foreach ( is_array( $codes ) ? $codes : array() as $code ) {
+			$bases[] = $home . '/' . $code;
+		}
+
+		if ( function_exists( 'pll_languages_list' ) && function_exists( 'pll_home_url' ) ) {
+			foreach ( (array) pll_languages_list() as $code ) {
+				$bases[] = $this->comparableUrl( pll_home_url( $code ) );
+			}
+		}
+
+		return in_array( dirname( $sitemap ), $bases, true );
+	}
+
+	/**
+	 * Reduce a URL to its host and path, to compare it with another one.
+	 *
+	 * @param string $url The URL.
+	 *
+	 * @return string Empty when the URL has no host.
+	 */
+	private function comparableUrl( $url ) {
+		$parts = wp_parse_url( $url );
+
+		if ( empty( $parts['host'] ) ) {
+			return '';
+		}
+
+		$port = isset( $parts['port'] ) && ! in_array( $parts['port'], array( 80, 443 ), true ) ? ':' . $parts['port'] : '';
+		$path = isset( $parts['path'] ) ? $parts['path'] : '';
+
+		return strtolower( $parts['host'] ) . $port . untrailingslashit( preg_replace( '#/{2,}#', '/', $path ) );
 	}
 
 	/**

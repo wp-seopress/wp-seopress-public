@@ -96,23 +96,46 @@ function seopress_user_consent_category_slugs() {
 }
 
 /**
+ * Every category slug the site offers, Necessary included.
+ *
+ * Advertising leaves the list on a site declaring it runs none, so Accept grants
+ * Analytics only and an answer holding Advertising is read without it.
+ * seopress_user_consent_categories() keeps all three: the ad signals have to go
+ * on being sent, as denied.
+ *
+ * @since 10.5.0
+ *
+ * @return string[]
+ */
+function seopress_user_consent_offered_category_slugs() {
+	if ( seopress_get_service( 'GoogleAnalyticsOption' )->is_advertising_disabled() ) {
+		return array( 'necessary', 'analytics' );
+	}
+
+	return seopress_user_consent_category_slugs();
+}
+
+/**
  * Which categories each deferred tracker needs before it may start.
  *
  * A tracker starts once at least one of its categories is granted. Google's tag
  * starts on either, because Consent Mode then applies each signal on its own.
  * The custom tracking code is arbitrary markup pasted by the site owner, a Meta
  * Pixel as easily as a heatmap, so it is the one thing that can only start once
- * everything has been granted: listed as a single combined requirement.
+ * everything has been granted: listed as a single combined requirement. On a site
+ * without advertising, everything means Analytics.
  *
  * @since 10.4.0
+ * @since 10.5.0 Default requirements only use the categories the site offers.
  *
  * @return array Payload keys mapped to a list of alternatives, each a list of categories that must all be granted.
  */
 function seopress_user_consent_snippet_categories() {
-	$everything = array( array( 'analytics', 'advertising' ) );
+	$optional   = array_values( array_diff( seopress_user_consent_offered_category_slugs(), array( 'necessary' ) ) );
+	$everything = array( $optional );
 
 	$requirements = array(
-		'gtag_js'        => array( array( 'analytics' ), array( 'advertising' ) ),
+		'gtag_js'        => array_chunk( $optional, 1 ),
 		'matomo_js'      => array( array( 'analytics' ) ),
 		'matomo_body_js' => array( array( 'analytics' ) ),
 		'clarity_js'     => array( array( 'analytics' ) ),
@@ -128,7 +151,8 @@ function seopress_user_consent_snippet_categories() {
 	 * Each value is a list of alternatives, and each alternative a list of
 	 * categories that must all be granted. `array( array( 'analytics' ) )`
 	 * starts a tracker on Analytics alone, `array( array( 'analytics',
-	 * 'advertising' ) )` only once both are granted.
+	 * 'advertising' ) )` only once both are granted. On a site without
+	 * advertising, a tracker requiring Advertising never starts.
 	 *
 	 * @since 10.4.0
 	 *
@@ -140,10 +164,24 @@ function seopress_user_consent_snippet_categories() {
 		return $requirements;
 	}
 
+	return seopress_user_consent_clean_requirements( $filtered, $everything );
+}
+
+/**
+ * Keep only well-formed requirements, made of known categories.
+ *
+ * @since 10.5.0
+ *
+ * @param array $requirements Keys mapped to a list of alternatives, each a list of categories.
+ * @param array $fallback     What a key gets when none of its alternatives is usable.
+ *
+ * @return array The requirements, string keys only.
+ */
+function seopress_user_consent_clean_requirements( array $requirements, array $fallback ) {
 	$known = seopress_user_consent_category_slugs();
 	$clean = array();
 
-	foreach ( $filtered as $key => $alternatives ) {
+	foreach ( $requirements as $key => $alternatives ) {
 		if ( ! is_string( $key ) || ! is_array( $alternatives ) ) {
 			continue;
 		}
@@ -155,13 +193,171 @@ function seopress_user_consent_snippet_categories() {
 			}
 		}
 
-		// A tracker whose every alternative was unknown must not start on nothing.
+		// Something whose every alternative was unknown must not start on nothing.
 		if ( empty( $clean[ $key ] ) ) {
-			$clean[ $key ] = $everything;
+			$clean[ $key ] = $fallback;
 		}
 	}
 
 	return $clean;
+}
+
+/**
+ * The third-party embeds the banner can hold back, keyed by provider.
+ *
+ * Each provider lists the hosts its iframes load from. An entry holding a path,
+ * such as `google.com/maps`, only matches URLs whose path starts with it. A host
+ * also matches its subdomains: `youtube.com` covers `www.youtube.com`.
+ *
+ * @since 10.5.0
+ *
+ * @return array Providers keyed by slug, each with a label, its hosts and the text of its button.
+ */
+function seopress_user_consent_embed_providers() {
+	$providers = array(
+		'youtube'     => array(
+			'label'  => 'YouTube',
+			'hosts'  => array( 'youtube.com', 'youtube-nocookie.com' ),
+			'button' => __( 'Load video', 'wp-seopress' ),
+		),
+		'vimeo'       => array(
+			'label'  => 'Vimeo',
+			'hosts'  => array( 'vimeo.com' ),
+			'button' => __( 'Load video', 'wp-seopress' ),
+		),
+		'google-maps' => array(
+			'label'  => 'Google Maps',
+			'hosts'  => array( 'google.com/maps', 'maps.google.com' ),
+			'button' => __( 'Load map', 'wp-seopress' ),
+		),
+	);
+
+	/**
+	 * Filter the third-party embeds the cookie banner holds back.
+	 *
+	 * Add a provider to hold back its iframes too, or remove one to let its
+	 * iframes load before the visitor answers.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array $providers Providers keyed by slug, each with a label, a list of hosts and a button text.
+	 */
+	$filtered = apply_filters( 'seopress_user_consent_embed_providers', $providers );
+
+	if ( ! is_array( $filtered ) ) {
+		return $providers;
+	}
+
+	$clean = array();
+
+	foreach ( $filtered as $slug => $provider ) {
+		$slug = is_string( $slug ) ? sanitize_key( $slug ) : '';
+
+		if ( '' === $slug || ! is_array( $provider ) || empty( $provider['hosts'] ) ) {
+			continue;
+		}
+
+		$hosts = array_values( array_filter( array_map( 'strtolower', array_filter( (array) $provider['hosts'], 'is_string' ) ) ) );
+
+		if ( empty( $hosts ) ) {
+			continue;
+		}
+
+		$clean[ $slug ] = array(
+			'label'  => isset( $provider['label'] ) && is_string( $provider['label'] ) ? $provider['label'] : $slug,
+			'hosts'  => $hosts,
+			'button' => isset( $provider['button'] ) && is_string( $provider['button'] ) ? $provider['button'] : __( 'Load content', 'wp-seopress' ),
+		);
+	}
+
+	return $clean;
+}
+
+/**
+ * Which categories each embed provider needs before its iframes load.
+ *
+ * Advertising by default (`marketing` in WP Consent API terms): video and map
+ * players set the cookies their owners use for advertising. On a site without
+ * advertising, Analytics is all a visitor can grant, so embeds wait for it.
+ *
+ * @since 10.5.0
+ *
+ * @return array Provider slugs mapped to a list of alternatives, each a list of categories that must all be granted.
+ */
+function seopress_user_consent_embed_categories() {
+	$offered  = seopress_user_consent_offered_category_slugs();
+	$optional = array_values( array_diff( $offered, array( 'necessary' ) ) );
+	$default  = in_array( 'advertising', $offered, true ) ? array( array( 'advertising' ) ) : array( $optional );
+
+	$requirements = array_fill_keys( array_keys( seopress_user_consent_embed_providers() ), $default );
+
+	/**
+	 * Filter which consent categories each embed provider needs.
+	 *
+	 * The same format as seopress_user_consent_snippet_categories:
+	 * `array( 'youtube' => array( array( 'analytics' ) ) )` loads YouTube
+	 * embeds once Analytics is granted.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array $requirements Provider slugs mapped to their alternatives.
+	 */
+	$filtered = apply_filters( 'seopress_user_consent_embed_categories', $requirements );
+
+	if ( ! is_array( $filtered ) ) {
+		return $requirements;
+	}
+
+	return seopress_user_consent_clean_requirements( $filtered, array( $optional ) );
+}
+
+/**
+ * Whether third-party embeds wait for the visitor's consent on this request.
+ *
+ * Only while the banner asks this visitor for consent, so an excluded role
+ * sees its embeds as before.
+ *
+ * @since 10.5.0
+ *
+ * @return bool
+ */
+function seopress_user_consent_holds_back_embeds() {
+	if ( ! seopress_get_service( 'GoogleAnalyticsOption' )->is_embed_consent_enabled() ) {
+		return false;
+	}
+
+	return seopress_user_consent_banner_is_active();
+}
+
+/**
+ * What the consent script needs to know about the site.
+ *
+ * Without a list of categories the script offers all of them, so the list is only
+ * sent by a site offering fewer. The embed requirements are only sent while
+ * embeds are held back, and the Matomo flag while its cookies wait for consent.
+ *
+ * @since 10.5.0
+ *
+ * @return array What each deferred tracker and embed waits for, the categories on offer on a site without advertising, and whether Matomo waits for cookie consent.
+ */
+function seopress_user_consent_browser_settings() {
+	$settings = array( 'requirements' => seopress_user_consent_snippet_categories() );
+	$offered  = seopress_user_consent_offered_category_slugs();
+
+	if ( seopress_user_consent_category_slugs() !== $offered ) {
+		$settings['categories'] = $offered;
+	}
+
+	if ( seopress_user_consent_holds_back_embeds() ) {
+		$settings['embeds'] = seopress_user_consent_embed_categories();
+	}
+
+	// A change of mind also has to reach Matomo's cookies.
+	if ( seopress_user_consent_matomo_requires_cookie_consent() ) {
+		$settings['matomo_cookie_consent'] = true;
+	}
+
+	return $settings;
 }
 
 /**
@@ -175,7 +371,7 @@ function seopress_user_consent_snippet_categories() {
  */
 function seopress_user_consent_parse_categories( $value ) {
 	$granted = preg_split( '/\||%7C/i', (string) $value );
-	$granted = array_intersect( seopress_user_consent_category_slugs(), $granted );
+	$granted = array_intersect( seopress_user_consent_offered_category_slugs(), $granted );
 
 	return array_values( array_unique( array_merge( array( 'necessary' ), $granted ) ) );
 }
@@ -208,7 +404,7 @@ function seopress_user_consent_cookie_categories() {
 	$accept = isset( $_COOKIE['seopress-user-consent-accept'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['seopress-user-consent-accept'] ) ) : '';
 
 	if ( '1' === $accept ) {
-		return seopress_user_consent_category_slugs();
+		return seopress_user_consent_offered_category_slugs();
 	}
 
 	$decline = isset( $_COOKIE['seopress-user-consent-close'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['seopress-user-consent-close'] ) ) : '';
@@ -234,7 +430,7 @@ function seopress_user_consent_summarize( $granted ) {
 		return 'unknown';
 	}
 
-	$optional = array_diff( seopress_user_consent_category_slugs(), array( 'necessary' ) );
+	$optional = array_diff( seopress_user_consent_offered_category_slugs(), array( 'necessary' ) );
 	$given    = array_intersect( $optional, $granted );
 
 	if ( empty( $given ) ) {
@@ -314,7 +510,7 @@ function seopress_user_consent_building_payload( $building = null ) {
  */
 function seopress_user_consent_granted_categories() {
 	if ( seopress_user_consent_building_payload() ) {
-		return seopress_user_consent_category_slugs();
+		return seopress_user_consent_offered_category_slugs();
 	}
 
 	if ( seopress_user_consent_is_cacheable_response() ) {
@@ -394,13 +590,21 @@ function seopress_user_consent_role_is_excluded() {
  * third-party cookie whose name merely ends with ours cannot pass for consent.
  *
  * @since 10.4.0
+ * @since 10.5.0 Leaves out Advertising on a site without advertising.
  *
  * @return string An expression yielding an array of slugs, or null when the visitor has yet to answer.
  */
 function seopress_user_consent_js_categories() {
+	$granted = "['necessary'].concat(m[1].split(/\\||%7C/i))";
+
+	// A visitor may hold an answer from before the site dropped advertising.
+	if ( ! in_array( 'advertising', seopress_user_consent_offered_category_slugs(), true ) ) {
+		$granted .= ".filter(function(s){return s!=='advertising';})";
+	}
+
 	return '(function(c){var m=c.match(/(?:^|;\s*)' . SEOPRESS_USER_CONSENT_COOKIE . '=([^;]*)/);'
-		. "if(m){return ['necessary'].concat(m[1].split(/\\||%7C/i));}"
-		. 'if(/(?:^|;\s*)seopress-user-consent-accept=1(?:;|$)/.test(c)){return ' . wp_json_encode( seopress_user_consent_category_slugs() ) . ';}'
+		. 'if(m){return ' . $granted . ';}'
+		. 'if(/(?:^|;\s*)seopress-user-consent-accept=1(?:;|$)/.test(c)){return ' . wp_json_encode( seopress_user_consent_offered_category_slugs() ) . ';}'
 		. "if(/(?:^|;\s*)seopress-user-consent-close=1(?:;|$)/.test(c)){return ['necessary'];}"
 		. 'return null;})(document.cookie)';
 }
@@ -416,7 +620,7 @@ function seopress_user_consent_js_categories() {
 function seopress_user_consent_js_test() {
 	$test = array();
 
-	foreach ( array_diff( seopress_user_consent_category_slugs(), array( 'necessary' ) ) as $category ) {
+	foreach ( array_diff( seopress_user_consent_offered_category_slugs(), array( 'necessary' ) ) as $category ) {
 		$test[] = 'g.indexOf(' . wp_json_encode( $category ) . ')>-1';
 	}
 
@@ -427,12 +631,14 @@ function seopress_user_consent_js_test() {
  * The Consent Mode v2 values for a set of granted categories.
  *
  * @since 10.4.0
+ * @since 10.5.0 A category the site does not offer stays denied.
  *
  * @param string[] $granted The granted categories.
  *
  * @return array Signal names mapped to 'granted' or 'denied'.
  */
 function seopress_user_consent_signals( array $granted ) {
+	$granted = array_intersect( $granted, seopress_user_consent_offered_category_slugs() );
 	$signals = array();
 
 	foreach ( seopress_user_consent_categories() as $slug => $category ) {
@@ -499,7 +705,7 @@ function seopress_user_consent_gtag_update_js() {
  * @return string
  */
 function seopress_user_consent_gtag_update( $granted ) {
-	return seopress_user_consent_gtag_update_for( $granted ? seopress_user_consent_category_slugs() : array( 'necessary' ) );
+	return seopress_user_consent_gtag_update_for( $granted ? seopress_user_consent_offered_category_slugs() : array( 'necessary' ) );
 }
 
 /**
@@ -508,12 +714,15 @@ function seopress_user_consent_gtag_update( $granted ) {
  * Consent API v2: analytics and ad storage are answered separately.
  *
  * @since 10.4.0
+ * @since 10.5.0 A category the site does not offer stays denied.
  *
  * @param string[] $granted The granted categories.
  *
  * @return string
  */
 function seopress_user_consent_clarity_for( array $granted ) {
+	$granted = array_intersect( $granted, seopress_user_consent_offered_category_slugs() );
+
 	return "window.clarity('consentv2', " . wp_json_encode(
 		array(
 			'ad_Storage'        => in_array( 'advertising', $granted, true ) ? 'granted' : 'denied',
@@ -534,4 +743,138 @@ function seopress_user_consent_clarity_js() {
 		. "ad_Storage: g.indexOf('advertising') > -1 ? 'granted' : 'denied', "
 		. "analytics_Storage: g.indexOf('analytics') > -1 ? 'granted' : 'denied'"
 		. '});})(' . seopress_user_consent_js_categories() . ');';
+}
+
+/**
+ * Whether Matomo has to wait for the Analytics category before using cookies.
+ *
+ * Only when the cookie banner is on, and only for a tracker that would set
+ * cookies: with "Disable cookies" on, Matomo never sets any, and giving it
+ * cookie consent would turn them back on.
+ *
+ * @since 10.4.1
+ *
+ * @return bool
+ */
+function seopress_user_consent_matomo_requires_cookie_consent() {
+	$options = seopress_get_service( 'GoogleAnalyticsOption' );
+
+	if ( '1' !== $options->getDisable() || '1' === $options->getMatomoNoCookies() ) {
+		return false;
+	}
+
+	return '1' === $options->getMatomoEnable() && ! empty( $options->getMatomoId() ) && ! empty( $options->getMatomoSiteId() );
+}
+
+/**
+ * The Matomo cookie consent calls for a set of granted categories.
+ *
+ * Matomo belongs to the Analytics category. Until it is granted, Matomo
+ * measures without cookies, as Google's tag does under a denied Consent Mode.
+ *
+ * @since 10.4.1
+ *
+ * @param string[] $granted The granted categories.
+ *
+ * @return string
+ */
+function seopress_user_consent_matomo_for( array $granted ) {
+	$js = "_paq.push(['requireCookieConsent']);\n";
+
+	if ( in_array( 'analytics', $granted, true ) ) {
+		$js .= "_paq.push(['setCookieConsentGiven']);\n";
+	}
+
+	return $js;
+}
+
+/**
+ * The Matomo cookie consent calls, resolved by the browser.
+ *
+ * @since 10.4.1
+ *
+ * @return string
+ */
+function seopress_user_consent_matomo_js() {
+	return "_paq.push(['requireCookieConsent']);\n"
+		. "(function(g){if(g&&g.indexOf('analytics')>-1){_paq.push(['setCookieConsentGiven']);}})(" . seopress_user_consent_js_categories() . ");\n";
+}
+
+/**
+ * The WP Consent API categories the banner answers, and what each one needs.
+ *
+ * Plugins supporting the WP Consent API ask about its own five categories. The
+ * banner relays its answer to each of them: Necessary allows `functional`,
+ * Analytics both statistics categories, Advertising `marketing`. The banner
+ * asks nothing about `preferences`, so it is allowed only when the visitor
+ * accepted every category.
+ *
+ * @since 10.5.0
+ *
+ * @return array WP Consent API categories mapped to the categories that must all be granted.
+ */
+function seopress_user_consent_wp_consent_categories() {
+	$categories = array(
+		'functional'           => array( 'necessary' ),
+		'preferences'          => array( 'analytics', 'advertising' ),
+		'statistics'           => array( 'analytics' ),
+		'statistics-anonymous' => array( 'analytics' ),
+		'marketing'            => array( 'advertising' ),
+	);
+
+	/**
+	 * Filter which consent categories allow each WP Consent API category.
+	 *
+	 * `'preferences' => array( 'necessary' )` allows it for every visitor who
+	 * answered, `array( 'analytics' )` once Analytics is granted. Only the five
+	 * categories above are relayed: any other key is dropped.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array $categories WP Consent API categories mapped to the categories that must all be granted.
+	 */
+	$filtered = apply_filters( 'seopress_user_consent_wp_consent_categories', $categories );
+
+	if ( ! is_array( $filtered ) ) {
+		return $categories;
+	}
+
+	// Every category, not only the ones this site offers.
+	$known = seopress_user_consent_category_slugs();
+	$clean = array();
+
+	foreach ( $filtered as $category => $needed ) {
+		if ( ! isset( $categories[ $category ] ) || ! is_array( $needed ) ) {
+			continue;
+		}
+
+		$needed = array_values( array_intersect( $needed, $known ) );
+
+		// A category needing only unknown slugs waits for every category, rather than allowing it on nothing.
+		$clean[ $category ] = empty( $needed ) ? array( 'analytics', 'advertising' ) : $needed;
+	}
+
+	return $clean;
+}
+
+/**
+ * Whether the cookie banner asks the current visitor for consent.
+ *
+ * The same conditions as the banner script being enqueued: the Analytics
+ * module on, consent requested, and a visitor whose role is not excluded.
+ *
+ * @since 10.5.0
+ *
+ * @return bool
+ */
+function seopress_user_consent_banner_is_active() {
+	if ( '1' !== seopress_get_toggle_option( 'google-analytics' ) ) {
+		return false;
+	}
+
+	if ( '1' !== seopress_get_service( 'GoogleAnalyticsOption' )->getDisable() ) {
+		return false;
+	}
+
+	return ! seopress_user_consent_role_is_excluded();
 }

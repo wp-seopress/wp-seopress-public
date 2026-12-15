@@ -6,14 +6,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * REST endpoint for saving user panel expand/collapse preferences.
  *
  * @since 9.8.0
  */
-class UserPanelsState implements ExecuteHooks {
+class UserPanelsState implements ExecuteHooksRestApi {
 
 	/**
 	 * User meta key for storing panels state.

@@ -284,14 +284,16 @@ if ( 'term.php' === $pagenow || 'edit-tags.php' === $pagenow ) { ?>
 						</p>
 						<p>
 							<label for="seopress_robots_index_meta">
-								<input type="checkbox" name="seopress_robots_index" id="seopress_robots_index_meta"
-									value="yes" <?php echo checked( $seopress_robots_index, 'yes', false ); ?>
-								<?php echo esc_attr( $disabled['robots_index'] ); ?>/>
 								<?php
-									echo wp_kses_post( __( 'Do not display this page in search engine results / XML - HTML sitemaps <strong>(noindex)</strong>', 'wp-seopress' ) );
-									echo seopress_tooltip( esc_html__( '"noindex" robots meta tag', 'wp-seopress' ), wp_kses_post( __( 'By checking this option, you will add a meta robots tag with the value "noindex". <br>Search engines will not index this URL in the search results.', 'wp-seopress' ) ), esc_html( '<meta name="robots" content="noindex" />' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Callers pass strings already escaped with esc_html__() / wp_kses_post().
+									esc_html_e( 'Search engine indexing', 'wp-seopress' );
+									echo seopress_tooltip( esc_html__( '"noindex" robots meta tag', 'wp-seopress' ), esc_html__( 'A page set to noindex is also removed from the XML and HTML sitemaps.', 'wp-seopress' ), esc_html( '<meta name="robots" content="noindex" />' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Callers pass strings already escaped with esc_html__() / wp_kses_post().
 								?>
 							</label>
+							<select name="seopress_robots_index" id="seopress_robots_index_meta" <?php echo esc_attr( $disabled['robots_index'] ); ?>>
+								<?php foreach ( \SEOPress\Helpers\Metas\RobotIndex::get_options( $post->ID ) as $seopress_index_option ) { ?>
+									<option value="<?php echo esc_attr( $seopress_index_option['value'] ); ?>" <?php selected( $seopress_robots_index, $seopress_index_option['value'] ); ?>><?php echo esc_html( $seopress_index_option['label'] ); ?></option>
+								<?php } ?>
+							</select>
 						</p>
 						<p>
 							<label for="seopress_robots_follow_meta">

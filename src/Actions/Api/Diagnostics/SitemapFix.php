@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * REST endpoint applying one-click fixes surfaced by the sitemap diagnostic.
@@ -20,7 +20,7 @@ use SEOPress\Core\Hooks\ExecuteHooks;
  *
  * @since 10.0.0
  */
-class SitemapFix implements ExecuteHooks {
+class SitemapFix implements ExecuteHooksRestApi {
 
 	const RATE_LIMIT_WINDOW_SEC = 3;
 	const RATE_LIMIT_TRANSIENT  = 'seopress_sitemap_fix_rl_';

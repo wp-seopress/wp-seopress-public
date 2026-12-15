@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Dashboard Settings
  */
-class DashboardSettings implements ExecuteHooks {
+class DashboardSettings implements ExecuteHooksRestApi {
 	/**
 	 * The Dashboard Settings hooks.
 	 *

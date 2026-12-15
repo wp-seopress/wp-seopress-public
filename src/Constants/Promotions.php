@@ -80,6 +80,27 @@ abstract class Promotions {
 	const DEFAULT_TTL = 21600;
 
 	/**
+	 * Shortest cache TTL in seconds (1 hour) accepted from the `cache_ttl`
+	 * field of the remote response.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @var int
+	 */
+	const MIN_TTL = 3600;
+
+	/**
+	 * Longest cache TTL in seconds (1 day) accepted from the `cache_ttl`
+	 * field of the remote response. Once the feed is corrected, every site
+	 * fetches it again within this delay.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @var int
+	 */
+	const MAX_TTL = 86400;
+
+	/**
 	 * The extended cache TTL in seconds when API fails (1 hour).
 	 *
 	 * @since 9.6.0

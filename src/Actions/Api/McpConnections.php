@@ -5,7 +5,7 @@ namespace SEOPress\Actions\Api;
 defined( 'ABSPATH' ) || exit;
 
 use SEOPress\Actions\Abilities\McpOauthStore;
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Let a signed-in user cut off an AI client that holds a token for their account.
@@ -21,7 +21,7 @@ use SEOPress\Core\Hooks\ExecuteHooks;
  *
  * @since 10.3.0
  */
-class McpConnections implements ExecuteHooks {
+class McpConnections implements ExecuteHooksRestApi {
 
 	/**
 	 * REST namespace of the route.

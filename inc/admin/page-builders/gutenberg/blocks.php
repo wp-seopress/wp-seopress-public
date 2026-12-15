@@ -34,6 +34,14 @@ add_action( 'init', 'seopress_register_blocks', 10 );
  * Register blocks
  */
 function seopress_register_blocks() {
+	// A release ships the block.json files as a PHP manifest (bin/build-blocks-manifest.php),
+	// so WordPress 6.7+ registers each block without reading and decoding its file.
+	// Without the manifest (a git checkout) or before 6.7, the block.json files are read.
+	$blocks_manifest = SEOPRESS_PATH_PUBLIC . '/editor/blocks/blocks-manifest.php';
+	if ( function_exists( 'wp_register_block_metadata_collection' ) && file_exists( $blocks_manifest ) ) {
+		wp_register_block_metadata_collection( SEOPRESS_PATH_PUBLIC . '/editor/blocks', $blocks_manifest );
+	}
+
 	require_once __DIR__ . '/blocks/faq/block.php';
 	require_once __DIR__ . '/blocks/faq-v2/block.php';
 	require_once __DIR__ . '/blocks/sitemap/block.php';
@@ -122,23 +130,14 @@ function seopress_register_blocks() {
 	);
 	wp_set_script_translations( 'wpseopress/sitemap', 'wp-seopress' );
 
-	// FAQ v2.
-	register_block_type(
-		SEOPRESS_PATH_PUBLIC . '/editor/blocks/faq-v2',
-		array(
-			'attributes' => array(
-				'printSchema' => array(
-					'type'    => 'boolean',
-					'default' => true,
-				),
-				'schema'      => array(
-					'type'    => 'object',
-					'default' => array(),
-				),
-			),
-		)
-	);
+	// FAQ v2. Its attributes come from block.json: an `attributes` argument here
+	// would replace that list, and the editor, which reads it from the server,
+	// would drop every attribute missing from it on save.
+	register_block_type( SEOPRESS_PATH_PUBLIC . '/editor/blocks/faq-v2' );
 	wp_set_script_translations( 'wpseopress/faq-block-v2', 'wp-seopress' );
+
+	// FAQ v2 question: a static block, registered for its front-end style.
+	register_block_type( SEOPRESS_PATH_PUBLIC . '/editor/blocks/faq-item' );
 
 	// The FAQ v2 schema is printed at render time, not stored in the block markup.
 	add_filter( 'render_block', 'seopress_block_faq_v2_render_schema', 10, 2 );

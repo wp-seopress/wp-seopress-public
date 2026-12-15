@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * REST endpoints backing the admin command palette.
@@ -18,7 +18,7 @@ use SEOPress\Core\Hooks\ExecuteHooks;
  *
  * @since 9.8.0
  */
-class Commands implements ExecuteHooks {
+class Commands implements ExecuteHooksRestApi {
 
 	const USER_META_RECENT      = 'seopress_command_palette_recent';
 	const MAX_RECENT            = 8;

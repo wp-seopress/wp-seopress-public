@@ -4,7 +4,7 @@
  * Plugin URI: https://www.seopress.org/
  * Description: One of the best SEO plugins for WordPress.
  * Author: The SEO Guys at SEOPress
- * Version: 10.4
+ * Version: 10.5
  * Author URI: https://www.seopress.org/
  * License: GPLv3 or later
  * Text Domain: wp-seopress
@@ -39,7 +39,7 @@ defined( 'ABSPATH' ) || exit( 'Please don’t call the plugin directly. Thanks :
 /**
  * Define constants
  */
-define( 'SEOPRESS_VERSION', '10.4' );
+define( 'SEOPRESS_VERSION', '10.5' );
 define( 'SEOPRESS_AUTHOR', 'Benjamin Denis' );
 define( 'SEOPRESS_PLUGIN_DIR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'SEOPRESS_PLUGIN_DIR_URL', plugin_dir_url( __FILE__ ) );
@@ -224,9 +224,51 @@ function seopress_maybe_run_upgrades() {
 		}
 	}
 
+	// 10.5.0: complete the post type archive titles still holding the broken default.
+	if ( version_compare( $stored, '10.5.0', '<' ) ) {
+		seopress_upgrade_cpt_archive_title_default();
+
+		// 10.5.0: redirections imported from SmartCrawl kept their leading slash and never matched.
+		\SEOPress\Helpers\RedirectionOrigin::repair_leading_slash();
+	}
+
 	update_option( 'seopress_db_version', SEOPRESS_VERSION, false );
 }
 add_action( 'admin_init', 'seopress_maybe_run_upgrades' );
+
+/**
+ * Add the missing %%sitetitle%% to the post type archive titles saved with the broken default.
+ *
+ * Until 10.5.0 the default archive title was built by a sprintf() with three placeholders
+ * for four arguments, and activation stored "%%cpt_plural%% %%current_pagination%% %%sep%%"
+ * for every post type. Only a title still equal to that string is replaced: a title the
+ * user edited is left as it is.
+ *
+ * @since 10.5.0
+ *
+ * @return void
+ */
+function seopress_upgrade_cpt_archive_title_default() {
+	$titles = get_option( 'seopress_titles_option_name' );
+
+	if ( ! is_array( $titles ) || empty( $titles['seopress_titles_archive_titles'] ) || ! is_array( $titles['seopress_titles_archive_titles'] ) ) {
+		return;
+	}
+
+	$broken  = '%%cpt_plural%% %%current_pagination%% %%sep%%';
+	$changed = false;
+
+	foreach ( $titles['seopress_titles_archive_titles'] as $post_type => $settings ) {
+		if ( is_array( $settings ) && isset( $settings['title'] ) && $broken === $settings['title'] ) {
+			$titles['seopress_titles_archive_titles'][ $post_type ]['title'] = \SEOPress\Constants\MetasDefaultValues::getArchiveTitlePostType();
+			$changed = true;
+		}
+	}
+
+	if ( $changed ) {
+		update_option( 'seopress_titles_option_name', $titles );
+	}
+}
 
 /**
  * Loads the SEOPress admin + core + API
@@ -294,6 +336,7 @@ function seopress_plugins_loaded( $hook ) { // phpcs:ignore
 
 	if ( is_admin() ) {
 		include_once $plugin_dir . 'inc/admin/page-builders/classic/classic-editor.php';
+		include_once $plugin_dir . 'inc/admin/page-builders/gutenberg/link-rel.php';
 	}
 }
 add_action( 'plugins_loaded', 'seopress_plugins_loaded', 999 );
@@ -339,10 +382,18 @@ function seopress_dyn_variables_init( $variables, $post = '', $is_oembed = false
 		return array();
 	}
 
-	// Use memoized function for dynamic variable retrieval.
+	// The title, description and social tags printed in one wp_head run all
+	// resolve the same variables for the same query: compute them once per run.
+	// Anywhere else (REST previews, WP-CLI) the query or the options may change
+	// between two calls, so each call computes its own.
+	if ( doing_action( 'wp_head' ) ) {
+		return SEOPress\Helpers\Metas\HeadDynamicVariables::get()( $variables, $post, $is_oembed );
+	}
+
 	return SEOPress\Helpers\CachedMemoizeFunctions::memoize( 'seopress_get_dynamic_variables' )( $variables, $post, $is_oembed );
 }
 add_filter( 'seopress_dyn_variables_fn', 'seopress_dyn_variables_init', 10, 3 );
+add_action( 'wp_head', array( 'SEOPress\Helpers\Metas\HeadDynamicVariables', 'reset' ), PHP_INT_MIN );
 
 /**
  * Loads the JS/CSS in admin
@@ -691,6 +742,13 @@ function seopress_admin_body_class( $classes ) {
 	if ( in_array( $current_page, $seopress_pages, true ) ) {
 		$classes .= ' seopress-styles';
 
+		// Site Audit (PRO) takes the page styles but, unlike the settings
+		// screens, reserves no room above its content for a fixed admin
+		// header: the header stays in the flow there (header.css).
+		if ( 'seopress-bot-batch' === $current_page ) {
+			$classes .= ' seopress-admin-header-in-flow';
+		}
+
 		// Additional class for specific pages.
 		if ( 'seopress-option' === $current_page ) {
 			$classes .= ' seopress-dashboard';
@@ -722,7 +780,7 @@ add_filter( 'admin_body_class', 'seopress_admin_body_class', 100 );
 /**
  * Plugin action links.
  *
- * @param string $links Plugin action links.
+ * @param array  $links Plugin action links.
  * @param string $file Plugin file.
  * @return array $links Plugin action links.
  */
@@ -733,6 +791,12 @@ function seopress_plugin_action_links( $links, $file ) {
 	}
 
 	if ( $file === $this_plugin ) {
+		// A callback hooked earlier can return null or a string for our row
+		// (seen with Jetpack Sync). array_unshift() would throw on PHP 8.
+		if ( ! is_array( $links ) ) {
+			$links = array();
+		}
+
 		// Define action links.
 		$settings_link = '<a href="' . admin_url( 'admin.php?page=seopress-option' ) . '">' . __( 'Settings', 'wp-seopress' ) . '</a>';
 		$wizard_link   = '<a href="' . admin_url( 'admin.php?page=seopress-setup' ) . '">' . __( 'Configuration Wizard', 'wp-seopress' ) . '</a>';

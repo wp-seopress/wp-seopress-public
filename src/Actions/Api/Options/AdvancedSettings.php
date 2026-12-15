@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Advanced Settings
  */
-class AdvancedSettings implements ExecuteHooks {
+class AdvancedSettings implements ExecuteHooksRestApi {
 	/**
 	 * The Advanced Settings hooks.
 	 *
@@ -88,7 +88,7 @@ class AdvancedSettings implements ExecuteHooks {
 		}
 
 		// Sanitize using the same function as PHP form saves.
-		$sanitized_options = seopress_sanitize_options_fields( $new_options );
+		$sanitized_options = seopress_sanitize_options_fields( $new_options, 'seopress_advanced_option_name' );
 
 		update_option( 'seopress_advanced_option_name', $sanitized_options );
 

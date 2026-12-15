@@ -31,9 +31,9 @@ function seopress_admin_bar_links() {
 		// Get the object ID.
 		$current_id = get_queried_object_id() ? get_queried_object_id() : null;
 
-		if ( get_post_meta( $current_id, '_seopress_robots_index', true ) && is_singular() ) {
+		if ( is_singular() && \SEOPress\Helpers\Metas\RobotIndex::is_noindex( $current_id ) ) {
 			$metarobots = true;
-		} elseif ( isset( $current_id ) && (
+		} elseif ( ! is_singular() && isset( $current_id ) && (
 			seopress_get_service( 'TitleOption' )->getSingleCptNoIndex( $current_id ) ||
 			seopress_get_service( 'TitleOption' )->getTitleNoIndex() ||
 			true === post_password_required( $current_id )
@@ -41,7 +41,7 @@ function seopress_admin_bar_links() {
 			$metarobots = true;
 		} elseif (
 			'1' === seopress_get_service( 'TitleOption' )->getTitleNoIndex() ||
-			'1' !== get_option( 'blog_public' )
+			'1' !== (string) get_option( 'blog_public' )
 		) {
 			$metarobots = true;
 		}
@@ -97,7 +97,18 @@ function seopress_admin_bar_links() {
 
 	$counter = '';
 	if ( '1' !== seopress_get_service( 'AdvancedOption' )->getAppearanceAdminBarCounter() && $total > 0 ) {
-		$counter = '<div class="wp-core-ui wp-ui-notification seopress-menu-notification-counter">' . $total . '</div>';
+		// The bubble uses the same style as WordPress update counts: say what it
+		// counts, on hover and to screen readers, so it is not read as updates.
+		$counter_label = sprintf(
+			/* translators: %d: number of SEO notifications listed on the SEO dashboard. */
+			_n( '%d SEO notification to review', '%d SEO notifications to review', $total, 'wp-seopress' ),
+			$total
+		);
+
+		// The bare number is visual only; screen readers get the sentence. Kept
+		// outside the bubble, where the admin bar line height would move the number.
+		$counter  = '<div class="wp-core-ui wp-ui-notification seopress-menu-notification-counter" title="' . esc_attr( $counter_label ) . '" aria-hidden="true">' . absint( $total ) . '</div>';
+		$counter .= '<span class="screen-reader-text">' . esc_html( $counter_label ) . '</span>';
 
 		$counter = apply_filters( 'seopress_adminbar_counter', $counter, $total );
 	}
@@ -171,54 +182,33 @@ function seopress_admin_bar_links() {
 		}
 	}
 
-	$wp_admin_bar->add_menu(
-		array(
-			'parent' => 'seopress',
-			'id'     => 'seopress_custom_sub_menu_titles',
-			'title'  => __( 'Titles & Metas', 'wp-seopress' ),
-			'href'   => admin_url( 'admin.php?page=seopress-titles' ),
-		)
+	$module_items = array(
+		'titles'           => array( 'seopress_custom_sub_menu_titles', __( 'Titles & Metas', 'wp-seopress' ) ),
+		'xml-sitemap'      => array( 'seopress_custom_sub_menu_xml_sitemap', __( 'XML - HTML Sitemap', 'wp-seopress' ) ),
+		'social'           => array( 'seopress_custom_sub_menu_social', __( 'Social Networks', 'wp-seopress' ) ),
+		'google-analytics' => array( 'seopress_custom_sub_menu_google_analytics', __( 'Analytics', 'wp-seopress' ) ),
+		'instant-indexing' => array( 'seopress_custom_sub_menu_instant_indexing', __( 'Instant Indexing', 'wp-seopress' ) ),
+		'advanced'         => array( 'seopress_custom_sub_menu_advanced', __( 'Advanced', 'wp-seopress' ) ),
 	);
-	$wp_admin_bar->add_menu(
-		array(
-			'parent' => 'seopress',
-			'id'     => 'seopress_custom_sub_menu_xml_sitemap',
-			'title'  => __( 'XML - HTML Sitemap', 'wp-seopress' ),
-			'href'   => admin_url( 'admin.php?page=seopress-xml-sitemap' ),
-		)
-	);
-	$wp_admin_bar->add_menu(
-		array(
-			'parent' => 'seopress',
-			'id'     => 'seopress_custom_sub_menu_social',
-			'title'  => __( 'Social Networks', 'wp-seopress' ),
-			'href'   => admin_url( 'admin.php?page=seopress-social' ),
-		)
-	);
-	$wp_admin_bar->add_menu(
-		array(
-			'parent' => 'seopress',
-			'id'     => 'seopress_custom_sub_menu_google_analytics',
-			'title'  => __( 'Analytics', 'wp-seopress' ),
-			'href'   => admin_url( 'admin.php?page=seopress-google-analytics' ),
-		)
-	);
-	$wp_admin_bar->add_menu(
-		array(
-			'parent' => 'seopress',
-			'id'     => 'seopress_custom_sub_menu_instant_indexing',
-			'title'  => __( 'Instant Indexing', 'wp-seopress' ),
-			'href'   => admin_url( 'admin.php?page=seopress-instant-indexing' ),
-		)
-	);
-	$wp_admin_bar->add_menu(
-		array(
-			'parent' => 'seopress',
-			'id'     => 'seopress_custom_sub_menu_advanced',
-			'title'  => __( 'Advanced', 'wp-seopress' ),
-			'href'   => admin_url( 'admin.php?page=seopress-advanced' ),
-		)
-	);
+
+	foreach ( $module_items as $module => $item ) {
+		// A turned off module is left out on the front end. In wp-admin it is
+		// printed hidden, so the Dashboard toggle can show it again.
+		if ( ! is_admin() && \SEOPress\Helpers\ModuleMenu::is_hidden( $module ) ) {
+			continue;
+		}
+
+		$wp_admin_bar->add_menu(
+			array(
+				'parent' => 'seopress',
+				'id'     => $item[0],
+				'title'  => $item[1],
+				'href'   => admin_url( 'admin.php?page=' . \SEOPress\Helpers\ModuleMenu::PAGES[ $module ] ),
+				'meta'   => array( 'class' => \SEOPress\Helpers\ModuleMenu::classes( $module ) ),
+			)
+		);
+	}
+
 	$wp_admin_bar->add_menu(
 		array(
 			'parent' => 'seopress',

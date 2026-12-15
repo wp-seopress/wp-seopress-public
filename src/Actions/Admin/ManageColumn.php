@@ -16,6 +16,13 @@ use SEOPress\Services\TagsToString;
 class ManageColumn implements ExecuteHooksBackend {
 
 	/**
+	 * The class PRO matches its automatic schemas with, since PRO 9.8.
+	 *
+	 * @since 10.5.0
+	 */
+	const PRO_SCHEMAS_MATCHER = '\\SEOPressPro\\Services\\Schemas\\AutomaticSchemasMatcher';
+
+	/**
 	 * The TagsToString service.
 	 *
 	 * @var TagsToString
@@ -188,7 +195,9 @@ class ManageColumn implements ExecuteHooksBackend {
 		if ( seopress_get_service( 'AdvancedOption' )->getAppearanceOutboundCol() === '1' ) {
 			$columns['seopress_outbound'] = __( 'Outbound links', 'wp-seopress' );
 		}
-		if ( seopress_get_service( 'AdvancedOption' )->getAppearanceScoreCol() === '1' ) {
+		// The score is the content analysis verdict, which a role blocked from
+		// the content analysis under Advanced > Security does not see.
+		if ( seopress_get_service( 'AdvancedOption' )->getAppearanceScoreCol() === '1' && ! seopress_metabox_role_is_blocked( 'CONTENT_ANALYSIS' ) ) {
 			$columns['seopress_score'] = __( 'Score', 'wp-seopress' );
 		}
 		if ( seopress_get_service( 'AdvancedOption' )->getAppearanceSchemaCol() === '1' ) {
@@ -358,6 +367,11 @@ class ManageColumn implements ExecuteHooksBackend {
 				break;
 
 			case 'seopress_score':
+				// Another plugin can add the column back: the cell stays empty.
+				if ( seopress_metabox_role_is_blocked( 'CONTENT_ANALYSIS' ) ) {
+					return;
+				}
+
 				$score = seopress_get_service( 'ContentAnalysisDatabase' )->getData( $post_id, array( 'score' ) );
 
 				if ( ! isset( $score ) ) {
@@ -578,6 +592,23 @@ class ManageColumn implements ExecuteHooksBackend {
 	}
 
 	/**
+	 * The automatic schemas matcher of PRO, when the running PRO ships one.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @return object|null An object with a `forPost( int $post_id )` method.
+	 */
+	protected function getProSchemasMatcher() {
+		$matcher_class = static::PRO_SCHEMAS_MATCHER;
+
+		if ( ! class_exists( $matcher_class ) || ! method_exists( $matcher_class, 'forPost' ) ) {
+			return null;
+		}
+
+		return new $matcher_class();
+	}
+
+	/**
 	 * Get automatic schemas that apply to a specific post.
 	 *
 	 * @since 9.6
@@ -615,6 +646,27 @@ class ManageColumn implements ExecuteHooksBackend {
 		$disabled_schemas = get_post_meta( $post_id, '_seopress_pro_rich_snippets_disable', true );
 		if ( ! is_array( $disabled_schemas ) ) {
 			$disabled_schemas = array();
+		}
+
+		// PRO reads its own rules, the front end prints from the same matcher:
+		// the View rule (Single / Archive), rules stored as a bare post type,
+		// schemas printed on archives only. The rules below are read for an
+		// older PRO without the matcher.
+		$matcher = $this->getProSchemasMatcher();
+		if ( null !== $matcher ) {
+			$matching_schema_ids = array();
+
+			foreach ( (array) $matcher->forPost( (int) $post_id ) as $schema_id ) {
+				$schema_id = (int) $schema_id;
+
+				if ( isset( $disabled_schemas[ $schema_id ] ) && '1' === $disabled_schemas[ $schema_id ] ) {
+					continue;
+				}
+
+				$matching_schema_ids[ $schema_id ] = $schema_id;
+			}
+
+			return array_values( $matching_schema_ids );
 		}
 
 		// Query all automatic schemas.

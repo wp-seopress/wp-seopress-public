@@ -99,7 +99,9 @@ if ( '1' !== seopress_get_service( 'TitleOption' )->getNoSiteLinksSearchBox() ) 
 		// and no value can close the script element.
 		$encoded = seopress_json_ld_encode( $website_schema );
 
-		$jsonld  = '<script id="website-schema" type="application/ld+json">';
+		// `type` first: some translation plugins (Weglot) only find JSON-LD
+		// whose tag opens with `<script type=`.
+		$jsonld  = '<script type="application/ld+json" id="website-schema">';
 		$jsonld .= $encoded;
 		$jsonld .= '</script>';
 		$jsonld .= "\n";
@@ -663,7 +665,7 @@ function seopress_social_fb_desc_hook() {
 		} elseif ( '1' === seopress_get_service( 'SocialOption' )->getSocialFacebookOGEnable() && function_exists( 'seopress_titles_the_description_content' ) && '' !== ( $seo_value = seopress_titles_the_description_content() ) ) {
 			$seopress_social_og_desc .= '<meta property="og:description" content="' . esc_attr( $seo_value ) . '">';
 			$seopress_social_og_desc .= "\n";
-		} elseif ( '1' === seopress_get_service( 'SocialOption' )->getSocialFacebookOGEnable() && null !== $post && has_excerpt( $post->ID ) ) {
+		} elseif ( '1' === seopress_get_service( 'SocialOption' )->getSocialFacebookOGEnable() && null !== $post && has_excerpt( $post->ID ) && true !== post_password_required( $post ) ) {
 			$seopress_social_og_desc .= '<meta property="og:description" content="' . wp_trim_words( esc_attr( stripslashes_deep( wp_filter_nohtml_kses( $post->post_excerpt ) ) ), $seopress_excerpt_length ) . '">';
 			$seopress_social_og_desc .= "\n";
 		}
@@ -1238,7 +1240,7 @@ function seopress_social_twitter_desc_hook() {
 			$seopress_social_twitter_card_desc .= '<meta name="twitter:description" content="' . esc_attr( seopress_social_fb_desc_post_option() ) . '">';
 		} elseif ( function_exists( 'seopress_titles_the_description_content' ) && '' !== ( $seo_value = seopress_titles_the_description_content() ) ) {
 			$seopress_social_twitter_card_desc .= '<meta name="twitter:description" content="' . esc_attr( $seo_value ) . '">';
-		} elseif ( null !== $post && has_excerpt( $post->ID ) ) {
+		} elseif ( null !== $post && has_excerpt( $post->ID ) && true !== post_password_required( $post ) ) {
 			$seopress_social_twitter_card_desc .= '<meta name="twitter:description" content="' . wp_trim_words( esc_attr( stripslashes_deep( wp_filter_nohtml_kses( $post->post_excerpt ) ) ), $seopress_excerpt_length ) . '">';
 		}
 

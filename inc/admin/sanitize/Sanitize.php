@@ -10,11 +10,12 @@ defined( 'ABSPATH' ) || exit( 'Please don&rsquo;t call the plugin directly. Than
 /**
  * Sanitize options fields
  *
- * @param array $input Input.
+ * @param array  $input       Input.
+ * @param string $option_name Name of the option being saved, empty when the caller does not say.
  *
  * @return array Sanitized input.
  */
-function seopress_sanitize_options_fields( $input ) {
+function seopress_sanitize_options_fields( $input, $option_name = '' ) {
 	$seopress_sanitize_fields = array(
 		'seopress_social_facebook_img_attachment_id',
 		'seopress_social_facebook_img_attachment_width',
@@ -31,6 +32,7 @@ function seopress_sanitize_options_fields( $input ) {
 		'seopress_titles_archives_search_desc',
 		'seopress_titles_archives_404_title',
 		'seopress_titles_archives_404_desc',
+		'seopress_titles_pagination_format',
 		'seopress_xml_sitemap_html_exclude',
 		'seopress_xml_sitemap_html_mapping',
 		'seopress_social_knowledge_name',
@@ -141,6 +143,12 @@ function seopress_sanitize_options_fields( $input ) {
 				$options         = get_option( 'seopress_google_analytics_option_name' );
 				$input[ $value ] = isset( $options[ $value ] ) ? $options[ $value ] : '';
 			}
+		} elseif ( isset( $input[ $value ] ) && 'seopress_google_analytics_cb_width' === $value ) {
+			// Written into the cookie bar's inline stylesheet.
+			$input[ $value ] = \SEOPress\Helpers\CssValue::width( $input[ $value ] );
+		} elseif ( isset( $input[ $value ] ) && in_array( $value, array( 'seopress_google_analytics_cb_backdrop_bg', 'seopress_google_analytics_cb_bg', 'seopress_google_analytics_cb_txt_col', 'seopress_google_analytics_cb_lk_col', 'seopress_google_analytics_cb_btn_bg', 'seopress_google_analytics_cb_btn_col', 'seopress_google_analytics_cb_btn_bg_hov', 'seopress_google_analytics_cb_btn_col_hov', 'seopress_google_analytics_cb_btn_sec_bg', 'seopress_google_analytics_cb_btn_sec_col', 'seopress_google_analytics_cb_btn_sec_bg_hov', 'seopress_google_analytics_cb_btn_sec_col_hov' ), true ) ) {
+			// Written into the cookie bar's inline stylesheet.
+			$input[ $value ] = \SEOPress\Helpers\CssValue::color( $input[ $value ] );
 		} elseif ( isset( $input[ $value ] ) && in_array( $value, array( 'seopress_google_analytics_download_tracking', 'seopress_google_analytics_affiliate_tracking' ), true ) ) {
 			// Both end up in a regular expression inside the inline GA snippet.
 			$input[ $value ] = seopress_sanitize_tracking_patterns( $input[ $value ] );
@@ -177,6 +185,7 @@ function seopress_sanitize_options_fields( $input ) {
 				'seopress_titles_archives_search_desc',
 				'seopress_titles_archives_404_title',
 				'seopress_titles_archives_404_desc',
+				'seopress_titles_pagination_format',
 			);
 			if ( in_array( $value, $preserve_whitespace_fields, true ) ) {
 				// Mirror wp_strip_all_tags() (script/style block removal +
@@ -237,5 +246,31 @@ function seopress_sanitize_options_fields( $input ) {
 		$input['seopress_advanced_abilities_api_mcp_disabled'] = array_values( array_unique( $names ) );
 	}
 
-	return $input;
+	// This function is the register_setting() callback of every SEOPress
+	// option, so update_option() hands it whatever is being written: null
+	// when options.php gets no field, a string from an import. Listeners are
+	// promised an array.
+	if ( ! is_array( $input ) ) {
+		return $input;
+	}
+
+	/**
+	 * Filter the sanitized options before they are stored.
+	 *
+	 * Lets an add-on sanitize the keys it adds to a settings screen it
+	 * extends, instead of having them stored exactly as submitted.
+	 *
+	 * Runs for every SEOPress option (titles, social, sitemaps, analytics,
+	 * advanced, instant indexing, tools, PRO...), on settings screens, REST
+	 * saves, imports and any update_option() of those options. Check
+	 * $option_name to act on your own option only.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param array  $input       Sanitized options.
+	 * @param string $option_name Name of the option being saved, for example
+	 *                            'seopress_social_option_name'. Empty when the
+	 *                            caller did not pass it.
+	 */
+	return apply_filters( 'seopress_sanitize_options_fields', $input, $option_name );
 }

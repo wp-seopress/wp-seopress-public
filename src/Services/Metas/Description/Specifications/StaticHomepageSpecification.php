@@ -61,7 +61,9 @@ class StaticHomepageSpecification {
 		if ( $context['is_front_page'] && $post && empty( $description_value ) ) {
 			$value = seopress_get_service( 'TitleOption' )->getHomeDescriptionTitle();
 
-			if ( ! empty( $value ) ) {
+			// A Home template holding only spaces is an empty one: the front page
+			// then gets the Pages template, as in the front end.
+			if ( '' !== trim( (string) $value ) ) {
 				return true;
 			}
 		}

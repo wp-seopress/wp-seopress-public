@@ -36,7 +36,7 @@ function seopress_oembed_title_hook( $post ) {
 	} elseif ( get_post_meta( $post->ID, '_seopress_titles_title', true ) !== '' ) {
 		$seopress_oembed_title = get_post_meta( $post->ID, '_seopress_titles_title', true );
 	} elseif ( get_the_title( $post ) !== '' ) {
-		if ( (int) get_option( 'page_on_front' ) === $post->ID && null !== seopress_get_service( 'TitleOption' )->getHomeSiteTitle() ) {
+		if ( (int) get_option( 'page_on_front' ) === $post->ID && '' !== trim( (string) seopress_get_service( 'TitleOption' )->getHomeSiteTitle() ) ) {
 			$seopress_oembed_title = esc_attr( seopress_get_service( 'TitleOption' )->getHomeSiteTitle() );
 		} else {
 			$seopress_oembed_title = the_title_attribute(
@@ -77,12 +77,9 @@ function seopress_oembed_title_hook( $post ) {
 		}
 
 		foreach ( $matches2['1'] as $key => $value ) {
-			// One entry per placeholder, the primary term first, as in the
+			// One entry per placeholder, resolved and filtered as in the
 			// title and meta description.
-			$term  = \SEOPress\Helpers\Metas\PrimaryTerm::get_display_term( $post->ID, $value );
-			$terms = null !== $term ? esc_attr( $term->name ) : '';
-
-			$seopress_titles_ct_template_replace_array[] = apply_filters( 'seopress_titles_custom_tax', $terms, $value );
+			$seopress_titles_ct_template_replace_array[] = \SEOPress\Tags\Custom\CustomTerm::resolve( $post, $value );
 		}
 	}
 

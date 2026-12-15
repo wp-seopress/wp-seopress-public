@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Woocommerce Settings
  */
-class WoocommerceSettings implements ExecuteHooks {
+class WoocommerceSettings implements ExecuteHooksRestApi {
 	/**
 	 * The Woocommerce Settings hooks.
 	 *

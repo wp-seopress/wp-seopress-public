@@ -73,6 +73,11 @@ class Single {
 					return null;
 				}
 
+				// Same for a noindex post type, when the query was replaced by a filter.
+				if ( \SEOPress\Helpers\NoIndexPostTypes::is_post_excluded( $post ) ) {
+					return null;
+				}
+
 				// Skip entries WPML no longer serves, whether their language was
 				// hidden or removed from the site without its content being
 				// deleted. Both helpers are no-ops without WPML.

@@ -39,6 +39,14 @@ class MetaboxRestProxy implements ExecuteHooksBackend {
 	const MAX_BATCH_ROUTES = 20;
 
 	/**
+	 * Methods a POST may ask to be dispatched as, through _method.
+	 *
+	 * PUT is what the metabox save routes are registered with. Anything else
+	 * is refused rather than quietly sent as a POST.
+	 */
+	const METHOD_OVERRIDES = array( 'PUT' );
+
+	/**
 	 * The MetaboxRestProxy hooks.
 	 *
 	 * @return void
@@ -104,6 +112,20 @@ class MetaboxRestProxy implements ExecuteHooksBackend {
 			$method = 'GET';
 		}
 
+		// The metabox saves are PUT routes. The browser sends them as a POST
+		// carrying the method in _method, as core's REST server accepts, so
+		// they reach admin-ajax like every other metabox call (see #2275).
+		// Only honoured on a POST: a GET link must never trigger a write.
+		if ( 'POST' === $method && isset( $_GET['_method'] ) ) {
+			$override = strtoupper( sanitize_text_field( wp_unslash( $_GET['_method'] ) ) );
+
+			if ( ! in_array( $override, self::METHOD_OVERRIDES, true ) ) {
+				wp_send_json_error( array( 'message' => 'invalid_method' ), 400 );
+			}
+
+			$method = $override;
+		}
+
 		$request = new \WP_REST_Request( $method, $path );
 
 		// Query string travels in the route tail (e.g. ?target_keywords=...).
@@ -113,15 +135,16 @@ class MetaboxRestProxy implements ExecuteHooksBackend {
 			$request->set_query_params( $query );
 		}
 
-		// Forward the JSON body for writes (score save, ignore toggle...).
-		if ( 'POST' === $method ) {
-			// php://input is the request body, not a filesystem path, so
-			// WP_Filesystem does not apply here.
-			$body = file_get_contents( 'php://input' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		// Forward the JSON body for writes (metas save, score save, ignore toggle...).
+		if ( 'GET' !== $method ) {
+			$body = $this->request_body();
 			if ( ! empty( $body ) ) {
 				$decoded = json_decode( $body, true );
 				if ( is_array( $decoded ) ) {
+					// Both forms, so a route reading get_json_params() gets
+					// the same values as one reading get_params().
 					$request->set_header( 'Content-Type', 'application/json' );
+					$request->set_body( $body );
 					$request->set_body_params( $decoded );
 				}
 			}
@@ -132,6 +155,17 @@ class MetaboxRestProxy implements ExecuteHooksBackend {
 		$data     = $server->response_to_data( $response, false );
 
 		wp_send_json( $data, $response->get_status() );
+	}
+
+	/**
+	 * The raw body of the current request.
+	 *
+	 * @return string
+	 */
+	protected function request_body() {
+		// php://input is the request body, not a filesystem path, so
+		// WP_Filesystem does not apply here.
+		return (string) file_get_contents( 'php://input' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 	}
 
 	/**

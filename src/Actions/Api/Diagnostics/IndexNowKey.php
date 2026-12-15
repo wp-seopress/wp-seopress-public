@@ -2,10 +2,10 @@
 namespace SEOPress\Actions\Api\Diagnostics;
 defined( 'ABSPATH' ) || exit;
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /** Check the saved IndexNow key at the same URL used for submissions. */
-class IndexNowKey implements ExecuteHooks {
+class IndexNowKey implements ExecuteHooksRestApi {
 	public function hooks() {
 		add_action( 'rest_api_init', array( $this, 'register' ) );
 	}

@@ -259,9 +259,9 @@ function seopress_yoast_migration() {
 	check_ajax_referer( 'seopress_yoast_migrate_nonce', '_ajax_nonce', true );
 
 	if ( current_user_can( seopress_capability( 'manage_options', 'migration' ) ) ) {
-		if ( isset( $_POST['offset'] ) && isset( $_POST['offset'] ) ) {
-			$offset = absint( $_POST['offset'] );
-		}
+		// Either the number of posts done, or `redirects:N` once posts and terms are.
+		$raw_offset = isset( $_POST['offset'] ) ? sanitize_text_field( wp_unslash( $_POST['offset'] ) ) : '0';
+		$offset     = absint( $raw_offset );
 
 		global $wpdb;
 		// phpcs:ignore
@@ -270,6 +270,37 @@ function seopress_yoast_migration() {
 		$total_count_terms = (int) $wpdb->get_var( "SELECT count(*) FROM {$wpdb->terms}" );
 
 		$increment = 200;
+
+		$can_import_redirects  = \SEOPress\Helpers\YoastRedirects::can_import();
+		$total_count_redirects = $can_import_redirects ? \SEOPress\Helpers\YoastRedirects::count() : 0;
+
+		// The imported redirections are posts: counting them would move the progress bar back.
+		$progress_posts = $total_count_posts;
+		if ( $total_count_redirects ) {
+			// phpcs:ignore
+			$progress_posts = (int) $wpdb->get_var( "SELECT count(*) FROM {$wpdb->posts} WHERE post_type <> 'seopress_404'" );
+		}
+
+		// Settings, posts and terms are done: only the redirects are left.
+		if ( 0 === strpos( $raw_offset, 'redirects:' ) ) {
+			$redirect_offset = absint( substr( $raw_offset, strlen( 'redirects:' ) ) );
+
+			$skipped = array();
+			\SEOPress\Helpers\YoastRedirects::import( $redirect_offset, $increment, $skipped );
+
+			$redirect_offset += $increment;
+
+			wp_send_json_success(
+				array(
+					'total'   => $progress_posts + $total_count_redirects,
+					'count'   => $progress_posts + min( $redirect_offset, $total_count_redirects ),
+					'offset'  => $redirect_offset >= $total_count_redirects ? 'done' : 'redirects:' . $redirect_offset,
+					// Redirects left out of this batch, with the reason (YoastRedirects::import()).
+					'skipped' => $skipped,
+				)
+			);
+		}
+
 		global $post;
 
 		// === Import settings ===//
@@ -359,6 +390,13 @@ function seopress_yoast_migration() {
 			$seopress_pro = seopress_yoast_map_feed_settings( $wpseo, $seopress_pro );
 		}
 
+		// With a static front page, Yoast does not use its Home templates: the
+		// front page gets its own title and description, else the Pages
+		// templates. SEOPress does the same when its Home templates are empty,
+		// so a Home template Yoast has is emptied instead of imported. One
+		// Yoast does not have keeps its SEOPress value.
+		$static_front_page = 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) > 0;
+
 		if ( ! empty( $wpseo_titles ) ) {
 			foreach ( $wpseo_titles as $key => $value ) {
 				if ( 'separator' === $key ) {
@@ -390,13 +428,21 @@ function seopress_yoast_migration() {
 				// Not `website_name`: that is the site name of Yoast's Schema
 				// graph, the home title template is `title-home-wpseo`.
 				if ( 'title-home-wpseo' === $key ) {
-					$seopress_titles['seopress_titles_home_site_title'] = esc_html( seopress_yoast_translate_template( $value ) );
+					if ( $static_front_page ) {
+						unset( $seopress_titles['seopress_titles_home_site_title'] );
+					} else {
+						$seopress_titles['seopress_titles_home_site_title'] = esc_html( seopress_yoast_translate_template( $value ) );
+					}
 				}
 				if ( 'alternate_website_name' === $key ) {
 					$seopress_titles['seopress_titles_home_site_title_alt'] = esc_html( $value );
 				}
 				if ( 'metadesc-home-wpseo' === $key ) {
-					$seopress_titles['seopress_titles_home_site_desc'] = esc_html( seopress_yoast_translate_template( $value ) );
+					if ( $static_front_page ) {
+						unset( $seopress_titles['seopress_titles_home_site_desc'] );
+					} else {
+						$seopress_titles['seopress_titles_home_site_desc'] = esc_html( seopress_yoast_translate_template( $value ) );
+					}
 				}
 				if ( 'company_or_person' === $key ) {
 					$type = array(
@@ -653,7 +699,7 @@ function seopress_yoast_migration() {
 					}
 				}
 			}
-			$offset = 'done';
+			$offset = $total_count_redirects ? 'redirects:0' : 'done';
 			wp_reset_postdata();
 		} else {
 			// Import posts.
@@ -744,19 +790,21 @@ function seopress_yoast_migration() {
 
 					// Primary term, for every taxonomy that has one rather than
 					// only the two SEOPress used to support. Yoast stores one
-					// `_yoast_wpseo_primary_{taxonomy}` per taxonomy, which is
-					// exactly what WPSEO_Primary_Term reads, so a site migrating
-					// a `doc_cat` or a `genre` kept nothing before this.
-					if ( class_exists( 'WPSEO_Primary_Term' ) ) {
-						$taxonomies = \SEOPress\Helpers\Metas\PrimaryTerm::get_taxonomies( get_post_type( $post->ID ) );
+					// `_yoast_wpseo_primary_{taxonomy}` per taxonomy. It is read
+					// directly rather than through WPSEO_Primary_Term: that class
+					// only exists while Yoast is active, and most sites deactivate
+					// Yoast before migrating, which skipped every primary term.
+					// A Yoast value whose term is no longer assigned to the post
+					// (a bulk edit or a product import left it behind) is skipped,
+					// as WPSEO_Primary_Term did: passed to save(), it would delete
+					// the primary term already set in SEOPress.
+					$taxonomies = \SEOPress\Helpers\Metas\PrimaryTerm::get_taxonomies( get_post_type( $post->ID ) );
 
-						foreach ( array_keys( $taxonomies ) as $tax ) {
-							$primary_term = new WPSEO_Primary_Term( $tax, $post->ID );
-							$primary_term = absint( $primary_term->get_primary_term() );
+					foreach ( array_keys( $taxonomies ) as $tax ) {
+						$primary_term = absint( get_post_meta( $post->ID, '_yoast_wpseo_primary_' . $tax, true ) );
 
-							if ( $primary_term > 0 ) {
-								\SEOPress\Helpers\Metas\PrimaryTerm::save( $post->ID, $tax, $primary_term );
-							}
+						if ( $primary_term > 0 && has_term( $primary_term, $tax, $post->ID ) ) {
+							\SEOPress\Helpers\Metas\PrimaryTerm::save( $post->ID, $tax, $primary_term );
 						}
 					}
 				}
@@ -765,10 +813,10 @@ function seopress_yoast_migration() {
 		}
 		$data = array();
 
-		$data['total'] = $total_count_posts;
+		$data['total'] = $progress_posts + $total_count_redirects;
 
-		if ( $offset >= $total_count_posts ) {
-			$data['count'] = $total_count_posts;
+		if ( ! is_int( $offset ) || $offset >= $progress_posts ) {
+			$data['count'] = $progress_posts;
 		} else {
 			$data['count'] = $offset;
 		}

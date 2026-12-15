@@ -180,6 +180,12 @@ body.toplevel_page_seopress-option #wpfooter {
     flex: 0 0 auto;
 }
 
+/* The card's VStack stretches its children: keep the Settings link, its
+   clickable area and its focus ring, as wide as its text. */
+.seopress-dashboard-module .seopress-dashboard-module__settings {
+    align-self: flex-start;
+}
+
 .seopress-dashboard-section .components-card__header.seopress-dashboard-section__head {
     flex-direction: column;
     align-items: stretch;

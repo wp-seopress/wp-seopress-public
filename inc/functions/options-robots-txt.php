@@ -33,7 +33,7 @@ function seopress_xml_sitemaps_robots_txt( $output, $public ) {
 	}
 
 	$output .= "\n";
-	$output .= 'Sitemap: ' . get_home_url() . '/sitemaps.xml';
+	$output .= 'Sitemap: ' . home_url( '/sitemaps.xml' );
 
 	return $output;
 }

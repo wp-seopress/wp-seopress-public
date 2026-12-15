@@ -390,7 +390,7 @@ class FreezeModifiedDate implements ExecuteHooks {
 	 * @return string 'yes' if freeze is enabled, empty string otherwise.
 	 */
 	private function isFreezeEnabled( $post_id ) {
-		$is_classic_editor = isset( $_POST['seopress_cpt_nonce'] );
+		$is_classic_editor = $this->is_trusted_classic_submission( $post_id );
 
 		$submitted = $this->get_universal_submitted_value( $post_id, '_seopress_robots_freeze_modified_date' );
 
@@ -425,7 +425,7 @@ class FreezeModifiedDate implements ExecuteHooks {
 	 * @return string Custom date in Y-m-d H:i:s format, or empty string.
 	 */
 	private function getCustomDate( $post_id ) {
-		$is_classic = isset( $_POST['seopress_cpt_nonce'] );
+		$is_classic = $this->is_trusted_classic_submission( $post_id );
 		$custom     = $is_classic
 			? ( ! empty( $_POST['seopress_robots_custom_modified_date'] ) ? sanitize_text_field( wp_unslash( $_POST['seopress_robots_custom_modified_date'] ) ) : '' )
 			: get_post_meta( $post_id, '_seopress_robots_custom_modified_date', true );
@@ -449,6 +449,32 @@ class FreezeModifiedDate implements ExecuteHooks {
 		}
 
 		return $datetime->format( 'Y-m-d H:i:s' );
+	}
+
+	/**
+	 * Whether the request is a Classic Editor save of this post's SEO metabox
+	 * that may set the freeze and custom modified date fields.
+	 *
+	 * The fields are read from $_POST before seopress_save_metabox() checks
+	 * its nonce, and they reach post_modified without going through post meta,
+	 * so the meta write filters never see them: the same checks as the save
+	 * and as get_universal_submitted_value() apply here.
+	 *
+	 * @param int $post_id Post ID.
+	 *
+	 * @return bool
+	 */
+	private function is_trusted_classic_submission( $post_id ) {
+		if ( ! isset( $_POST['seopress_cpt_nonce'] ) || ! is_string( $_POST['seopress_cpt_nonce'] )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['seopress_cpt_nonce'] ) ), plugin_basename( SEOPRESS_PLUGIN_DIR_PATH . 'inc/admin/metaboxes/admin-metaboxes.php' ) ) ) {
+			return false;
+		}
+
+		if ( ! isset( $_POST['post_ID'] ) || (int) $post_id !== absint( $_POST['post_ID'] ) ) {
+			return false;
+		}
+
+		return current_user_can( 'edit_post', $post_id ) && ! seopress_metabox_role_is_blocked( 'GLOBAL' );
 	}
 
 	/**

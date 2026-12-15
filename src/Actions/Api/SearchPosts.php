@@ -6,14 +6,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Search Posts — lightweight endpoint for post/page autocomplete.
  *
  * @since 9.8.0
  */
-class SearchPosts implements ExecuteHooks {
+class SearchPosts implements ExecuteHooksRestApi {
 
 	/**
 	 * Register hooks.

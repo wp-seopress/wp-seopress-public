@@ -6,14 +6,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 use SEOPress\Helpers\ContentAnalysis;
 use SEOPress\ManualHooks\ApiHeader;
 
 /**
  * Page Preview
  */
-class PagePreview implements ExecuteHooks {
+class PagePreview implements ExecuteHooksRestApi {
 
 	/**
 	 * The Page Preview hooks.
@@ -133,7 +133,7 @@ class PagePreview implements ExecuteHooks {
 			$dom_result      = $request_preview->getDomById( $id );
 
 			if ( ! $dom_result['success'] ) {
-				return $this->previewMessage( $request_preview->getFailureMessage( $dom_result['code'] ) );
+				return $this->previewMessage( $request_preview->getFailureMessage( $dom_result['code'], $dom_result ) );
 			}
 
 			$str = $dom_result['body'];

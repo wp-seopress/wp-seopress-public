@@ -157,9 +157,7 @@ function seopress_reset_settings() {
 		return;
 	}
 
-	global $wpdb;
-
-	$wpdb->query( "DELETE FROM $wpdb->options WHERE option_name LIKE 'seopress_%' " );
+	seopress_get_service( 'ResetSettings' )->handle();
 
 	wp_safe_redirect( admin_url( 'admin.php?page=seopress-import-export' ) );
 	exit;

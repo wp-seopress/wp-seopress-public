@@ -489,6 +489,10 @@ class AdvancedOption {
 	 * ("Has SEO issues" / "Good SEO score") that the SEOPress button
 	 * injects in the Gutenberg top bar.
 	 *
+	 * Nothing reads it since 10.5: the SEO editor is a block editor sidebar,
+	 * whose toolbar button is core's and icon only. The setting is no longer
+	 * offered; the stored value is left as it is.
+	 *
 	 * @since 9.9
 	 */
 	public function getAppearanceAdminBarScoreText() { // phpcs:ignore -- TODO: check if method is outside this class before renaming.

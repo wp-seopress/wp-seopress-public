@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Bot Settings
  */
-class BotSettings implements ExecuteHooks {
+class BotSettings implements ExecuteHooksRestApi {
 	/**
 	 * The Bot Settings hooks.
 	 *

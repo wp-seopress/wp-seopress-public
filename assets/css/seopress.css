@@ -52,10 +52,53 @@
     --sp-wp-default-color: var(--wp-components-color-accent, var(--wp-admin-theme-color, var(--wp-admin-theme-color)));
 }
 
-.seopress-styles #wpbody {
+/* The SEOPress backdrop. `.seopress-styles` is the legacy page skin, which
+   PRO's DataViews screens deliberately do not take; they carry the admin
+   header all the same, so they get the backdrop with it. */
+.seopress-styles #wpbody,
+body:has(#seopress-admin-header-root) #wpbody {
     background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTEyIiBoZWlnaHQ9IjE2MTMiIGZpbGw9Im5vbmUiPjxnIHN0cm9rZT0iI0JBQjhDRiIgc3Ryb2tlLW1pdGVybGltaXQ9IjEwIiBjbGlwLXBhdGg9InVybCgjYSkiIG9wYWNpdHk9Ii40Ij48ZyBvcGFjaXR5PSIuNyIgc3R5bGU9Im1peC1ibGVuZC1tb2RlOm92ZXJsYXkiPjxwYXRoIGQ9Ik0xMjAwLjM3IDUwNi4zOTdjODEuMjMgNTcuNDY3IDE5My42OCAzOC4xODQgMjUxLjE2LTQzLjA2OSA1Ny40OS04MS4yNTMgMzguMjUtMTkzLjcwOC00Mi45Ny0yNTEuMTc1LTgxLjIzLTU3LjQ2Ny0xOTMuNjgtMzguMTg1LTI1MS4xNiA0My4wNjgtNTcuNDkgODEuMjUzLTM4LjI1IDE5My43MDggNDIuOTcgMjUxLjE3NlpNNjI5LjMwOSAzNy45MjZjNTcuNTE4IDQwLjY5NSAxMzcuMTQ3IDI3LjA0IDE3Ny44NTYtMzAuNDk5IDQwLjcxLTU3LjUzOCAyNy4wODQtMTM3LjE3Mi0zMC40MzQtMTc3Ljg2Ny01Ny41MTgtNDAuNjk1LTEzNy4xNDctMjcuMDQtMTc3Ljg1NyAzMC40OTgtNDAuNzA5IDU3LjU0LTI3LjA4MyAxMzcuMTczIDMwLjQzNSAxNzcuODY4WiIvPjxwYXRoIGQ9Ik0zNDYuMTk5LTk2LjYxNEM0MjcuOTEzLTM4LjggNTQxLjA0LTU4LjE5OSA1OTguODc0LTEzOS45NDJjNTcuODM1LTgxLjc0MyAzOC40NzctMTk0Ljg3Ni00My4yMzctMjUyLjY5LTgxLjcxNC01Ny44MTQtMTk0Ljg0LTM4LjQxNS0yNTIuNjc1IDQzLjMyOC01Ny44MzQgODEuNzQzLTM4LjQ3NiAxOTQuODc2IDQzLjIzNyAyNTIuNjlabTQ0Mi40MzQgNjE2LjcyOWM1MS4wMjggMzYuMTAzIDEyMS42NzIgMjMuOTg5IDE1Ny43ODktMjcuMDU3IDM2LjExNi01MS4wNDcgMjQuMDI3LTEyMS42OTUtMjcuMDAxLTE1Ny43OTgtNTEuMDI4LTM2LjEwNC0xMjEuNjcyLTIzLjk5LTE1Ny43ODggMjcuMDU3LTM2LjExNiA1MS4wNDYtMjQuMDI4IDEyMS42OTUgMjcgMTU3Ljc5OFoiLz48cGF0aCBkPSJNODQ5LjcyNyAzNzQuNTAyYzEzLjUwMi0xLjIwOCAyNy40NTkgMi43NDYgMzguNjY1IDEyLjE0IDIyLjM4NiAxOC43NjIgMjUuMzE1IDUyLjEyNSA2LjU0NyA3NC41MTItMTguNzY3IDIyLjM5NS01Mi4xMjcgMjUuMzM1LTc0LjUwNSA2LjU3Mi0xMC40NTEtOC43NTktMTYuNjY0LTIwLjcwNi0xOC40MDUtMzMuMjMybTc2MS45MjEtMjU2LjM4OGM1Ni45OCA0MC4zMTYgMTM1Ljg3IDI2Ljc4OCAxNzYuMi0zMC4yMTQgNDAuMzMtNTcuMDAxIDI2LjgzLTEzNS44OTMtMzAuMTYtMTc2LjIwOC01Ni45OC00MC4zMTUtMTM1Ljg2LTI2Ljc4OC0xNzYuMTkgMzAuMjE0LTQwLjMzIDU3LjAwMi0yNi44MyAxMzUuODkzIDMwLjE1IDE3Ni4yMDhaIi8+PHBhdGggZD0iTTEwNzUuNTYgNjgyLjgwM2MxNzguNjIgMTI2LjM3MyA0MjUuOSA4My45NyA1NTIuMzItOTQuNzA5IDEyNi40Mi0xNzguNjggODQuMS00MjUuOTczLTk0LjUxLTU1Mi4zNDYtMTc4LjYyLTEyNi4zNzMtNDI1LjktODMuOTctNTUyLjMxNiA5NC43MDktMTI2LjQxOCAxNzguNjc5LTg0LjEwNCA0MjUuOTczIDk0LjUwNiA1NTIuMzQ2WiIvPjxwYXRoIGQ9Ik0xMDUxLjQzIDcxNi45MTFjMTk3LjQ1IDEzOS42OTYgNDcwLjggOTIuODIzIDYxMC41NC0xMDQuNjk0QzE4MDEuNzIgNDE0LjcgMTc1NC45NCAxNDEuMzM2IDE1NTcuNSAxLjY0Yy0xOTcuNDUtMTM5LjY5Ni00NzAuOC05Mi44MjMtNjEwLjU0MSAxMDQuNjk0LTEzOS43NDYgMTk3LjUxNi05Mi45NzIgNDcwLjg4MSAxMDQuNDcxIDYxMC41NzdaIi8+PHBhdGggZD0iTTg5My44ODIgOTM5LjU5MmMzMjAuMzg4IDIyNi42NzggNzYzLjkzOCAxNTAuNjE4IDk5MC42ODgtMTY5Ljg4MSAyMjYuNzYtMzIwLjUwMSAxNTAuODYtNzY0LjA3Ni0xNjkuNTItOTkwLjc1M0MxMzk0LjY2LTQ0Ny43MiA5NTEuMTE2LTM3MS42NjEgNzI0LjM1Ny01MS4xNjEgNDk3LjU5OCAyNjkuMzQgNTczLjQ5NyA3MTIuOTE1IDg5My44ODIgOTM5LjU5MloiLz48L2c+PHBhdGggZD0iTTg2OS43NjQtNTg1LjM1NCAxNTY4LjA4IDkzMi4xMU02ODEuNTUyLTI2OS44MzcgMjEzNi44NiAxMTk5Ljk1TTU2MC42OTMgOC4wNzEgMjI0Mi42MyA4MDIuMjczTTc3OC44OSA0NDEuNzNsMTA2NS4yNy0xNjcuNTYiLz48L2c+PGRlZnM+PGNsaXBQYXRoIGlkPSJhIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNzEzLjQ4MS05MzAgMjY2Ni4zMzYgNDUxLjY3NWwtODIxLjQ4MiAxMTYxLjA4TC0xMDggMjMxLjA3OXoiLz48L2NsaXBQYXRoPjwvZGVmcz48L3N2Zz4=);
     background-repeat: no-repeat;
     background-position: 100% 0%;
+}
+
+/* The question SEOPress asks before a page with unsaved changes is left,
+   rendered by UnsavedChangesModal. Here rather than with the settings app:
+   PRO's editors ask it too, and their screens do not load that stylesheet. */
+.seopress-confirm-modal {
+    max-width: 480px !important;
+}
+
+.seopress-confirm-modal .components-modal__content {
+    padding: 24px;
+}
+
+.seopress-confirm-modal p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 20px 0;
+}
+
+.seopress-confirm-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* Unsaved changes, said the same way everywhere: the settings save bar and
+   PRO's editors both render DirtyBadge. This file is the one stylesheet every
+   SEOPress screen loads, free and PRO, with or without the admin header, so
+   the pill keeps its colour even where the header is white-labelled off. */
+.seopress-ui-dirty-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--colorWarning, #ffba00);
+    color: var(--colorDark, #1e1e1e);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
 }
 
 .seopress-option .text-center,
@@ -737,9 +780,10 @@ body.seopress-white-label-noheader .seopress-option {
     padding-top: 0;
 }
 
+/* At 782px and below the header is sticky, in the flow: nothing to offset. */
 @media only screen and (max-width: 782px) {
     .no-js.seopress-styles:not(.seopress-white-label-noheader) #wpbody-content:has(> :is(.notice, div.updated, div.error) ~ #seopress-header-wrapper) {
-        padding-top: 75px;
+        padding-top: 0;
     }
 }
 
@@ -2220,8 +2264,10 @@ body #seopress_pro_cpt .seopress-ui-tabs .ui-tabs-nav li.ui-tabs-active {
 }
 
 @media only screen and (max-width: 782px) {
+    /* The admin header is sticky, in the flow, at this width: no room to
+       reserve above the content any more. */
     .seopress-styles .seopress-option {
-        padding: 75px 20px 0px;
+        padding: 20px 20px 0px;
         width: 100%;
     }
 }

@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Pro Settings
  */
-class ProSettings implements ExecuteHooks {
+class ProSettings implements ExecuteHooksRestApi {
 	/**
 	 * The Pro Settings hooks.
 	 *
@@ -88,7 +88,7 @@ class ProSettings implements ExecuteHooks {
 		}
 
 		// Sanitize using the same function as PHP form saves.
-		$sanitized_options = seopress_sanitize_options_fields( $new_options );
+		$sanitized_options = seopress_sanitize_options_fields( $new_options, 'seopress_pro_option_name' );
 
 		// Update the option.
 		update_option( 'seopress_pro_option_name', $sanitized_options );

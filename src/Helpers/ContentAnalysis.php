@@ -121,6 +121,50 @@ abstract class ContentAnalysis {
 	}
 
 	/**
+	 * Every occurrence of a keyword in a text, ignoring case.
+	 *
+	 * The pattern carries the `u` modifier so PCRE reads characters instead of
+	 * bytes: without it the `i` flag only folds ASCII letters, and a lowercase
+	 * Cyrillic or Greek keyword never matched the capitalised title it was
+	 * typed for. A keyword must not run into a letter of a script that puts
+	 * spaces between words (Latin, Greek, Cyrillic, Armenian, Georgian), a
+	 * digit, an underscore or a dash. Letters of the other scripts are left out
+	 * of that rule: Chinese, Japanese or Thai do not separate words, and a
+	 * keyword followed by one of their letters must still match.
+	 *
+	 * `\w` is not used: PHP turns on Unicode properties with `u`, and `\w` would
+	 * then cover the letters of every script.
+	 *
+	 * The script classes are narrowed to letters with `\p{L}`: since PCRE2 10.40
+	 * `\p{Armenian}` or `\p{Georgian}` also match the punctuation those scripts
+	 * share, such as the Armenian full stop "։" (U+0589), which would otherwise
+	 * keep a keyword at the end of a sentence from matching.
+	 *
+	 * A `u` pattern finds nothing in text that is not valid UTF-8, so such text
+	 * keeps the byte-wise comparison used before 10.5.0.
+	 *
+	 * @since 10.5.0
+	 *
+	 * @param string $keyword The keyword, already normalized.
+	 * @param string $text    The text searched, already normalized.
+	 *
+	 * @return array The matched strings, empty when there is none.
+	 */
+	public static function findKeyword( $keyword, $text ) { // phpcs:ignore -- camelCase is the convention for this namespace.
+		$keyword = (string) $keyword;
+		$text    = (string) $text;
+
+		if ( 1 === preg_match( '//u', $keyword ) && 1 === preg_match( '//u', $text ) ) {
+			$word_char = '(?:[0-9_-]|(?=[\p{Latin}\p{Greek}\p{Cyrillic}\p{Armenian}\p{Georgian}])\p{L})';
+			$pattern   = '@(?<!' . $word_char . ')' . preg_quote( $keyword, '@' ) . '(?!' . $word_char . ')@isu';
+		} else {
+			$pattern = '@(?<![\w-])' . preg_quote( $keyword, '@' ) . '(?![\w-])@is';
+		}
+
+		return preg_match_all( $pattern, $text, $matches ) ? $matches[0] : array();
+	}
+
+	/**
 	 * The slug the keyword-in-permalink check reads, dashes turned into spaces.
 	 *
 	 * The editor and the server both read it from here. The server used to

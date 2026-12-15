@@ -120,31 +120,62 @@
     box-shadow: none;
 }
 
-/* Save Bar */
+/* Save bar: "Save changes", portalled into the admin header before Help and
+ * Notifications (or, without a header, into the page title row). It is never
+ * fixed to the bottom of the screen any more. */
 .seopress-save-bar {
-    position: fixed;
-    bottom: 32px;
-    z-index: 100;
-    display: inline-flex;
-    flex-direction: column;
-    /* flex-start, not stretch: in a column the children would otherwise all
-       take the width of the widest one, so "Save changes" was stretched to
-       the width of "Undo changes" sitting under it. That second button keeps
-       its box even when hidden (visibility, not display, so the bar does not
-       jump when it appears), and translations make it far longer than the
-       English string, which is where the button turned into a banner. */
-    align-items: flex-start;
-    gap: 4px;
-    transform: translateY(80px);
-    opacity: 0;
-    transition: transform 0.3s ease, opacity 0.3s ease;
-    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex: 0 0 auto;
 }
 
-.seopress-save-bar.is-visible {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
+/* The badge itself comes from the header stylesheet, which every SEOPress
+   page loads. Narrow screens keep the button alone: the bar shares its row
+   with the breadcrumb and the panel triggers. */
+@media (max-width: 960px) {
+    .seopress-save-bar .seopress-ui-dirty-badge {
+        display: none;
+    }
+}
+
+/* Neither a header nor a title row: above the settings. */
+.seopress-save-bar.is-inline {
+    margin: 0 0 16px;
+}
+
+/* Title row fallback (white label without the admin header). */
+.seopress-section-header__actions {
+    margin-inline-start: auto;
+}
+
+.seopress-section-header__actions:empty {
+    display: none;
+}
+
+.seopress-styles .seopress-php-header.seopress-has-save-bar {
+    position: sticky;
+    top: var(--wp-admin--admin-bar--height, 32px);
+    z-index: 20;
+    padding-top: 20px;
+    padding-bottom: 12px;
+    background: #f0f0f1;
+}
+
+@media (max-width: 600px) {
+    /* The admin bar scrolls away on phones. */
+    .seopress-styles .seopress-php-header.seopress-has-save-bar {
+        top: 0;
+    }
+}
+
+/* Focus lands on the page title after a section change: no ring for a mouse
+ * user, the usual one for keyboard users. */
+.seopress-section-title:focus:not(:focus-visible),
+#seopress-admin-settings-root h1:focus:not(:focus-visible),
+#seopress-admin-settings-root:focus:not(:focus-visible) {
+    outline: none;
 }
 
 /* Snackbar list - fixed to viewport bottom-right */
@@ -979,6 +1010,12 @@
     margin-bottom: 10px;
 }
 
+/* A notice right above the link (the blog page notice on Archives) has no
+ * margin of its own: give it the 12px other notices get in the settings. */
+.components-notice + .seopress-panels-toggle-all {
+    margin-top: 12px;
+}
+
 .seopress-panels-toggle-all .components-button.is-link {
     color: var(--wp-admin-theme-color);
     text-decoration: none;
@@ -1216,6 +1253,7 @@
     color: var(--colorAlert, #eb0f00);
 }
 
+.seopress-indexing-history__detail,
 .seopress-indexing-history__message {
     display: block;
     margin-top: 2px;
@@ -1637,26 +1675,6 @@
 	margin-top: 8px;
 }
 
-.seopress-confirm-modal {
-    max-width: 480px !important;
-}
-
-.seopress-confirm-modal .components-modal__content {
-    padding: 24px;
-}
-
-.seopress-confirm-modal p {
-    font-size: 14px;
-    line-height: 1.6;
-    margin: 0 0 20px 0;
-}
-
-.seopress-confirm-modal-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-}
-
 /* Responsive Design */
 @media only screen and (max-width: 782px) {
     .seopress-settings-container {
@@ -1687,30 +1705,6 @@
     .seopress-sidebar-tab.is-active {
         border-left-color: transparent;
         border-bottom-color: var(--wp-admin-theme-color);
-    }
-
-    /* On mobile, drop the fixed/floating button entirely: a fixed bottom bar
-       fights the browser UI and covers content on small screens. Render the
-       save button in normal flow at the bottom of the form instead. */
-    .seopress-save-bar {
-        position: static;
-        transform: none;
-        opacity: 1;
-        pointer-events: auto;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 6px;
-        margin-top: 20px;
-        padding: 0;
-    }
-
-    /* Full-width "Save changes" button; hide "Undo changes" on mobile. */
-    .seopress-save-bar .components-button {
-        justify-content: center;
-    }
-
-    .seopress-save-bar .components-button.is-tertiary {
-        display: none;
     }
 
     .seopress-settings-content {
@@ -2655,5 +2649,18 @@
 .seopress-mcp-access--write {
 	color: #6b2200;
 	background: rgba(235, 15, 0, 0.14);
+}
+
+/* Instant Indexing › add the URLs of a content type */
+.seopress-indexing-add-urls {
+    margin-top: 16px;
+}
+
+.seopress-indexing-add-urls .description {
+    margin: 6px 0 0;
+}
+
+.seopress-indexing-add-urls .components-notice {
+    margin: 8px 0 0;
 }
 

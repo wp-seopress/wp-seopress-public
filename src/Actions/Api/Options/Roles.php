@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * Roles
  */
-class Roles implements ExecuteHooks {
+class Roles implements ExecuteHooksRestApi {
 	/**
 	 * The Roles hooks.
 	 *

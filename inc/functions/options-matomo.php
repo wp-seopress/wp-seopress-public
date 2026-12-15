@@ -190,6 +190,21 @@ var _paq = window._paq || [];\n";
 			}
 		}
 
+		// User consent: no cookies until the visitor grants Analytics. Ahead of
+		// the page view, which would otherwise set them. On a page render, and
+		// in the deferred payload, the answer is read by the browser from its
+		// own cookie, so the served HTML is the same for everyone. A later
+		// change of mind reaches the running tracker from the banner script.
+		if ( seopress_user_consent_matomo_requires_cookie_consent() ) {
+			$granted = seopress_user_consent_granted_categories();
+
+			if ( null === $granted || seopress_user_consent_building_payload() ) {
+				$seopress_matomo_html .= seopress_user_consent_matomo_js();
+			} else {
+				$seopress_matomo_html .= seopress_user_consent_matomo_for( $granted );
+			}
+		}
+
 		$seopress_matomo_src = 'cdn.matomo.cloud/' . seopress_get_service( 'GoogleAnalyticsOption' )->getMatomoId();
 
 		if ( seopress_get_service( 'GoogleAnalyticsOption' )->getMatomoSelfHosted() === '1' ) {

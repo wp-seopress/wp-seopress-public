@@ -43,6 +43,11 @@ class HTMLSitemapTemplate {
 		if ( is_post_type_hierarchical( $cpt_key ) ) {
 			$postslist = get_posts( $args );
 
+			// get_pages() lists every page when `include` is empty.
+			if ( empty( $postslist ) ) {
+				return $html;
+			}
+
 			$args2 = array(
 				'post_type' => $cpt_key,
 				'include'   => $postslist,

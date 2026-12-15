@@ -207,6 +207,9 @@ class SEOPressOptions {
 				array( $this, $submenu[3] )
 			);
 		}
+
+		// Hide the entries of the modules turned off in SEO > Dashboard.
+		\SEOPress\Helpers\ModuleMenu::mark_submenu( 'seopress-option' );
 	}
 
 	/**
@@ -305,19 +308,29 @@ class SEOPressOptions {
 		);
 
 		// Register settings dynamically.
+		// register_setting() hooks its callback with one argument, so the
+		// option name is bound here for the seopress_sanitize_options_fields
+		// filter.
 		foreach ( $settings as [$group, $name] ) {
-			register_setting( $group, $name, array( $this, 'sanitize' ) );
+			register_setting(
+				$group,
+				$name,
+				function ( $input ) use ( $name ) {
+					return $this->sanitize( $input, $name );
+				}
+			);
 		}
 	}
 
 	/**
 	 * Sanitize input
 	 *
-	 * @param array $input Input.
+	 * @param array  $input       Input.
+	 * @param string $option_name Name of the option being saved.
 	 * @return array Sanitized input.
 	 */
-	public function sanitize( $input ) {
-		return seopress_sanitize_options_fields( $input );
+	public function sanitize( $input, $option_name = '' ) {
+		return seopress_sanitize_options_fields( $input, $option_name );
 	}
 
 }

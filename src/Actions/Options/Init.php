@@ -253,10 +253,14 @@ class Init implements ActivationHook {
 		}
 
 		// Site Title.
+		// The en dash is WordPress core's own title separator, so activating the
+		// plugin does not turn "Page – Site" into "Page - Site". Stored as the
+		// character, not as an entity. New installs only: add_option() below
+		// leaves an existing option, and its separator, untouched.
 		$title_options = array(
 			'seopress_titles_home_site_title' => TagCompose::getValueWithTag( SiteTitle::NAME ),
 			'seopress_titles_home_site_desc'  => TagCompose::getValueWithTag( SiteTagline::NAME ),
-			'seopress_titles_sep'             => '-',
+			'seopress_titles_sep'             => '–',
 		);
 
 		// Post Types.

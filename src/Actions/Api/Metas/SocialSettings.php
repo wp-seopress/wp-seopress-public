@@ -6,13 +6,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 use SEOPress\Helpers\Metas\SocialSettings as SocialSettingsHelper;
 
 /**
  * Social Settings
  */
-class SocialSettings implements ExecuteHooks {
+class SocialSettings implements ExecuteHooksRestApi {
 	/**
 	 * The Social Settings hooks.
 	 *

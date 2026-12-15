@@ -6,6 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+use SEOPress\Helpers\BlockVisibility;
 use SEOPress\Helpers\BuilderContent;
 use SEOPress\Helpers\Shortcodes;
 use SEOPress\Models\GetTagValue;
@@ -41,6 +42,12 @@ class PostExcerpt implements GetTagValue {
 			return $value;
 		}
 
+		// As in seopress_get_dynamic_variables(): nothing from a post whose
+		// password the visitor has not entered (admin list columns included).
+		if ( isset( $context['post']->ID ) && post_password_required( $context['post'] ) ) {
+			return apply_filters( 'seopress_get_tag_post_excerpt_value', $value, $context );
+		}
+
 		if ( isset( $context['is_404'] ) && ! $context['is_404'] && ! empty( $context['post'] ) ) {
 			if ( has_excerpt( $context['post']->ID ) ) {
 				$value = get_the_excerpt();
@@ -48,7 +55,7 @@ class PostExcerpt implements GetTagValue {
 		}
 
 		if ( empty( $value ) && isset( $context['post']->ID ) ) {
-			$content = get_post_field( 'post_content', $context['post']->ID, true );
+			$content = BlockVisibility::removeHiddenBlocks( get_post_field( 'post_content', $context['post']->ID, true ), $context['post'] );
 			if ( ! empty( $content ) ) {
 				$value = $content;
 			} else {

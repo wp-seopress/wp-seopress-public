@@ -143,6 +143,18 @@ class ExportSettings {
 						'seopress_ai_mistral_api_key',
 						'seopress_ai_deepseek_api_key',
 						'seopress_ai_seopress_api_key',
+						// PRO copies the indexing service account into every
+						// read of its option (ProSettings::injectSharedIndexingKey()).
+						'seopress_instant_indexing_google_api_key',
+						// PRO adds these through the filter below since 10.3.
+						// Listed here too so an older PRO does not export them.
+						'seopress_ps_api_key',
+						'seopress_video_youtube_api_key',
+						'seopress_seo_alerts_slack_webhook_url',
+					),
+					'seopress_bot_option_name' => array(
+						'seopress_bot_scan_settings_webhook_url',
+						'seopress_bot_scan_settings_webhook_secret',
 					),
 					'seopress_instant_indexing_option_name' => array(
 						'seopress_instant_indexing_google_api_key',
@@ -150,7 +162,9 @@ class ExportSettings {
 						'seopress_instant_indexing_api_key_txt',
 					),
 					'seopress_google_analytics_option_name' => array(
+						'seopress_google_analytics_auth_client_id',
 						'seopress_google_analytics_auth_secret_id',
+						'seopress_google_analytics_matomo_widget_auth_token',
 					),
 				),
 			),

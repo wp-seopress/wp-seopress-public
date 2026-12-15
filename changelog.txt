@@ -1,0 +1,2142 @@
+*** SEOPress Changelog ***
+
+2026-12-15 - version 10.5
+NEW Block editor: the SEO settings now live in the native WordPress sidebar, drawn with core components, and the AI Assistant moves into it (PRO)
+NEW Block editor: sponsored, nofollow and UGC toggles on links
+NEW FAQ block: questions saved as headings, default styles and three variations for the question block, and a conversion from the legacy FAQ block
+NEW Cookie banner: YouTube, Vimeo and Google Maps embeds are held back until the visitor consents
+NEW Cookie banner: a "This site does not use advertising" setting keeps the Google ad signals denied, and the visitor's choice is relayed to the WP Consent API
+NEW Social image generator: a branded image is generated for posts with no social image, designed with a live preview in the settings (PRO)
+NEW Links graph: see the internal linking of your site as a graph (PRO)
+NEW Schemas: Movie (with the all-in-one movie carousel), Carousel (ItemList) and Course list schemas, Collection page on term archives, Taxonomy and View (Single / Archive) rules for automatic schemas, multiple editions for the Book schema (PRO)
+NEW Rank Math import: every schema type, on schema templates and on single posts, is imported as automatic or manual schemas (PRO)
+NEW Yoast migration: Yoast SEO Premium redirects are imported, and primary terms are imported even when Yoast is not active
+NEW Instant Indexing: add every URL of a post type or a taxonomy to the batch, and each response code is explained
+NEW Titles: configurable pagination text for %%page%%
+NEW A post can be indexed even when its post type is set to noindex
+NEW Redirections: scan every redirection for chains and loops, redirect a site alias to the same path on the home URL, and let a role manage redirections from Advanced > Security (PRO)
+NEW Redirections: regular expressions accepted in "Exclude paths from 404 logging" (PRO)
+NEW AI: custom instructions for image metadata, optionally with the title and keywords of the parent post, and metadata generated from the unsaved editor content (PRO)
+NEW Matomo: ecommerce tracking for WooCommerce and Easy Digital Downloads (PRO)
+NEW MCP server: abilities for internal link suggestions and Site Audit issues (PRO)
+NEW Agent Readiness: option to serve Markdown only on ?format=md, so page caches can store it (PRO)
+NEW Content analysis: the text and links of ACF fields are counted
+NEW XML image sitemap: Kadence Advanced Gallery images are listed
+NEW Developers: seopress_sitemaps_stylesheet filter, add-ons can add a tab to Social Networks, and the PagesAdmin filters receive the page and the area
+INFO Security hardening
+INFO Performance: front-end overhead cut from 5.4 ms to 3.1 ms per request, and the analysed content is rendered once per post
+INFO Settings: Save changes moved into the admin header, with a modal asking about unsaved changes, on Free and PRO screens
+INFO XML sitemaps: readable in browsers that no longer run XSLT (Chrome 158 and later), with a CSS stylesheet, news and video sitemaps included (PRO)
+INFO Titles & Metas > Home: with a static front page, empty Home templates use the Pages templates, the page excerpt is the fallback description, and a notice says when the page has its own title or description
+INFO Uninstall removes all SEOPress Free and PRO data, the uploads/seopress folder included
+INFO Dashboard: menu entries of turned-off modules are hidden, and the admin bar counter says what it counts
+INFO PageSpeed Insights: the daily analysis is opt-in, the last result is kept when a run fails, and the capture date is shown (PRO)
+INFO The en dash is the default title separator on a fresh install
+INFO WordPress 7.2 compatibility
+FIX XML sitemaps: posts of a noindex post type, redirected content, non-viewable post types and taxonomies, the unpublished Posts page and images of noimageindex posts are left out (news, video and llms.txt included, PRO)
+FIX XML sitemaps: taxonomy sitemaps no longer time out on large taxonomies, the author sitemap is paginated and lists Ultimate Member profiles, and every attachment sitemap page is in the index
+FIX XML sitemaps: XML-illegal characters stripped, no double slash with a WPML language directory, no trailing slash on query-string archive links, and each Google News entry tagged with its WPML language (PRO)
+FIX Canonical: the first page of an archive points at itself with plain permalinks
+FIX WooCommerce: the Shop page's own meta title and description are printed on the products archive, and automatic schemas print on the shop and posts pages (PRO)
+FIX Classic Editor: the SEO metabox no longer overwrites custom fields named title or description, nor other custom fields through its schema fields
+FIX SEO metabox: saves go through the admin-ajax proxy and show the HTTP status when they fail, translations of every section are loaded, and the Google preview stays filled when the page preview is blocked
+FIX Dynamic variables: hidden blocks left out of %%post_excerpt%% and %%post_content%%, no double spaces left by empty variables, and nothing from password-protected posts in descriptions
+FIX Content analysis: inbound links from post types excluded from search are found, keywords match case-insensitively in non-Latin scripts, and the reason a blocked analysis failed is shown
+FIX A single noindex robots tag on wp-signup.php and wp-activate.php
+FIX Site title back in the default post type archive title, and custom term value filters applied to the published title
+FIX SmartCrawl import: redirect origins stored without a leading slash, and post types and taxonomies with no sitemap flag included
+FIX X profile URL accepted in the X Username field, and no false noindex warning when blog_public is cached as an integer
+FIX Cookie banner: styles kept out of WP Rocket's Remove Unused CSS, full-width bar centered, and the separator between cookie categories restored
+FIX Fatal error when another plugin's plugin_action_links filter returns a non-array
+FIX Schemas: Article and Video publisher use the Knowledge Graph organization type, author schemas no longer publish the Gravatar placeholder, the login or the Gravatar hash, and invalid Recipe durations are omitted (PRO)
+FIX Product schema: sale price only while the sale runs, free shipping only when the product reaches its minimum amount, and Price left on None when chosen (PRO)
+FIX Redirections: regex origins keep named groups and lookbehinds, Yoast Premium CSV regex redirects imported as regex, URLs with & or quotes from the 404 log redirect correctly, and exports keep quotes, plus signs and backslashes (PRO)
+FIX Site Audit: batches keep running with DISABLE_WP_CRON, ignored issues counted once, noindex reported only when the post is set to noindex, and the real error shown when a page cannot be fetched (PRO)
+FIX Breadcrumbs skip a parent that no longer exists (PRO)
+FIX Search Console: the import says what failed, and the columns and AI bulk actions show on every post type (PRO)
+FIX Internal linking: custom fields of existing, imported and programmatically updated posts are indexed (PRO)
+FIX AI Assistant: generated alt text is saved, and the WordPress AI alt text button is hidden when SEOPress AI can generate it (PRO)
+
+2026-10-29 - version 10.4
+* New - Cookie banner: visitors can allow analytics and advertising separately, each Google Consent Mode v2 signal following its own category
+* New - Instant Indexing: history of every submitted URL (manual and automatic, Google and IndexNow), with a History tab and a per-post view in the metabox
+* New - Instant Indexing: IndexNow is notified when a published post is moved to the trash
+* New - MCP server: 7 new tools to read and update the SEO title, meta description, robots and social settings of taxonomy terms, plus AI suggestions for terms (PRO)
+* New - MCP server: easier connection, with an Application Password fallback when the host blocks OAuth, sign-in steps for each client, a troubleshooting section and a card in the SEO dashboard
+* New - AI: review, edit, approve or discard bulk AI suggestions before they are saved, for posts and the Media Library (PRO)
+* New - Primary term on every public hierarchical taxonomy, not only categories and product categories, followed by the breadcrumbs (PRO)
+* New - Content analysis: the Score column shows the number of checks passed (e.g. 12/17)
+* New - Notification center: alert when a post type with published content is set to noindex
+* New - Schemas: optional single @graph output for the WebSite and Knowledge Graph schemas
+* New - Internal linking suggestions now read the text of ACF and Secure Custom Fields fields (PRO)
+* New - Developers: filters for page builders that keep their content outside the post content (seopress_content_analysis_word_count_content, seopress_content_analysis_internal_links_ids), and to hide the primary term dropdown (seopress_primary_term_inline_selector)
+* Tweak - Security hardening
+* Tweak - Yoast SEO import: the home title template is imported, Yoast variables are converted and get a readable label, and the title separator is kept as a plain character
+* Tweak - Content analysis: the column, the editor and the MCP tools count the same checks, titles with variables are measured as rendered, and image checks are faster
+* Tweak - Schemas: stable identifiers for Local Business, Service and breadcrumbs, the automatic Article and Video publisher linked to the Knowledge Graph, and a Schema Markup Validator link in the metabox (PRO)
+* Tweak - Google Analytics: reports are read through Google’s REST API, and seven Google libraries are no longer bundled (PRO)
+* Tweak - Site Audit: pages that could not be fetched are reported, and a scan that analyzed no page no longer gets a 100/100 score (PRO)
+* Tweak - Dashboard: dates along the axis of the Site overview, Google Analytics and Matomo charts, and Matomo sync errors explained (PRO)
+* Tweak - Custom term variables: the value filter is now seopress_get_tag__ct_{slug}_value, the same form as custom fields and user meta. The old seopress_get_tag_ct_{slug}_value still runs, deprecated
+* Tweak - WooCommerce: supported versions and HPOS / Cart and Checkout blocks compatibility declared (PRO)
+* Fix - Setup wizard no longer saves the admin email as the Knowledge Graph email published in the Organization schema
+* Fix - Canonical URL of paginated loops on pages and posts, and of ?paged=N URLs with plain permalinks
+* Fix - SEO metabox: the SEO title and meta description could be erased on Update in the Classic Editor when the metabox request failed
+* Fix - SEO metabox: administrators holding a blocked secondary role lost the metabox tabs
+* Fix - XML sitemaps: taxonomy sitemaps are paginated correctly and list the terms of every WPML language
+* Fix - WPML: category rewrite rules are built for every language
+* Fix - Cookie banner no longer broken by JavaScript optimization plugins
+* Fix - Open Graph: no more empty fb:app_id and fb:pages tags, and the site icon is used as og:image when no default image was ever saved
+* Fix - Dynamic variables: %%archive_date%% and %%archive_title%% on archives, several %%_ct_%% in one template, and Bricks content for %%post_excerpt%% and %%post_content%%
+* Fix - Knowledge Graph: Person photo published as image, and X account saved as a full URL read correctly
+* Fix - GTranslate hreflang tags removed on noindex pages
+* Fix - MCP server no longer answers the OAuth discovery requests meant for another plugin’s MCP server on the same site
+* Fix - Front-end SEO panel no longer styled by the theme (Enfold and others)
+* Fix - Product schema: BackOrder availability, shipping rates on the shop’s tax display, and no empty energy or review blocks (PRO)
+* Fix - Custom schemas accept variables without quotes, and the Book schema date and cover are fixed (PRO)
+* Fix - AI: unsupported image types are refused before sending, a model the account cannot use is replaced, and the AI Assistant no longer renders the page on every editor open (PRO)
+* Fix - White label applied to the PRO admin screens (PRO)
+
+2026-10-01 - version 10.3
+* New - MCP server: manage your SEO from Claude, ChatGPT, Cursor or any MCP client, with up to 27 tools
+* New - MCP server: read-only connections, tool by tool control and one-click revocation
+* New - MCP server: 14 tools in SEOPress Free, plus 13 for redirections, schemas, target keywords, AI generation and the technical audit (PRO)
+* New - Cookie banner now works with page cache plugins (WP Rocket, LiteSpeed Cache, W3 Total Cache…): each visitor’s consent choice is respected, even on cached pages
+* New - Google preferred sources: readers can add your site as a preferred source in a popup, without leaving your page
+* New - Google Analytics 4: optional cross-domain tracking, to follow visitors across several of your websites
+* New - Google Analytics 4: optional tracking of 404 pages, without counting extra page views
+* New - Google Analytics 4: optional WooCommerce tracking of checkout starts, and of product views and clicks in product lists (PRO)
+* New - Schemas: your Organization (or Person) and WebSite schemas are now linked together, to help Google understand who publishes your site
+* New - Schemas: a list of the available dynamic variables to help you write custom JSON-LD
+* New - Book schema, with a ready-to-use template for book catalogs (PRO)
+* New - Service schema: link the service provider to your site’s Organization instead of typing its details again (PRO)
+* New - Local Business schema: add an optional email, logo and social profiles (PRO)
+* New - Video schema: add your own YouTube API key to fill in video details automatically (PRO)
+* New - Search Console: a 12-month chart of your clicks, impressions, CTR and average position in the dashboard (PRO)
+* New - Search Console: see the clicks, impressions, CTR and position of each post directly in the SEO metabox (PRO)
+* New - Search Console: a new column in your post lists shows the last saved Google indexing status (PRO)
+* New - Redirections: a warning appears in the editor when the URL you are about to publish is already redirected (PRO)
+* New - Redirections: 410 and 451 rules now display your theme’s error page instead of a blank page (PRO)
+* New - AI: Claude Sonnet 5 is now available (PRO)
+* New - WP-CLI: run a content analysis on all your posts in one command, handy after switching from another SEO plugin (PRO)
+* Tweak - SEO metabox: faster and more reliable, now built on the native WordPress components
+* Tweak - Pages are now shared on social networks as “website” instead of “article”
+* Tweak - Schemas and Search Console now use your site address, not the WordPress install folder
+* Tweak - Tools: new check for your IndexNow key file, and fewer false alerts on the XML sitemap check
+* Tweak - Clearer settings for the Knowledge Graph, WebSite schema and role restrictions
+* Tweak - WooCommerce: HPOS and Cart/Checkout blocks compatibility declared
+* Tweak - Developers: new filters to disable bulk actions, keep the canonical on noindexed pages and change the priority of your custom tracking code
+* Tweak - Security hardening for tracking codes, imports and settings exports
+* Fix - Cookie banner no longer overflows the screen width on mobile
+* Fix - Content analysis: decorative images (empty alt) are accepted, and schemas are counted correctly
+* Fix - Content analysis: works with translated homepages and Bricks templates, and ignores login pages
+* Fix - Primary category: removed categories are no longer used in breadcrumbs and permalinks
+* Fix - Custom field variables holding a list of values are now displayed
+* Fix - Zero values (“0”) are no longer removed from schemas and dynamic variables
+* Fix - Meta descriptions keep the text wrapped in shortcodes
+* Fix - Canonical URL of a static homepage
+* Fix - FAQ block: question links and schema anchors
+* Fix - XML sitemaps: deleted post types, deleted product images and inactive WPML languages are no longer listed
+* Fix - Instant Indexing: URLs with special characters are kept intact
+* Fix - Divi 5: the SEO button now loads in the visual builder
+* Fix - Polylang: schemas use the right domain for each language
+* Fix - WPML 5.0 compatibility
+* Fix - White label: the SEOPress name and logo no longer appear in the new admin screens
+* Fix - Advanced settings now save correctly in the Classic Editor
+* Fix - Redirection search now works with plain permalinks
+* Fix - Removed the useless “Save changes” button from the Tools page
+* Fix - Google Analytics: connections made since 10.2 work again, and sync errors are explained (PRO)
+* Fix - Search Console: your data is kept when a sync fails, and service account keys are checked (PRO)
+* Fix - Redirections: large imports no longer fail, and duplicate imports are prevented (PRO)
+* Fix - Redirections: regex rules with a trailing slash, query parameters, WPML or Weglot URLs now match (PRO)
+* Fix - Redirections: disabled regex rules no longer block active ones (PRO)
+* Fix - Redirections: homepage redirects and the URL tester are more accurate (PRO)
+* Fix - Breadcrumbs: the “Home” item is kept, and item names are plain text in the schema (PRO)
+* Fix - Product schema: store pickup is excluded, free shipping stays free, and no made-up price expiry dates (PRO)
+* Fix - Local Business schema: partial opening hours are kept, and empty address fields are no longer output (PRO)
+* Fix - Video schema: no empty publisher logo (PRO)
+* Fix - Site Audit: scores are calculated from the current page content (PRO)
+* Fix - Broken Links: bulk actions and pagination are back (PRO)
+* Fix - AI: an exhausted quota is no longer reported as an invalid API key (PRO)
+* Fix - License activation is retried after a domain change (PRO)
+* Fix - PHP 8.5 deprecation notice in the setup wizard (PRO)
+
+2026-09-08 - version 10.2.1
+* Fix - Redirects with multilingual plugins
+
+2026-09-02 - version 10.2
+* New - Setup wizard: a new AI Assistant step to turn on AI and connect your provider without leaving the wizard
+* New - The AI Assistant is now enabled by default in the editor, with a one-time notice explaining how it works (PRO)
+* New - Local Business schema: set your opening hours post by post, ideal for directories and multi-location sites (PRO)
+* New - Redirections: test a redirect directly from the list with the new “Test URL” row action (PRO)
+* New - Redirections: bulk actions can now replace or remove categories, not only add them (PRO)
+* New - Site Audit: search, sort and filter your entire list of issues, not just the page displayed (PRO)
+* New - Metadata CSV import: the separator is now detected automatically, and errors are explained (PRO)
+* Tweak - Tested with WordPress 7.1 and compatible with PHP 8.5
+* Tweak - Faster SEO metabox: fewer requests sent to your server when you open a tab
+* Tweak - Clearer message in the SEO metabox when your role is not allowed to edit a section
+* Tweak - Better accessibility: proper labels for the SEO button in the admin bar, the color picker and the opening hours fields
+* Tweak - Schema markup is now output with standard JSON escaping, for better compatibility with validators
+* Fix - Default Event type for schemas
+* Fix - Social sharing image on archive pages and on the WooCommerce shop page (Facebook and X/Twitter)
+* Fix - Titles and meta descriptions on archive pages: the right post type is now detected
+* Fix - XML sitemap: the “noindex” option set on your blog page is now respected
+* Fix - XML sitemap: image URLs coming from page builders or a CDN are no longer broken
+* Fix - XML sitemap: no more repeated language switching with WPML on large sites
+* Fix - HTML sitemap: post types you unchecked in the settings are no longer listed
+* Fix - Content analysis: target keywords with accents or apostrophes are now matched correctly
+* Fix - Content analysis: every robots directive is reported, not only the last one
+* Fix - Image SEO: an empty alt attribute is now filled in, instead of a second one being added
+* Fix - FAQ block: the schema is no longer corrupted on save, and blocks already broken are repaired
+* Fix - WebSite schema: dynamic variables and custom fields are now resolved, without escaped characters
+* Fix - Settings: the dynamic variables dropdown no longer scrolls the page back to the top
+* Fix - Classic editor: the link search results no longer cover the search field
+* Fix - Google snippet preview no longer breaks when your content contains emojis
+* Fix - The SEO metabox no longer shows up empty with Bricks Builder
+* Fix - Restricting SEO sections by user role no longer prevents saving or publishing a post
+* Fix - “Page 1 of 0” is no longer displayed on content without pagination
+* Fix - Google Analytics tracking script no longer fails when jQuery loads late
+* Fix - Admin notices left behind by removed plugins no longer trigger a PHP error
+* Fix - The reusable configuration export no longer includes your default sharing image
+* Fix - Redirections: regular expressions are kept exactly as you typed them, on import and on save (PRO)
+* Fix - Redirections: the destination URL is no longer cleared when you click in the field (PRO)
+* Fix - Redirections: more accurate URL tester (home page, redirect chains, visitor conditions) (PRO)
+* Fix - 404 monitoring: your site’s own internal requests are no longer logged as 404 (PRO)
+* Fix - AI: generation no longer fails on servers without the intl PHP extension (PRO)
+* Fix - AI: images can be attached again, and failed bulk generations are now reported as errors (PRO)
+* Fix - AI: retired OpenAI model replaced, and empty results fixed with GPT-5 and DeepSeek (PRO)
+* Fix - AI Assistant: correct width and position of the panel in the editor (PRO)
+* Fix - Schemas: dynamic variables in custom schemas, searchable term picker, and a more accurate Manual tab (PRO)
+* Fix - Schemas: an invalid schema no longer prevents you from saving your post (PRO)
+* Fix - Site Audit: a single problematic page no longer stops the whole scan (PRO)
+* Fix - Site Audit: stuck scans, robots.txt false positive and last scan date (PRO)
+* Fix - Internal linking: content built with page builders (Divi 5…) is now read, and saving no longer empties the index (PRO)
+* Fix - Table of contents: headings placed inside groups, columns or third-party blocks are now detected (PRO)
+* Fix - Agent Ready: the Markdown version is no longer served to your visitors by a cache plugin (PRO)
+* Fix - Agent Ready: URLs containing special characters are now handled correctly (PRO)
+* Fix - SEOPress PRO no longer causes errors when the free plugin is deactivated (PRO)
+* Fix - Various security improvements
+
+2026-08-11 - version 10.1.1
+* Fix - OpenAI models
+
+2026-07-29 - version 10.1
+* New - Automatically generate your meta title and description with AI when you publish a post (PRO)
+* New - Generate meta title and description with AI for your taxonomy terms (categories, tags…) (PRO)
+* New - Restrict AI generation features to specific user roles (PRO)
+* New - See your AI credits balance right from the SEOPress dashboard
+* New - Site Audit: new Technical tab with site-wide checks for your homepage (PRO)
+* New - Robots.txt revision history: compare changes and restore any previous version (PRO)
+* New - ProductGroup schema for WooCommerce variable products (PRO)
+* New - Product schema: sale price and merchant return policy support (PRO)
+* New - New Manual tab on the Schemas screen to find all content with manually assigned schemas (PRO)
+* New - Dynamic variables are now resolved in your custom schema fields
+* New - Import your redirections from Slim SEO (PRO)
+* New - Import a JSON settings file directly from the installation wizard
+* New - Export a reusable configuration file without site-specific data, perfect to reuse on other sites
+* New - Quick actions for SEOPress PRO in the WordPress command palette (PRO)
+* New - Redesigned License page with built-in update troubleshooting info (PRO)
+* New - Support for the latest DeepSeek V4 AI models (PRO)
+* Tweak - Clearer on/off state for each feature on the settings pages
+* Tweak - Improved Yoast migration: social profiles and feed settings are now imported
+* Tweak - Improved SureRank migration with previously missing settings
+* Tweak - The Redirection tab now shows an indicator when a redirect is active
+* Tweak - Clearer Google Analytics connection flow in the dashboard (PRO)
+* Tweak - Removed the Admin Columns Pro integration, now built into ACP 7.0+ (PRO)
+* Fix - Accurate GA4 purchase conversion tracking for WooCommerce (PRO)
+* Fix - Password-protected posts are no longer listed in the HTML sitemap
+* Fix - More reliable content analysis with page builders (Beaver Builder, Themeco Cornerstone) and local/staging environments
+* Fix - Content analysis now recognizes titles and descriptions coming from your global templates
+* Fix - Google snippet preview no longer shows a 404 title for draft posts
+* Fix - Product schema improvements: shipping details, price valid until date and no more empty review data (PRO)
+* Fix - Local Business schema: opening hours, closed days and homepage display now work as expected (PRO)
+* Fix - A stalled Site Audit or Broken Links scan now recovers automatically (PRO)
+* Fix - llms.txt is now compatible with WPML and multisite subsites (PRO)
+* Fix - Table of Contents now detects headings from third-party blocks (PRO)
+* Fix - Target keyword is now translatable with WPML
+* Fix - Default title and description now apply correctly to taxonomy archives
+* Fix - License deactivation no longer leaves the key marked as active (PRO)
+* Fix - AI button in the media modal, Gemini connection test and various interface fixes (PRO)
+* Fix - White label: removed remaining hardcoded brand names (PRO)
+* Fix - Visual glitches on taxonomy term screens and in the migration progress bar
+* Fix - Various PHP 8 warnings and a potential error during plugin updates
+* Fix - Various security improvements
+
+2026-07-01 - version 10.0.2
+* New - Command palette updated with new actions and options
+* Fix - Titles & Metas: custom field and custom taxonomy variables (%%_cf_…%%, %%_ct_…%%) resolve again
+* Fix - Titles & Metas: the title and meta description character counters no longer stay at 0 when the value comes from a dynamic variable
+* Fix - Autocomplete for redirections
+* Fix - Metabox: the “Search a tag” variables popover is no longer hidden behind the floating front-end SEO panel
+* Fix - Comments: the “Remove website field from comments” option now removes the website field on the front-end
+* Fix - Comments: “Remove ?replytocom” link rewriting works again on WordPress 6.7+
+* Fix - DIVI: prevent an “Undefined array key app_window” PHP warning in the front-end builder
+* Fix - [PRO] Multisite: virtual robots.txt and llms.txt keep their line breaks when saved from the network settings
+
+2026-06-22 - version 10.0.1
+* Tweak - Performance: the admin stylesheet now loads only on the screens that actually use it (SEOPress pages, post & term editors and list tables, dashboard widgets) instead of on every wp-admin page (Free and PRO)
+* Fix - Schemas: selecting “None” as the Knowledge Graph type no longer outputs an Organization schema on the homepage
+* Fix - [PRO] Video: render-time YouTube auto-fill is now disabled by default to stop exhausting the shared YouTube Data API quota; the Video schema falls back to manual entry and the Video sitemap (which fetches at save time) is unaffected
+* Fix - [PRO] Video sitemap: “Scan all posts” now processes every post in each batch instead of only the first one
+* Fix - [PRO] Google Analytics: GA4 dashboards no longer return blank or all-zero stats
+* Fix - [PRO] Breadcrumbs: custom HTML in the homepage label (SVG icons, spans)
+* Fix - [PRO] Redirections: the “All redirections” count in the categories sidebar now matches the number of items in the list
+
+2026-06-18 - version 10.0
+* New - [PRO] AI Assistant: a brand-new in-editor assistant available in the Block Editor: chat, quick actions, generate full articles with /write, copy results to the clipboard, and keep persistent conversations 🎉
+* New - [PRO] SEOPress AI provider: purchase tokens from seopress.org and quickly get started using AI on your WordPress site – no-brainer! 🎉
+* New - [PRO] Connect your own AI provider: OpenAI, Google Gemini, Anthropic Claude: plus WordPress Connectors (Abilities API) support on WordPress 7+, and manage/top up your AI credits directly 🎉
+* New - [PRO] Per-field toggles to choose exactly which AI-generated image metadata (alt, caption, description) is written on upload
+* New - XML Sitemap health check: a built-in tool that probes your sitemap index and the first sub-sitemap of each type, flags problems, reports coverage of optional content types, and offers one-click fixes (such as flushing permalinks)
+* New - Google Preferred Sources block & shortcode to add Google’s “Preferred Sources” follow button to your content
+* New - [PRO] Redirections & 404s moved to a faster DataViews screen, with a dedicated Rank Math CSV redirections importer and an “Add another” button after creating a redirect
+* New - [PRO] Video sitemap now scans page builder content (Bricks, etc.) for YouTube embeds, and auto-fill Video schema from YouTube falls back to a keyless oEmbed when the YouTube Data API quota is reached
+* New - [PRO] robots.txt editor: contextual guidance on the quick-insert buttons, clearer “Recommended” labels, and native WordPress tooltips
+* New - [PRO] SEO alerts now rely on the full XML sitemap diagnostic
+* New - [PRO] Structured Data Types metabox is enabled by default on fresh installs
+* New - Language packs install automatically on demand for your current locale (Free and PRO)
+* New - Cookie consent now emits a dataLayer event and a DOM event when a visitor accepts or declines, so you can trigger your own scripts
+* New - Notice in Titles & Metas pointing to your static posts page when one is set
+* New - Tools: Import / Export reorganized into cards, with a clear warning that exported settings contain sensitive credentials
+* New - Developer: headless Content Analysis REST endpoint (with rate limiting) and WordPress Abilities API support (WordPress 7+)
+* Tweak - Mobile-friendly admin: sticky save bar, responsive setup wizard, and various small-screen layout fixes
+* Tweak - Improved compatibility with Divi 5
+* Fix - Security enhanced
+* Fix - IndexNow: valid keys are no longer mistakenly base64-decoded
+* Fix - XML sitemaps: non-existent custom post types/taxonomies are kept out of the sitemap index, and a per-type sitemap now returns a 404 when its type no longer exists
+* Fix - XML sitemaps: hidden Polylang languages are now excluded
+* Fix - Schemas: HTML entities (like &) are decoded before JSON-LD encoding to avoid double-encoding, and metabox schema fields bind by key instead of by position
+* Fix - noindex warning now shows correctly in the admin bar even when the SEO menu is hidden
+* Fix - Content Analysis no longer reports zero headings when the article sits outside <main>
+* Fix - REST: empty integer metas are tolerated (WordPress 7 compatibility)
+* Fix - “Get PRO” link is now readable on the dashboard card; license reminder rendering and spacing fixed
+* Fix - FAQ block updated for the latest editor APIs (no more deprecation warnings); primary category picker is more stable
+* Fix - Bundled Google SDK is scoped at build time to avoid namespace collisions with other plugins
+* Fix - [PRO] WooCommerce Product schema: correct price & availability for out-of-stock and backorder variations, with an OutOfStock fallback only when the product is truly out of stock
+* Fix - [PRO] Redirections: 404 hits counter starts at 1 on the first hit, and the “Test URL” button no longer duplicates the language prefix
+* Fix - [PRO] Schemas: “manual value on each post” options restored in automatic schemas; saving no longer wipes schema data and the metabox Edit action routes to the React editor; Local Business opening-hours no longer triggers a PHP 8 warning
+* Fix - [PRO] Video: non-video YouTube URLs are no longer sent to the YouTube Data API
+* Fix - [PRO] llms.txt: post permalinks now resolve in their own language under WPML
+* Fix - [PRO] Analytics degrades gracefully when another plugin loads a conflicting Google SDK
+* Fix - [PRO] How-To block updated for the latest editor APIs
+* Fix - [PRO] Table of Contents block is now detected inside template parts
+* Fix - [PRO] Updater sends a neutral User-Agent for PRO update requests
+* Fix - [PRO] Build: async chunk filenames are content-hashed to prevent stale-chunk crashes after updates
+
+2026-06-02 - version 9.9.2
+* New - AI content-quality checks (content depth, heading structure, media in content, readability) now show in the editor’s Content Analysis tab, not just in the Site Audit
+* New - “Test your URL” button is back in the Redirections metabox: check the destination’s HTTP status and open it in a new tab
+* New - [PRO] “Test URL” button in the Redirections editor, prefilled with the Origin URL
+* Fix - Content Analysis performance issue with CDN/WAF
+* Fix - Title / Description dynamic tag editor no longer breaks words in the middle in free text
+* Fix - No more white screen when a file is momentarily unavailable during a plugin update
+
+2026-05-28 - version 9.9.1
+* New - Option to hide the SEO score text (“Has SEO issues”) in the block editor top bar (SEO, Advanced, Appearance tab)
+* Tweak - Better performance for SEO dashboard
+* Fix - SEO metabox no longer freezes in specific cases
+* Fix - Sitemap > Post Types picker now honors the shared CPT blocklist
+* Fix - Snackbar is now visible above the metabox overlay, with proper icon spacing
+* Fix - Error Snackbar now shows a warning icon instead of a green check
+* Fix - Fatal error with GA4 and WooCommerce enabled
+* Fix - Canonical URL: keep WPML translations on their own URL instead of pointing back to the source language
+* Fix - [PRO] Local Business schema printing
+* Fix - [PRO] Breadcrumbs JSON-LD: wrap URL-less intermediate ListItems in item.Thing so Google’s Rich Results Test stays valid
+* Fix - [PRO] AI: send a Referer header so Google Cloud URL key restrictions match
+
+2026-05-25 - version 9.9
+* New - Brand new SEO dashboard and admin header: cleaner two-column layout, one-click module toggles, a guided “Get Started” with numbered steps, and quick access to Help, Display options and notifications (with counter badge) on every SEO page
+* New - Setup wizard fully redesigned: faster, mobile-friendly, and easier to follow from start to finish
+* New - Smarter SEO box: double-click your target keywords to edit them in place, Google keyword suggestions with autocomplete as you type, and clicking “Update” in the Block Editor now saves every section at once (Title, Description, Advanced, Social, Redirections, Content Analysis)
+* New - Content Analysis: new content quality & structure checks to help you write better articles, plus the ability to hide an issue you don’t want to fix on a given page
+* New - One-click migration from SureRank, and a full migration from SmartCrawl (variables in your titles & descriptions are automatically translated)
+* New - Tools redesigned: Reset page with confirmation prompts so nothing happens by accident, and Import / Export with a cleaner layout, “export everything” by default, and a Cancel button on CSV exports
+* New - Appearance › Columns: live preview of your post lists with grouped checkboxes: see what you’ll get before you save
+* New - Category URL settings now read directly from your WordPress permalink settings (no risk of mismatch)
+* New - Easier-to-remember date variables for schemas (ISO 8601 aliases)
+* New - Big accessibility upgrade across the whole SEO admin (WCAG 2.1 AA / RGAA 4.1 compliant), and the admin now matches your WordPress color scheme automatically
+* New - Cleaner dashboard: removed the Newsroom and SEO Ebooks sections
+* New - [PRO] Site Overview now shows your Google Analytics 4 and Matomo stats directly on the SEO dashboard, with period & metric filters, an interactive chart, and a sync button
+* New - [PRO] Video schema is auto-filled from the first YouTube video found in your post: no manual copy-paste
+* New - [PRO] Redirections: Quick Edit, search results that stay when you go back, search by destination URL, and a dedicated 404 view with a “Delete 404s” shortcut
+* New - [PRO] Friendlier empty states on Schemas and Broken Links screens (clear guidance when there’s nothing yet)
+* New - [PRO] Site Audit: detects the new content quality & structure issues
+* New - [PRO] Better Search Console URL matching for multilingual sites (WPML / Polylang),
+* New - Developer filters: `seopress_search_console_match_url`, `seopress_search_console_match_post_id`, and `seopress_gtag_ec_item_id` to customize the product identifier sent to GA4
+* Tweak - Tested up to WordPress 7.0
+* Fix - Google snippet preview now displays the correct title and description, and no longer shows the Elementor template instead of your actual post
+* Fix - Internal Linking tab no longer crashes the whole SEO box, and the tag picker no longer scrolls uncontrollably when hovering the last item
+* Fix - Title / meta description templates: spaces around variables are preserved on save, and custom field variables (%%_cf_*%%, %%_ct_*%%, %%_ucf_*%%) now work on the home page and blog page
+* Fix - White-label “remove help links” setting is now respected in the new admin header
+* Fix - SEOPress columns and bulk actions in your post lists are restored after toggling the metabox option (and no error when the bulk actions list is empty)
+* Fix - Notifications counter and “hide notification” behavior now work as expected
+* Fix - X (Twitter) handle is now cleaned up automatically in social tags
+* Fix - [PRO] Custom automatic schemas created in the new editor are now correctly displayed on the front-end, and the Knowledge Graph logo appears in the JSON-LD preview
+* Fix - [PRO] Redirections: URLs with accented / non-Latin characters are saved correctly, and sorting (hits, type, last hit…) + category counts now match what’s shown in the list
+* Fix - [PRO] OpenAI “Test connection” now works again after OpenAI retired the previous endpoint
+* Fix - [PRO] AI metadata generation now uses the correct language per post on WPML / Polylang sites
+* Fix - [PRO] Article schema: X handle and domain are normalized in `sameAs`
+* Fix - [PRO] Breadcrumbs: display a name fallback when a crumb has no URL
+* Fix - [PRO] Translations now load correctly when running WP-CLI commands or cron jobs
+* Fix - [PRO] CSV export: cleaner error messages, no leftover data between exports
+
+2026-05-09 - version 9.8.5
+* Fix - Save target keywords with SEO metabox
+* Fix - Hide SEO beacon with the Block Editor (use the SEO link from the top toolbar of the Editor to edit your SEO metadata)
+
+2026-05-07 - version 9.8.4
+* New - Save fallback when the REST API is blocked: SEO metabox sections now also persist on the regular post save through hidden inputs
+* New - Explicit error toast on the SEO metabox sections when a save fails (instead of falsely showing a success message)
+* New - [PRO] Save fallback extended to Pro sections for sites with REST blocked
+* New - Filters `seopress_metabox_opener_context` and `seopress_metabox_opener_priority` to control where the Classic Editor “SEO” metabox is rendered
+* Fix - Lower the Classic Editor “SEO” metabox priority from “high” to “default” so it no longer pushes other plugins’ metaboxes down
+* Fix - Keep visited tabs mounted in the SEO metabox so in-flight values are preserved when switching tabs (no more lost input when typing in Title and switching to Advanced)
+
+2026-05-06 - version 9.8.3
+* New - Render the universal SEO editor inline inside the Classic Editor “SEO” metabox (no more overlay button on Classic post edit screens)
+* Fix - Avada Live Builder detection now uses URL-based signals so the React beacon is reliably suppressed inside the builder preview iframe
+* Fix - Outer Avada shells, Avada Studio panes and regular frontend pages now properly respect the “Hide SEO beacon on frontend” option
+* Fix - Social preview no longer overflows in narrow columns (Classic Editor) or stretches on wide screens
+* Fix - Swallow AbortError noise from Google Preview, Content Analysis and Social fetches on tab switch / unmount
+
+2026-05-06 - version 9.8.2
+* Fix - Restore the inline “primary category” dropdown in the WP Categories panel (Classic Editor and Block Editor sidebar), broken since 9.8
+* Fix - FAQ v2 block crashing in the editor with “This block has encountered an error” due to invalid useSelect dependencies
+* Fix - Migrate the legacy “Disable the universal SEO metabox” preference (9.7.x) to the new 9.8.1 “Hide on the frontend” toggle so the setting is preserved on upgrade
+* Fix - Rewire the dashboard tile for the universal metabox to the 9.8.1 frontend option so toggling it again controls the floating SEO beacon
+
+2026-05-06 - version 9.8.1
+* New - Option in Advanced > Appearance > Metaboxes to hide the SEO beacon on the frontend
+* Fix - Avada / Fusion Builder Live editor compatibility: do not mount the React beacon inside the builder iframe
+* Fix - Hide the React beacon on Avada’s fusion_element layout CPT (mirrors the legacy metaboxes exclusion)
+* Fix - Lower the Block Editor metabox z-index so the WP admin submenu stays clickable when the metabox is open
+* Fix - Render saved target keywords as plain strings instead of [object Object] in the content analysis field
+* Fix - [PRO] Align Agent Ready signals with Cloudflare’s checker: Content-Signal in robots.txt, rel=”alternate” markdown link, full MCP/A2A cards, agent-skills index, markdown negotiation on home/blog index
+* Fix - [PRO] Preserve newlines when saving llms.txt content through the REST endpoint
+* Fix - [PRO] Update Claude AI models to the current generation (Sonnet 4.6 / Haiku 4.5) after Anthropic retired the previous IDs
+
+2026-05-05 - version 9.8
+* New - Bumped the minimum WordPress version to 6.5; 6.8 or higher is strongly recommended for full feature support
+* New - Command palette (Cmd/Ctrl+K) to search and jump to any setting, with quick actions and recent commands history 🎉
+* New - Brand new React-based SEO metabox built on the WordPress Design System
+* New - Agent Readiness toggle to prepare your site for AI agents
+* New - Visual token editor for Dynamic Tag fields
+* New - CPT icons and robots badges (noindex/nofollow) in Titles & Metas panel headers
+* New - Autocomplete for posts/pages in HTML sitemap ID fields
+* New - Extend Organization Knowledge Graph with address and legal fields
+* New - Automatic sub-tab in the React universal metabox for Schemas
+* New - [PRO] Brand new Site Audit screen (React + DataViews) with actionable overview, GSC-backed recommendations, and scan history with trends
+* New - [PRO] Live scan progress with start/cancel and re-scan a single post from an issue row
+* New - [PRO] One-click AI-generated alt texts for image issues in Site Audit
+* New - [PRO] Bulk ignore, restore and CSV export from the issue details view
+* New - [PRO] Redirections list and editor migrated to React + DataViews
+* New - [PRO] URL tester modal and inline regex tester for redirections
+* New - [PRO] Manage redirection categories from a dedicated React sidebar
+* New - [PRO] Global default for Query Parameters mode in redirections
+* New - [PRO] Brand new React schema editor with live JSON-LD preview, matching posts counter, validation, opening hours, templates and import/export
+* New - [PRO] Schema Guide panel and contextual help in schema type selector
+* New - [PRO] Broken Links migrated to React + DataViews with CRON-based batch scan
+* New - [PRO] Agent Readiness feature
+* New - [PRO] Live breadcrumbs preview in settings (multi-scenario, sticky)
+* New - [PRO] Multilingual support for llms.txt dynamic placeholders, with TranslatePress compatibility
+* New - [PRO] Add Gemini 3 Flash and Gemini 3.1 Pro AI models
+* New - [PRO] Add unsubscribe link to email notifications
+* New - [PRO] Site type wizard with deprecation notices and single-screen filter pills
+* New - [PRO] Emit author sameAs in automatic Article schema
+* Tweak - Major performance improvements in the SEO metabox (lazy-loaded tabs, lighter dependencies)
+* Tweak - Faster XML sitemaps with improved caching
+* Tweak - Removed several legacy options to simplify the UI: Google PageSpeed column, Google Custom Search thumbnail, Fediverse Creator tag, SEO metabox position, Facebook Admin ID
+* Tweak - [PRO] Faster Site Audit thanks to composite database indexes
+* Tweak - [PRO] Removed Dublin Core, breadcrumbs separator and Storefront toggles (now always on)
+* Fix - Dashboard falls back to the first available tab when the stored one is gone
+* Fix - Per-CPT sitemap URLs are now properly gated on the include flag
+* Fix - React settings bundle now loads correctly on network admin pages
+* Fix - Honor custom capabilities filter on REST requests
+* Fix - Restore Beacon help widget on the front-end
+* Fix - Apply noindex to comment pagination pages
+* Fix - User role list in the Security tab
+* Fix - Show human-friendly messages for Bing and Google Instant Indexing responses
+* Fix - Use WordPress site date/time format in the indexing log1
+* Fix - [PRO] Share Google Search Console JSON key between Free and PRO
+* Fix - [PRO] Only render GA4/Matomo content when their tab is visible
+* Fix - [PRO] Honor “None” on Article post author field
+* Fix - [PRO] Register pro-mu-settings REST route for network admin
+* Fix - [PRO] Local Business schema outputs HH::00 when minutes are empty
+* Fix - [PRO] Honor custom capability system in PRO settings access
+* Fix - [PRO] Use 0 for Free Shipping shippingRate instead of min_amount
+* Fix - [PRO] Correct Gemini 3 Flash model ID
+* Fix - [PRO] Prevent fatal error in logs during PRO update
+* Fix - [PRO] Test connection no longer shown multiple times
+* Fix - [PRO] AI model detection
+* Fix - [PRO] Restore Audit page tabs broken by the Broken Links migration
+* Fix - Security: Rate-limit destructive command endpoints
+* Fix - Security: Hardened REST API permission callbacks
+
+2026-04-04 - version 9.7.4
+* Tweak - Add expand/collapse all buttons for Titles and metas settings
+* Fix - AI: logs, Mistral, Gemini, UX
+* Fix - Delete audit scans button
+* Fix - Instant indexing / Google Search Console
+* Fix - Add safeguard to getSocialKnowledgeUserId
+
+2026-04-02 - version 9.7.3
+* Fix - AI issues with PRO
+* Fix - Manual custom schema save
+* Fix - Video sitemap performance
+* Fix - GA4 auth button
+* Fix - Mistral multimodal detection and update model list
+* Fix - PHP templates warnings
+* Fix - CPTs list
+* Fix - Instant indexing generate key button
+
+2026-03-31 - version 9.7.2
+* Fix - Toggle on PRO settings
+
+2026-03-31 - version 9.7.1
+* Fix - Fatal error with White Label feature
+
+2026-03-31 - version 9.7
+* New - Brand new React-based settings UI for a faster and more modern administration experience (first iteration) 🎉
+* New - Add Seznam.cz site verification support
+* New - Add Person knowledge graph user ID field for more granular author attribution
+* New - Detect transliterated keywords in permalink slugs for better multilingual support
+* New - [PRO] Add WP-CLI license commands: activate, deactivate, status, update, reset
+* New - [PRO] Rewrite PageSpeed tab to match pagespeed.web.dev with improved UI and print support
+* New - [PRO] Add custom site URL field for Google Search Console
+* New - [PRO] Add real-time validation for redirection URLs with loop detection
+* New - [PRO] Add REST API endpoints for automatic schemas
+* New - [PRO] Add REST API endpoint for SEO alerts
+* New - [PRO] Add Bingbot crawl-delay quick-insert button in robots.txt editor
+* New - [PRO] Add custom capabilities for Broken Links list
+* New - [PRO] Add ‘Add to category’ bulk action for redirections
+* New - [PRO] Add delete button for AI provider API keys
+* New - [PRO] Auto-detect CSV separator for redirections import with confirmation modal
+* New - [PRO] Include all public post types in llms.txt with {{latest_posts:X,(post_types)}} syntax
+* New - [PRO] Enrich Author schema with social profiles and E-E-A-T linking
+* New - [PRO] Exclude URLs from 404 log
+* Tweak - Prevent license modal reminder from showing unexpectedly
+* Tweak - Improved feature toggles reliability
+* Tweak - Improved freeze post date feature with real-time warning
+* Tweak - [PRO] Add deprecated label to FAQ, HowTo and Course schemas
+* Tweak - [PRO] Remove Elementor FAQ schema integration (deprecated by Google)
+* Tweak - [PRO] Remove retired GPT models
+* Tweak - [PRO] Optimize bulk deletion for redirections (50+ entries)
+* Tweak - [PRO] Refactor breadcrumb check
+* Tweak - [PRO] Update WP-CLI update logic
+* Tweak - [PRO] Improved CSV redirections import with row validation and post-import feedback
+* Tweak - [PRO] Invalidate EDD updater cache on license change
+* Fix - Undo action with FAQ v2 block
+* Fix - Use slugs instead of names in product_cat rewrite rules
+* Fix - Fatal error if WC $product isn’t set
+* Fix - SEO score column showing stale data from previous analysis
+* Fix - Facebook ID field not saving correctly
+* Fix - Missing HTTP headers
+* Fix - REST settings endpoints returning null on fresh installs
+* Fix - Metabox preview failing with non-Latin slugs
+* Fix - Duplicate archive links in XML sitemap with Polylang multi-domain
+* Fix - Unsafe call_user_func_array with user-controlled input
+* Fix - PHP 8.5 compatibility
+* Fix - Custom schema detection in site audit
+* Fix - getPostTypes() and getTaxonomies() operator from ‘or’ to ‘and’ for publicly_queryable filtering
+* Fix - tagify.js.map missing from plugin package causing browser console 404 error
+* Fix - Undefined variable $seopress_robots_freeze_modified_date warning
+* Fix - SEO scores between content analysis metabox and post types column
+* Fix - [PRO] Microsoft Clarity tracking code regression
+* Fix - [PRO] AI hallucination when generating alt text
+* Fix - [PRO] AI language not applied when generating alt texts
+* Fix - [PRO] Site audit stuck after first batch
+* Fix - [PRO] Site audit rescan resetting ignored issues
+* Fix - [PRO] GA4 purchase filter breaking the filter chain
+* Fix - [PRO] Unauthorized download error during plugin updates
+* Fix - [PRO] Missing query string separator in regex redirects
+* Fix - [PRO] Regex redirections blocked by 404 log entries
+* Fix - [PRO] Video sitemap pagination and reduced regeneration aggressiveness
+* Fix - [PRO] AI media meta generation with per field action support
+* Fix - [PRO] Purge page cache after robots.txt settings are saved
+* Fix - [PRO] PHP 8.5 compatibility
+* Fix - [PRO] Undefined array key warnings
+* Fix - [PRO] Elementor editor save/preview broken due to missing editor context exclusions
+* Fix - [PRO] Matomo cron scheduling issue
+* Fix - Security: Hardened REST API and AJAX endpoint security
+
+2026-03-03 - version 9.6
+* New - Added option to freeze the post modification date, preventing WordPress from updating it when a post is saved 🎉
+* New - Import global settings from SmartCrawl
+* New - Ability to add your Facebook meta domain verification tag
+* New - Add a schema column (SEO, Advanced, Appearance, Columns to activate it)
+* Tweak - Remove useless notifications
+* Tweak - Improved migration process from Yoast for greater accuracy and ease
+* Tweak - Remove deprecated AI models
+* Tweak - Flushing XML sitemaps enhanced
+* Fix - Improved handling of taxonomy notice conditions
+* Fix - An issue with WPML causing XML sitemap errors in multidomain environments
+* Fix - An issue with WPML to translate the primary category ID
+* Fix - Empty canonical URL on homepage with “Your latest posts” setting
+* Fix - A compatibility issue with Elementor on save
+* Fix - Resolved an issue where GPT5.2 Vision failed to generate alt text correctly
+* Fix - A fatal error when user cancels the site audit
+* Fix - PHP Warnings
+
+2026-01-27 - version 9.5
+* New - Raised the minimum required WordPress version to 6.2+
+* New - AI providers: MistralAI, Claude and Google Gemini to generate SEO metadata and alternative texts automagically (PRO)
+* New - Support for GPT 5.2 (PRO)
+* New - llms.txt file to help AI understand your site (disclaimer: not yet officially supported by major search engines or AI platforms) (PRO)
+* New - Generate Open Graph and X (Twitter) cards automatically with AI
+* New - Added the ProfilePage structured data type. To enable it automatically, navigate to SEO > PRO > Structured Data Types tab. (PRO)
+* New - ‘seopress_pro_wc_schema_shipping_details_enabled’ hook to enable/disable the shipping properties in product schema (https://www.seopress.org/support/hooks/filter-to-disable-woocommerce-shippingdetails-schema-generation/)
+* New - ‘seopress_pro_wc_schema_shipping_details’ hook to filter the shipping properties in product schema (https://www.seopress.org/support/hooks/filter-the-shipping-properties-in-product-schema/)
+* Tweak - Elementor integration has been removed. We now recommend enabling our universal SEO metabox to manage all your SEO needs within this page builder.
+* Tweak - Switch universal metabox to WordPress bundled React
+* Tweak - Added additional keywords to our blocks to improve discoverability
+* Tweak - The export CSV tool now includes support for the “custom breadcrumbs” field
+* Fix - Undefined $og_title variable
+* Fix - An issue with GA4 stats in dashboard widget
+* Fix - Improved error handling for GA4 statistics in the dashboard widget
+* Fix - Improved MS Clarity script enqueuing
+* Fix - Available post types and taxonomies listed in our settings
+* Fix - Keywords in permalink for homepage
+* Fix - A CSS conflict with our metaboxes when WooCommerce is enabled
+* Fix - Warnings in plugin updater
+* Fix - An issue with shipping zones in the product schema for WooCommerce
+* Fix - A conflict with Admin Columns PRO 7.0
+* Fix - PHP warning in Video schema duration parsing
+* Fix - Issue with importing the primary category from Rank Math
+
+2025-12-18 - version 9.4.1
+* Fix - Site Audit / Content Analysis refresh issue with universal SEO metabox
+* Fix - Shipping offers for product schema
+* Fix - Resolved a fatal error that occurred with Breakdance when using the HTML sitemap
+
+2025-12-16 - version 9.4
+* New - Add universal metabox icon to the Block Editor
+* New - Tested with WordPress 6.9
+* Tweak - New hook ‘seopress_social_image_size’ to allow user to filter the image size used for Open Graph tags and X Cards (https://www.seopress.org/support/hooks/filter-image-size-used-in-open-graph-and-x-card-tags/)
+* Tweak - Major improvements to user interface translations
+* Tweak - Disable SEO beacon on Elementor library pages
+* Tweak - Improve compatibility with Avada / Fusion Builder
+* Tweak - Added a notice explaining the removal of oEmbed links and its effect on sharing links on LinkedIn
+* Tweak - Minor user experience improvements
+* Tweak - Ongoing improvements to ensure our code remains fully compatible with PHPCS/WPCS standards
+* Tweak - Limit 404 errors to 1,000 posts max automatically
+* Tweak - Help beacon design improved
+* Fix - Resolved compatibility issue causing duplicate OpenGraph tags with the Pinterest for WooCommerce plugin
+* Fix - Fixed a compatibility issue with Polylang where translated post type archive links were missing from XML sitemaps
+* Fix - Automatic flush permalinks for XML sitemaps
+* Fix - White label / notification counter in admin bar
+* Fix - Unsupported operand types prev next tags
+* Fix - Properly encode ampersands in URLs within XML sitemaps
+* Fix - Google Search Console synchronization
+* Fix - Multiple issues with the cookie consent banner
+* Fix - Corrected paths for social image previews
+* Fix - Offset on null in options-titles-metas.php / options-social.php
+* Fix - Notices about missing global title and meta description templates
+* Fix - PHP warning/deprecated offset on null / ID on null / str_replace with null
+* Fix - Incorrect meta title / desc if “show blog posts on homepage” set
+* Fix - PHP errors with Rank Math import tool
+* Fix - Link XML sitemap from robots.txt
+* Fix - Warning for undefined ‘include’ key
+* Fix - Arrow direction in overview tab (universal metabox)
+* Fix - PHP notices about “Trying to get property of non-object” and “Call to a member function on null” in the seopress_404_map_meta_cap function
+* Fix - Video Sitemap API endpoint now correctly returns an empty array when no videos are found
+* Fix - Error on post editing with Elementor
+* Fix - JS error Uncaught TypeError: Cannot read properties of undefined (reading ‘length’)
+* Fix - Undefined var $final
+* Fix - MainWP strrpos()
+* Fix - Uncaught TypeError: call_user_func_array(): Argument #1 ($callback) must be a valid callback, function “seopress_get_dynamic_variables” not found
+* Fix - Removed duplicate PHP closing tag
+* Fix - REST API dynamic vars for terms
+* Fix - Warnings / deprecated on CSV metadata import
+* Fix - CSS conflicts with jQuery on our metaboxes
+* Fix - AI keys testing on local setup
+* Fix - Resolved ERR_TOO_MANY_REDIRECTS issue occurring during CSV import redirects
+* Fix - Updated the updater to prevent third-party plugins from altering the site URL
+* Fix - Contributors.txt file
+
+2025-11-10 - version 9.3.0.4
+* Fix - WSOD with CPT archive if a manual redirect is set
+* Fix - Google Search Console metrics synchronization (PRO)
+
+2025-11-04 - version 9.3.0.3
+* Fix - Force reload with our cookie bar
+
+2025-10-31 - version 9.3.0.2
+* Fix - User consent with our cookie bar
+
+2025-10-29 - version 9.3.0.1
+* Fix - Social meta tags in specific cases
+* Fix - Fatal error for SEOPress PRO
+
+2025-10-29 - version 9.3
+* New - Significant performance improvements for XML sitemaps (800% faster)
+* New - PHPCS/WPCS standards implemented for the free version
+* Tweak - ‘seopress_sitemaps_cache_duration’ hook to filter cache duration (https://www.seopress.org/support/hooks/filter-xml-sitemaps-cache-duration/)
+* Tweak - Enhanced default design for the cookie bar
+* Tweak - Changed the default value of the cookie bar’s close button to “Decline”
+* Tweak - Added support for user consent with Microsoft Clarity
+* Tweak - Block wizard is now hidden if it has already been run
+* Tweak - Added a notice to term taxonomy pages if global title and meta description settings are not defined
+* Tweak - Improve compatibility with the7 theme
+* Fix - JavaScript error with the cookie bar
+* Fix - Responsive UI issues
+* Fix - Performance enhancements for the RSS feed in the SEO dashboard
+* Fix - API request issue with WooCommerce and the Universal SEO metabox
+* Fix - CSS issues in the notification center
+* Fix - Display formatting for Google Search Console metrics
+* Fix - Image previews for missing alt texts when using lazy loading or CDNs
+* Fix - PHP errors when editing a custom term taxonomy
+* Fix - SiteSEO import tool
+* Fix - Incorrect Open Graph type tag for products
+* Fix - UI consistency issues
+* Fix - Weglot compatibility issue with redirections
+
+2025-09-30 - version 9.2
+* New - Display format and Time separator for Local Business widget / Block (PRO) 🎉
+* New - ‘seopress_lb_widget_opening_hours_separator’ and ‘seopress_lb_block_opening_hours_separator’ hook to filter the opening hours separator (PRO – https://www.seopress.org/support/hooks/filter-local-business-opening-hours-separator/)
+* New - Migrate SEO metadata from SiteSEO (https://www.seopress.org/support/guides/import-post-and-terms-metadata-from-siteseo-to-seopress/)
+* Tweak - Remove jQuery dependency for User Consent Cookie Bar
+* Tweak - Strengthened security
+* Fix - Target keywords detection with dots
+* Fix - GA4 cookie domain error in browser console
+* Fix - Deprecated PHP errors when editing a term taxonomy
+* Fix - Post language sent to AI with the universal SEO metabox
+
+2025-08-29 - version 9.1.1
+* Fix - DeepSeek AI (PRO)
+
+2025-08-27 - version 9.1
+* New - GPT-5 to generate meta title, description and alt text (PRO)
+* New - Import global settings from AIOSEO plugin
+* New - Instantly adds SEO-friendly alt text to your images at upload, automatically pulled from your WooCommerce product variation
+* New - Add a Resume button to our Site Audit feature (PRO)
+* New - Set a custom batch size for the Site Audit (PRO)
+* New - Quickly block DeepSeek AI crawlers from the robots.txt file (PRO)
+* New - Hook “seopress_watch_taxonomy_for_redirects” to filter taxonomies to watch for redirect suggestions https://www.seopress.org/support/hooks/filter-taxonomies-to-watch-for-automatic-redirections/
+* Tweak - Pass the Post ID to this filter: seopress_pro_video_sitemap_content (https://www.seopress.org/support/hooks/filter-content-used-to-find-new-video-for-xml-video-sitemap/)
+* Tweak - Remove IP address column in Redirect Manager
+* Tweak - Improve UX for Site Audit
+* Tweak - Improve UX/UI for robots.txt feature
+* Fix - Unauthorized download issue (PRO)
+* Fix - An issue with Rank Math importer
+* Fix - CSS for AI Live Chat
+* Fix - Allow zero (0) as a valid value for manual text fields in automatic schemas
+* Fix - Custom breadcrumbs saving with Elementor/default WP editor
+* Fix - ACF compatibility issue with CPT and our Redirect Manager
+* Fix - Primary category in specific cases for singular XML sitemaps / archive pages
+* Fix - Table of Contents block with synced patterns
+* Fix - JSON FAQ schema with our FAQ block
+
+2025-07-29 - version 9.0.1
+* Fix - AI alt text generation with OpenAI (PRO)
+* Fix - i18n for French translations (missing links)
+
+2025-07-29 - version 9.0
+* New - DeepSeek integration (PRO)
+* New - Disable AI Live Chat from Advanced settings (PRO)
+* Tweak - Enable “Remove ?replytocom link to avoid duplicate content” option by default on new installation
+* Tweak - Disable shortcode execution for XML image sitemaps by default for higher performance (https://www.seopress.org/support/hooks/enable-disable-execution-of-shortcodes-in-xml-image-sitemaps/)
+* Tweak - Updated ChartJS library
+* Tweak - Removed autoload on few SEOPress options for better performances
+* Tweak - Improved instant indexing log with IndexNow (Bing)
+* Tweak - Removed the upsell step from the installation wizard
+* Fix - Import global settings from Rank Math
+* Fix - Fatal error on WooCommerce < 9.1
+* Fix - Import focus keywords from Yoast to SEOPress in specific cases
+* Fix - Target keywords field (Tagify lib)
+* Fix - Modal link height for Classic Editor
+* Fix - Small UI issue for automatic product schema
+
+2025-06-25 - version 8.9.0.2
+* Fix - An issue with the universal SEO metabox
+
+2025-06-20 - version 8.9.0.1
+* Fix - Undefined variables in XML sitemaps
+* Fix - Incorrect last mod date with specific timezone for XML Index Sitemap
+* Fix - CSS Z-index for chatbot
+
+2025-06-17 - version 8.9
+* New - Add our AI chatbot to our settings page to get help faster (PRO)
+* New - Microsoft Clarity User Consent mode
+* New - Replace the Referer column by Full Origin in our Redirect Manager: more useful, especially with multidomain/multilingual websites
+* New - UI for automatic schemas
+* Tweak - Update Admin Columns PRO integration (minimum version 6.0 is now required). From version 7, the integration will be directly provided by ACP.
+* Tweak - Add caching to last modified date for XML Index sitemap
+* Tweak - UI – Add schema keys to automatic schemas (SEO, PRO, Schemas)
+* Tweak - NEW notice when using Google Indexing API
+* Tweak - WPML integration improved for automatic translations
+* Tweak - Image for the hiringOrganization sub-schema in the Job automatic schema is no longer required
+* Fix - XML Index sitemap last modified date
+* Fix - An issue with Admin Columns PRO
+* Fix - A compatibility issue with WP 6.8 and our blocks causing performance issue when scrolling the post content from the Block Editor
+
+2025-05-21 - version 8.8.1
+* Tweak - HTML Sitemap refactoring
+* Tweak - Improve “noindex” alert in WP admin bar
+* Fix - Redirections REST API with the Editor and post meta (eg: ACF fields)
+* Fix - PHP 8.4 compatibility issue with redirections CSV import tool
+
+2025-05-20 - version 8.8
+* New - Import global settings from Rank Math
+* New - Quickly enable the universal SEO metabox from the SEO Dashboard
+* New - Add search field to dynamic variables dropdown list
+* New - Add Redirections from the manager to our REST API
+* New - Add Google Page Speed report to our REST API
+* New - Add Google Analytics 4 stats to our REST API
+* New - Add Matomo Analytics stats to our REST API
+* New - Hook ‘seopress_after_create_404’ to run an action after a 404 error is logged (https://www.seopress.org/support/hooks/run-action-after-a-404-error-is-inserted/)
+* Tweak - Update Tagify library
+* Tweak - Automatically adds “@” for X account if missing when saving social settings
+* Tweak - Email template refactoring
+* Tweak - Site Audit: Content marked as noindex will not be analyzed by default (you can change this from SEO, Audit, Settings tab)
+* Fix - the7 theme notification for OG tags
+* Fix - Admin bar “noindex” context with Bricks
+* Fix - Dismiss SEO notifications
+* Fix - Enfold compatibility issue with our Notifications Center
+* Fix - Product variable URL for product schema / Google Merchant Center
+* Fix - FAQ block schema “answerCount” property
+
+2025-04-16 - version 8.7.0.2
+* Tweak - WP 6.8 compatibility
+* Fix - Label “SEO notifications counter in admin bar”
+* Fix - A regression for Automatic Instant Indexing with IndexNow
+* Fix - Canonical check exclusion for XML sitemaps
+
+2025-04-11 - version 8.7.0.1
+* Fix - Undefined variable in admin bar
+
+2025-04-10 - version 8.7
+* New - Migrate Yoast (Free version) global settings to SEOPress with our import tool 🎉
+* New - Automatic Product schema updated to use native GTIN WooCommerce fields 🎉
+* New - Composer for SEOPress PRO 🎉
+* New - AI-powered alt text generation for images with missing alt attributes
+* New - WP CLI command to generate alt text for missing ones only
+* New - Notifications counter in WP admin bar
+* New - ‘seopress_adminbar_counter’ hook to filter the notification counter (https://www.seopress.org/support/hooks/filter-the-admin-bar-counter/)
+* Tweak - Cleaning some CSS
+* Tweak - Video XML sitemaps performance optimization
+* Tweak - Automatically exclude some post types for Instant Indexing feature
+* Tweak - Automatically enable the 404 cleaning option on plugin activation (new site only)
+* Tweak - Improve support for PHP 8.4
+* Fix - Regression with Wizard/Import tool
+* Fix - Display settings from SEOPress admin bar
+* Fix - False positive “Noindex” alert from WP admin bar
+* Fix - Duplicated meta robots with ?replytocom parameter
+* Fix - Improve UI
+* Fix - i18n and wpml-config.xml file
+
+2025-03-05 - version 8.6.1
+* Fix - Complianz compatibility issue
+* Fix - OpenAI language issue
+* Fix - Yoast SEO migration issue with old focus keywords
+* Fix - Post type archive metadata if no posts exist
+
+2025-02-19 - version 8.6
+* New - Update AI models (now available: GPT-4o Mini, GPT-4o, GPT-4, GPT-3.5-Turbo)
+* New - Enhancements for Table of Contents block
+* New - Wizard enhancements for a better user experience
+* New - “seopress_titles_paged_rel” hook to filter the paged rel links in the head section (https://www.seopress.org/support/hooks/filter-rel-nextprev-link-in-head-of-paginated-archive-pages/)
+* Tweak - Remove noarchive meta robots tag as it’s not longer supported by Google
+* Tweak - Ask AI to respect the grammar and typing of the language
+* Tweak - Add error handling for Google Analytics stats in dashboard widget (SEO, Analytics, Google Analytics tab, Stats in dashboard section)
+* Tweak - Increase timeout for Page Speed Insights API (from 30 to 120 seconds)
+* Fix - i18n POT file
+* Fix - Default OG:IMAGE for Shop page
+* Fix - Default settings for term taxonomies meta title / description
+* Fix - No /product-category/ in URL when using WooCommerce and WPML Multilingual CMS + WooCommerce Multilingual & Multicurrency
+* Fix - User meta tags for author
+* Fix - AI: Alt text for images uploaded from Gravity Forms
+* Fix - undefined $language with AI in specific cases
+* Fix - JS error attachment when using AI
+* Fix - Incorrect meta title/desc counters between classic SEO metabox and Universal one
+* Fix - Bricks builder compatibility issue with SEOPress PRO
+* Fix - PHP Warning: Attempt to read property “display_name” Author on null in Breadcrumbs
+* Fix - Internal linking suggestions JS error
+* Fix - Google Analytics / Matomo widgets if no data
+* Fix - Fatal error on plugin deactivation
+
+2025-01-30 - version 8.5.1.1
+* Fix - Revert translation update
+
+2025-01-30 - version 8.5.1
+* New - Update translations automatically during inline update
+* New - Add PageSpeed Insights logs to the settings page
+* New - Import Breadcrumb Title from Yoast SEO
+* Tweak - Improve requirement notices in wizard
+* Tweak - Remove title field in TOC block for more flexibility
+* Fix - Table of Contents block warning
+* Fix - Matomo / Google Analytics Dashboard widgets to improve performances
+* Fix - Missing alt text column in media library
+
+2025-01-24 - version 8.5.0.2
+* Fix - WP Editor term taxonomy description field
+* Fix - AI from the SEO metabox not working (PRO)
+
+2025-01-21 - version 8.5.0.1
+* Fix - Compatibility with SEOPress PRO 8.5.0
+
+2025-01-21 - version 8.5
+* New - Huge performance improvements on backend / frontend 🎉
+* New - Show the list of URLs using the same target keyword to quickly edit them from the Content Analysis metabox
+* New - Toggle simple / default view on dashboard for SEO management section
+* New - Japanese language added for the UI (PRO soon available)
+* New - “seopress_seo_alerts_homepage_args” hook to filter the SEO alerts homepage args (https://www.seopress.org/support/hooks/filter-the-homepage-alert-arguments/)
+* New - “seopress_seo_alerts_robots_args” hook to filter the SEO alerts robots args (https://www.seopress.org/support/hooks/filter-the-robots-alert-arguments/)
+* New - “seopress_seo_alerts_sitemap_args” hook to filter the SEO alerts sitemap args (https://www.seopress.org/support/hooks/filter-the-xml-sitemap-alert-arguments/)
+* Tweak - Improve notification if a custom taxonomy is not excluded from the XML sitemap
+* Tweak - Improve robots.txt file editor UI
+* Tweak - Add a new wizard to migrate from other SEO plugins
+* Tweak - Important performance improvements
+* Tweak - Exclude post types with archive set to false from OG image global settings
+* Tweak - Remove site navigation element from structured data types (not used anymore by Google)
+* Tweak - Update GPL license to v3
+* Tweak - Exclude CPT from other plugins to Site Audit
+* Fix - Remove useless notification if SEOPress PRO is not activated
+* Fix - Exclude non public CPT from News XML sitemaps settings
+* Fix - Compatibility issue with Final Tiles Grid Gallery – Image Gallery plugin
+* Fix - Target keywords count
+* Fix - Canonical URL for WPML if the post is not translated / duplicated with fallback to default language
+* Fix - Missing posts in HTML sitemap in specific cases
+
+2024-12-20 - version 8.4.1
+* Fix - Admin bar: show a noindex notice if the current post/term is set to noindex
+* Tweak - Remove duplicate load_plugin_textdomain call
+
+2024-12-11 - version 8.4
+* New - Site Audit #3: automatically fix missing alt text on images with AI (PRO)
+* New - Add a button to block Claude bot in robots.txt (PRO)
+* New - Table of Contents block for the Full Site Editing (PRO)
+* New - FAQ Block using the detail block: better reliability and better user experience
+* New - ‘seopress_elementor_integration_enabled’ hook to disable our Elementor integration (https://www.seopress.org/support/hooks/disable-seopress-elementor-integration/)
+* Tweak - Improve security
+* Tweak - Add all missing columns to CSV export redirects file
+* Tweak - Bring back the last modification date column in XML index sitemaps
+* Tweak - Add “Automatically set alt text on already inserted image” setting to the wizard installation
+* Tweak - Remove sitelinks searchbox in Google search results to follow their new guidelines
+* Tweak - Remove deprecated load_plugin_textdomain
+* Tweak - Improve our Elementor integration
+* Tweak - Update Google APIs
+* Tweak - Improve White Label for Dashboard by removing SEO Suite, Ebooks, and Latest News sections if the feature is enabled
+* Tweak - Admin bar: show a noindex notice if the current post/term is set to noindex (individually or globally)
+* Tweak - Improve license status display in the Dashboard
+* Fix - WPML compatibility: WooCommerce Shop archive page URL in XML sitemaps
+* Fix - Refresh textarea with tabs in backend
+* Fix - PHP notices / warnings in specific cases
+* Fix - Encoding with OpenAI integration
+* Fix - Rendering dynamic variables for the Local Business schema (SEO, PRO, Local Business tab)
+* Fix - Custom capability to export broken links as a CSV file
+* Fix - Stop words for internal linking suggestions in other languages than English and French
+* Fix - PHP Deprecated: strtotime(): Passing null to parameter #1 ($datetime)
+* Fix - Deprecation warning for PluginPrePublishPanel with the Block Editor
+* Fix - Permissions for Site Audit
+* Fix - Google Preview encoding issue
+* Fix - Compatibility with Avada Fusion Builder and our universal SEO metabox
+* Fix - Compatibility with Surecart (universal SEO metabox is required to handle SEO metadata)
+
+2024-10-29 - version 8.3.1
+* Fix - Prevent fatal error to set default values
+
+2024-10-28 - version 8.3
+* New - Site Audit #2 iteration 🎉 (PRO)
+* Tweak - CSV export functionality
+* Tweak - Option to select which post types to scan from the settings
+* Added - an “Ignore” button for each issue
+* Tweak - Receive an email alert when the site audit task is completed
+* Added - site audit scan duration
+* Tweak - user interface
+* Tweak - column ordering and sorting
+* Tweak - the seopress_site_audit_query hook
+* Fix - false positives
+* New - Automatically set alt text on already inserted image (SEO, Advanced, Image SEO tab) 🎉
+* New - “seopress_dashboard_site_overview_tabs” to filter the tabs of the Dashboard Site Overview block (https://www.seopress.org/support/hooks/filter-tabs-in-the-dashboard-site-overview-block/)
+* New - Add new default WooCommerce rules button to robots.txt tab (PRO)
+* New - ‘seopress_instant_indexing_permalink’ hook to filter URL sent automatically to IndexNow API (https://www.seopress.org/support/hooks/filter-post-object-sent-automatically-to-indexnow-api/)
+* New - ‘seopress_site_audit_after_processs’ hook to run action after site audit is completed (https://www.seopress.org/support/hooks/run-action-after-site-audit-is-completed/)
+* Tweak - The notification “You don’t have an XML sitemap!” can now be ignored
+* Tweak - Improve compatibility with Malcare plugin
+* Tweak - Add a notice for The7 theme to invite users to disable SEO settings to avoid any compatibility issue
+* Tweak - Improve redirects import tool from a CSV file by cleaning original URL if first character is a slash
+* Fix - Slug change notice with the Block Editor
+* Fix - PHP Warning “new_url”
+
+2024-10-07 - version 8.2.2
+* Tweak - Update updater for PRO users
+* Fix - PHP Warning related to Google News
+
+2024-10-03 - version 8.2.1
+* Fix - Issue with Dashboard depending on your settings (PRO)
+* Fix - i18n SEO alerts (PRO)
+* Fix - XSL for Google News if default XML sitemap is disabled (PRO)
+
+2024-09-30 - version 8.2
+* New - Site Audit: Detect technical issues that could harm your site’s SEO directly from your WordPress administration (https://www.seopress.org/features/site-audit/) 🎉
+* New - Add a notice to the Block Editor on slug changes to quickly create a redirection to keep your SEO (PRO)
+* Tweak - Table of contents Block: allow “paragraph” / “div” for the title of the block
+* Tweak - Add notice to robots.txt settings tab if a physical file is already present on your server
+* Tweak - Support robots.txt file for WP multisite (subdirectories installation with custom domains)
+* Tweak - Strengthened security
+* Fix - Wizard redirect when updating SEOPress PRO
+* Fix - Internal links list in standard content analysis metabox
+
+2024-09-04 - version 8.1.1
+* Fix - Fatal error undefined function
+* Fix - GA4 / Matomo stats in dashboard widgets (PRO)
+
+2024-09-04 - version 8.1
+* New - Enhanced SEOPress dashboard 🎉
+* New - Better onboarding with our wizard Installation 🎉
+* New - ‘seopress_sitemaps_xml_news_name’ hook to filter Google News name for XML News sitemap (https://www.seopress.org/support/hooks/filter-google-news-name-for-xml-news-sitemap/)
+* Tweak - Move Search rewrite URL setting to SEO, Advanced, Advanced tab (it’s necessary to go this screen and save again the settings)
+* Tweak - Add a quick link to manage notifications in the email sent by our SEO alerts feature (PRO)
+* Tweak - Add support for EDD PRO to remove the meta generator
+* Tweak - Disable automatically the HTML microdata for breadcrumbs if JSON breadcrumbs is activated
+* Tweak - Add a notice if LiteSpeed caching plugin is enabled to fix potential compatibility issues
+* Tweak - CSV export tool: “post_type” and “taxonomy” columns added
+* Fix - CSV import tool to prevent potential conflicts in specific cases
+* Fix - Breadcrumbs schema.org/WebPage URL
+* Fix - “Your GA4 property ID is incorrectly set!” notification
+* Fix - An issue with custom tracking outputting “none” values in source code
+* Fix - Fatal error for Matomo stats in dashboard on init if no data
+* Fix - SEOPRESSMedia is not defined in Media Library when using the AI feature to generate alt text (PRO)
+* Fix - Fatal error: Updating PRO with multisite setup
+* Fix - Missing primary category select for WC products from the product categories metabox
+
+2024-07-29 - version 8.0.1
+* Fix - Bricks compatibility with WPML
+* Fix - Prevent a fatal error if both plugins are deactivated at same time
+* Fix - Universal SEO metabox / Content Analysis
+* Fix - An issue with Instant Indexing feature
+
+2024-07-23 - version 8.0
+* New - Support for WordPress 6.6
+* New - Import your redirects from SmartCrawl plugin
+* New - Add fediverse:creator tag to improve sharing on Mastodon
+* New - Support secured authentification token in Matomo to get stats in dashboard
+* New - Set a primary category directly from the Block Editor > Category panel
+* New - ‘seopress_schemas_website_html’ hook to filter the HTML of the website schema (https://www.seopress.org/support/hooks/filter-website-schema/)
+* New - ‘seopress_social_fv_creator’ hook to filter the HTML of the fediverse tag (https://www.seopress.org/support/hooks/filter-fediverse-creator-tag/)
+* Tweak - Improve compatibility with Bricks Builder: their CPT / Taxonomies are no longer listed from SEOPress settings
+* Tweak - Metaboxes now match admin color scheme
+* Tweak - Display a notice if the GA4 property ID to get stats in dashboard is equals to the GA4 measurement ID to avoide confusion
+* Tweak - Add a missing notice to Universal SEO metabox if you’re editing your WC shop page
+* Tweak - Strengthened security
+* Fix - Duplicated hook name ‘seopress_rgpd_full_message’ / new hook created ‘seopress_rgpd_edit_message’ (https://www.seopress.org/support/hooks/filter-the-message-for-managing-the-choice-of-cookies/)
+* Fix - Quick edit redirects for 410/451
+* Fix - OG:image if not attachment ID set
+* Fix - Instant Indexing in specific cases
+* Fix - Fatal error on internal linking suggestions if $post is null
+* Fix - Article automatic schema with additional social accounts
+* Fix - “Read more” is not a descriptive link for our cookie bar
+* Fix - Some PHP warnings with SEO Alerts feature
+* Fix - Some translations
+
+2024-06-28 - version 7.9.2
+* Fix - OpenAI integration
+* Fix - Product Global Identifiers type & Product Global Identifiers for variable products if WooCommerce feature is globally disabled
+* Fix - Google News XML sitemap in specific cases
+
+2024-06-20 - version 7.9.1
+* Fix - Improve security for Elementor users
+* Fix - Missing text domain for i18n
+
+2024-06-18 - version 7.9
+* New - Allow to generate alternative text with AI directly from the media modal (PRO)
+* New - Export slug changes to a CSV file (SEO, Tools, Redirections) – PRO
+* Tweak - Bump required PHP version to 7.4 (recommended 8.2+)
+* Tweak - We no longer use the first image of your post content for social media to improve performances
+* Tweak - Strengthened security
+* Tweak - Improve UX to generate alt text for media from filename
+* Fix - Remove Home item from Breadcrumbs JSON-LD
+* Fix - Redirection test link in specific cases
+* Fix - Compatibility issue with WP Rocket in rare cases
+* Fix - Headings analysis
+* Fix - Social OG and X title on default archive pages if global settings are empty
+* Fix - Redirect other XML sitemap URL with WordPress subdirectory setup
+* Fix - Remove help links to SEOPress if White label is enabled
+* Fix - Remove a deprecated function
+
+2024-05-28 - version 7.8
+* New - SEO alerts by mail / Slack to get alerted of important SEO issues on your site before it’s too late (PRO) 🎉
+* New - GPT-4o for AI (PRO) 🎉
+* New - Google Consent v2 for our cookie bar 🎉
+* New - Allow users to choose the post thumbnail image size for LinkedIn (SEO, Social Networks, LinkedIn tab)
+* New - Choose which post types and / or taxonomies to export metadata as CSV file (PRO)
+* New - Validate your site for Baidu Webmaster tools (SEO, Advanced, Advanced tab, Search engines validation section)
+* New - ‘seopress_sitemaps_html_post_date_format’ hook to filter the post date format in HTML sitemap (https://www.seopress.org/support/hooks/filter-the-post-date-format-in-html-sitemap/)
+* Tweak - Prevent other plugins to display notices in Wizard footer
+* Tweak - Users with edit_posts compatibility can now run AI bulk actions
+* Tweak - Improve security for contributors user role
+* Tweak - Simplifying the output of meta robots
+* Fix - XML Sitemaps redirects from default ones if Enable XML Sitemap is unchecked
+* Fix - Prevent a fatal error with the SEO metabox in rare cases
+* Fix - Min height for textarea of the SEO metabox
+* Fix - JS error with Elementor and our content analysis feature
+* Fix - Undefined variable $cat in HTML sitemap
+* Fix - PHP Warnings with %%_ct_your_custom_taxonomy%% dynamic if no terms associated to the post
+* Fix - An issue with primary category equals to 0
+* Fix - An issue with primary category in breadcrumbs in specific cases
+
+2024-05-10 - version 7.7.2
+* Fix - Do not output post excerpt / content if password protected post
+
+2024-05-08 - version 7.7.1
+* Fix - Content analysis with accents
+
+2024-04-24 - version 7.7
+* New - Add GPT-4-Turbo model to our OpenAI integration (PRO)
+* New - Import post title / term name using our CSV import tool (PRO)
+* New - Automatically add XML sitemap link to default WordPress robots.txt file (if robots.txt feature from SEOPress PRO is disabled)
+* Tweak - Refactoring code of our content analysis
+* Tweak - Add error handling for AI to better understand failed generation (SEO, PRO, AI tab, OpenAI logs section)
+* Tweak - Improve security by showing SEO metadata from published posts only for our REST API (thanks to Patchstack)
+* Tweak - Improve WPML compatibility with our content analysis to detect target keywords already used by language
+* Fix - Improve detection of custom meta title / description with our content analysis
+* Fix - 410/451 on new redirects (PRO)
+* Fix - Show only public post types for the HTML sitemap block
+* Fix - Prevent failed post update/publishing if IndexNow API key is incorrectly set (SEO, Instant Indexing, Settings tab)
+* Fix - Prevent a fatal error in specific cases with the Matomo CRON task (PRO)
+* Fix - chart.bundle.js error on SEO Dashboard page if the define SCRIPT_DEBUG is set to TRUE
+* Fix - Deprecated Increment on non-alphanumeric string
+
+2024-03-21 - version 7.6.1
+* Tweak - Add prevention for intl PHP module (we strongly invite webmasters to contact their hosts if you see a missing PHP intl module from our notification center. This is required by both WordPress Core and SEOPress.)
+* Fix - Some CSS in WP admin
+
+2024-03-21 - version 7.6
+* New - Import redirections from AIOSEO (PRO)
+* New - Remove Emoji scripts for older browsers to improve crawling (SEO, Advanced, Advanced tab)
+* New - Add technical requirements to the wizard
+* New - Google Analytics consent mode v2 for our cookie banner (beta)
+* Tweak - Bump WordPress version to 6.5
+* Tweak - Improve UI for textarea using code
+* Tweak - Improve UI in XML sitemaps and Titles and metas global settings
+* Tweak - Add a new notification for WPML users to translate SEOPress global settings
+* Tweak - Strengthening security
+* Tweak - Improve compatibility with specific locales
+* Tweak - Improve compatibility with Polylang (thanks to @sebastienserre from PLL team)
+* Tweak - We no longer “Remove View details modal & update notification links” (White Label feature – PRO) for super admin and/or user roles with “update_plugins” capability
+* Fix - Improve compatibility with HappyFiles plugin
+* Fix - ‘seopress_social_twitter_card_thumb’ and ‘seopress_social_og_thumb’ filters for our REST API
+* Fix - Deprecated: Automatic conversion of false to array
+* Fix - “Object object” error for new post in SEO metabox
+* Fix - PHP “Count” error with content analysis
+
+2024-03-08 - version 7.5.2.1
+* Fix - GA4 script
+
+2024-03-05 - version 7.5.2
+* Tweak - Improve compatibility with The Events Calendar plugin
+* Tweak - Improve compatibility with Polylang and our Breadcrumbs (PRO)
+* Fix - GA4 purchases tracking (PRO)
+* Fix - SEO score column in post type list
+
+2024-03-01 - version 7.5.1
+* Fix - Warnings with REST API
+* Fix - Keywords in permalink / Target keywords already use in Content Analysis
+
+2024-02-28 - version 7.5.0.3
+* Fix - Integration with AMP/MainWP
+
+2024-02-28 - version 7.5.0.2
+* Fix - Fatal error
+
+2024-02-28 - version 7.5.0.1
+* Fix - Fatal error
+
+2024-02-28 - version 7.5
+* New - SEOPress REST API with context 🎉
+* New - Custom table for our content analysis feature 🎉
+* New - Course schema updated with new properties (PRO)
+* New - Quickly block search results crawling with robots.txt file (PRO)
+* New - Add VAT ID and Telephone fields to the installation wizard
+* Tweak - Rename Twitter to X
+* Tweak - Increase the default min height of our Universal SEO Metabox
+* Tweak - Disable search results indexing on first time configuration to prevent SPAM referer
+* Fix - Migration tools from other SEO plugins in specific cases
+* Fix - PHP Warning $seopress_redirections_enabled_regex
+* Fix - Ecwid fatal errors
+* Fix - Error when deleting content analysis scans
+* Fix - Incorrect counters for meta description in SEO metabox
+* Fix - Bricks compatibility issue on homepage with our universal SEO metabox
+* Fix - A non-breaking space with the directive on RSS feeds (robots.txt tab)
+* Fix - “seopress_ai_openai_alt_text” filter for AI/Alt text
+* Fix - Deprecated mb_convert_encoding function with PHP >= 8.2
+* Fix - A notification related to Google Search Console verification meta tag
+* Fix - Invalid datetime value for “uploadDate” + timezone for Video schema
+
+2024-02-01 - version 7.4.1
+* Fix - Automatic Product schema error if WooCommerce is not installed (PRO)
+
+2024-01-30 - version 7.4
+* New - Add Shipping properties to Product schema (automatically added to your existing products schemas)
+* New - Add ‘Description’, ‘Email’ and ‘VAT ID’ properties to Organization schema (SEO, Social Networks, Knowledge Graph to configure)
+* New - Bulk action to generate alt text from media filename
+* New - Export your 404 errors list to a CSV file (SEO, Tools, Redirections tab)
+* New - ‘seopress_export_404_query’ hook to filter the 404 errors export query (https://www.seopress.org/support/hooks/filter-export-404-errors-query/)
+* Tweak - XML sitemaps no longer display terms without associated content
+* Tweak - Prevent browser to autocomplete some inputs
+* Tweak - We no longer ping Google for XML sitemaps as the service is deprecated since several months now
+* Fix - PHP Warnings
+* Fix - Backwards compatibility issue with WP < 5.9
+* Fix - Fatal error on How-to schema in specific cases
+* Fix - GA4 widget values
+* Fix - Incorrect content analysis from universal SEO metabox in specific cases
+* Fix - Deleting data from OG/Tw image fields for terms
+
+2023-12-21 - version 7.3.2
+* Fix - Content analysis with the universal SEO metabox
+
+2023-12-19 - version 7.3.1
+* Fix - JS error with the Block Editor
+* Fix - Polylang and XML sitemaps
+
+2023-12-14 - version 7.3
+* New - Add pre-published checks to the Block Editor
+* New - Disable hierarchical display for posts and products in HTML sitemap (SEO, XML – HTML Sitemap, HTML Sitemap tab)
+* New - ‘seopress_ai_openai_request_args_alt’ hook to filter the arguments sent to OpenAI for alt texts (https://www.seopress.org/support/hooks/filter-the-arguments-sent-to-openai-to-generate-alternative-texts/)
+* New - ‘seopress_pro_breadcrumbs_json’ hook to filter the JSON Breadcrumbs (https://www.seopress.org/support/hooks/filter-breadcrumbs-json/)
+* Tweak - Remove very old deprecated functions
+* Tweak - Strengthening of security
+* Tweak - Refactoring some code
+* Tweak - Exclude specific custom post types generated by page builders for the redirect suggestions feature (Elementor, Beaver Builder, Brizy, Zion Builder, Breakdance, Oxygen…)
+* Fix - Fatal error in XML sitemaps if no timezone associated to post
+* Fix - Oxygen compatibility: PHP Warning: Undefined variable $oxygen_metabox_enabled
+* Fix - 403 error with Inspect URL with Google Search Console in specific cases
+* Fix - PHP 8.3 compatibility: Fatal error: Duplicate declaration of static variable
+* Fix - Compatibility issue with Themify builder
+* Fix - Fatal error: Uncaught TypeError: property_exists() on $tax
+* Fix - Internal linking suggestions
+* Fix - Google Preview regression
+* Fix - Compatibility issue with Polylang and XML sitemaps
+* Fix - Target keywords with dashes
+
+2023-11-15 - version 7.2
+* New - True revolution: GPT-4 Vision to generate automatically alternative texts for images (PRO) 🎉
+* New - Generate alternative texts for image files with AI in WP CLI (PRO – https://www.seopress.org/support/guides/seopress-wp-cli/#generate-alternative-texts-for-seo-and-accessibility-with-ai-and-cli) 🎉
+* New - Bulk edit alternative texts with AI from the media library (PRO) 🎉
+* New - ‘seopress_sitemaps_html_post_title’ hook to filter post title in HTML sitemap (https://www.seopress.org/support/hooks/filter-post-title-in-html-sitemap/)
+* New - ‘seopress_stop_counter_redirects’ and ‘seopress_stop_last_date_request_redirects’ hooks to stop saving hits and last date request for each redirection (https://www.seopress.org/support/hooks/stop-saving-hits-and-last-date-request-for-each-redirection/)
+* New - ‘seopress_product_price_amount’ to filter product:price:amount (https://www.seopress.org/support/hooks/filter-product-price-amount-meta-tag/)
+* New - ‘seopress_product_price_currency’ to filter product:price:currency (https://www.seopress.org/support/hooks/filter-productpricecurrency-meta-tag/)
+* New - ‘seopress_video_regeneration_total_count_posts’, ‘seopress_video_regeneration_increment’ and ‘seopress_video_regeneration_query’ to filter the video xml sitemaps regeneration tool (https://www.seopress.org/support/hooks/filter-the-video-xml-sitemap-regeneration-tool/)
+* Tweak - Add new parameters to ‘seopress_bot_query’ filter (https://www.seopress.org/support/hooks/filter-broken-links-checker-query/)
+* Tweak - UX: If a CPT or taxonomy is hidden from the SEO, Titles and metas settings, we no longer display notifications about empty global title and meta description
+* Tweak - Better oembed sharing for homepage on LinkedIn by using the Site title from SEO, Titles and metas, Home tab if empty
+* Tweak - Remove Test your redirection button if regular expression is enabled to avoid confusion
+* Fix - Clear Facebook cache URL with Universal SEO metabox
+* Fix - Compatibility issue with Polylang for XML sitemaps and WordPress installations in a subdirectory
+* Fix - Fatal error on PRO activation if Free is not installed
+* Fix - PHP Warnings 8.2 on tax->name
+* Fix - mainEntityOfPage schema (missing trailing slash on ID property)
+* Fix - An issue with video xml sitemap
+
+2023-11-02 - version 7.1.2
+* New - Bump WordPress version to 6.4
+* Fix - Compatibility issue with Permalink Manager PRO on new post
+* Fix - Google Preview if post excerpt is empty
+
+2023-10-30 - version 7.1.1
+* Fix - Compatibility issue with Bricks Builder for automatic schemas
+* Fix - Compatibility issue with Weglot and redirections
+* Fix - Google and social previews for term taxonomy
+* Fix - Social account URLs for non-Latin alphabets
+* Fix - i18n
+
+2023-10-25 - version 7.1
+* New - OpenAI #8 iteration: generation of alternative texts for images (beta) 🎉
+* New - OpenAI #8 iteration: add GPT-4 model (required at least 1 successful payment of $1 via the OpenAI platform) 🎉
+* New - OpenAI #8 iteration: pass target keywords if available to the prompts 🎉
+* New - Block Google Bard AI Bot from robots.txt file in 1 click (PRO)
+* New - Display the number of inbound / outbound links from post types list (SEO, Advanced, Appearance)
+* New - ‘seopress_ai_openai_alt_text’ to filter the prompt sent to OpenAI to generate alt text for images (https://www.seopress.org/support/hooks/filter-the-prompt-sent-to-openai-to-generate-alt-text-for-images/)
+* Tweak - Wizard installation enhanced
+* Tweak - %%page%% dynamic variable no longer outputs something on first paginated archive page
+* Tweak - Remove deprecated Google Analytics options: remarketing, cross domains, link attribution etc. from the settings
+* Tweak - Improve UX when adding OpenAI key and checking the key without saving changes
+* Tweak - ‘seopress_auto_image_title’ improved with a new parameter: $post_ID of the attachment
+* Tweak - Stop saving unnecessary information to the database when using the Broken Link Checker
+* Tweak - Remove Word Counters and Keyword Density analysis, this has no impact on SEO
+* Tweak - Refactoring content analysis code
+* Fix - Invalid argument supplied for foreach() wp-seopress-pro/inc/admin/blocks/insights.php:181
+* Fix - CSS in Broken Link Checker screen
+* Fix - ‘seopress_sitemaps_max_posts_per_sitemap’ hook (thanks to @zauddelig)
+* Fix - Fatal error with Broken Link Checker in specific cases
+* Fix - PHP Deprecated: Implicit conversion from float
+* Fix - PHP Warning: Undefined variable $bot_status_type
+* Fix - Last update column in XML sub-sitemaps on very specific cases
+
+2023-10-04 - version 7.0.3
+* Fix - Google Preview if post thumbnail
+
+2023-10-03 - version 7.0.2
+* Tweak - Update the Google Preview to match the new design from search results
+* Tweak - Improve error handling for OpenAI
+* Fix - Language passed to OpenAI when using the Universal SEO metabox
+
+2023-09-25 - version 7.0.1
+* Fix - Fatal error get_network()
+
+2023-09-21 - version 7.0
+* New - WooCommerce compatibility: use the Universal SEO metabox with the new editor
+* New - Generate SEO metadata with AI in WP CLI (PRO)
+* New - Track product view details with Google Analytics 4 Ecommerce (PRO)
+* New - Quickly block ChatGPT bots to crawl your website (SEO, PRO, robots.txt)
+* New - Generate independently SEO metadata from the standard and universal SEO metabox
+* New - Internal linking: show the anchor with the suggested link
+* New - ‘seopress_gtag_ec_single_view_details_ev’ hook to filter the view product details event for GA4 ecommerce (https://www.seopress.org/support/hooks/filter-google-analytics-ecommerce-view-details-item-event/)
+* New - ‘seopress_primary_category_list’ hook to filter the primary category / product category list (https://www.seopress.org/support/hooks/filter-primary-categories-product-categories-list/)
+* New - ‘seopress_bot_query_dom_args’ hook to filter the query to request the DOM
+* New - ‘seopress_sitemaps_xml_index_item’ hook to filter items in Index XML sitemaps
+* New - ‘seopress_sitemaps_html_hierarchical_terms_query’ && ‘seopress_sitemaps_html_hierarchical_tax_query’ hooks to filter hierarchical taxonomies/terms in HTML sitemap (https://www.seopress.org/support/hooks/display-posts-of-custom-post-type-hierarchically-by-custom-taxonomy/)
+* Tweak - Added number of notifications as badge on notification center icon
+* Tweak - Order notifications by impact: high, medium, low, info
+* Tweak - Improve responsive design / CSS for content analysis and structured data types metaboxes
+* Tweak - Remove “Display archive links in HTML sitemap”
+* Tweak - ‘seopress_sitemaps_html_remove_archive’ hook is now deprecated
+* Tweak - Improved notice when a redirect already exists
+* Tweak - Add quick tags for global author meta description template
+* Tweak - Improve UI for Universal SEO metabox
+* Tweak - Completely remove Universal Analytics (GA3) from the plugin
+* Fix - Some User consent cookie bar customization settings
+* Fix - GA4 Enhanced Ecommerce for FSE themes
+* Fix - Duplicated accordion.js file with FAQ block
+* Fix - PHP Undefined array key “bing”
+* Fix - PHP Warnings if %%_ct_tax%% is used with empty terms / incorrect tax name
+* Fix - Remove jQuery tabs for GA4 widget
+* Fix - Do not load GA Enhanced Ecommerce if GA toggle off
+* Fix - ‘seopress_stop_attachment_url_to_postid’ filter
+* Fix - Do not display empty values for width / height publisher logo for schemas
+* Fix - Matomo JS if disabled
+* Fix - Remove /product-category/ option with specific cases
+* Fix - White Label with multisite setup
+* Fix - PHP Warning: Undefined array key “host” in redirections
+* Fix - FAQ and How-To Blocks errors
+* Fix - PHP 8.2 notices
+
+2023-08-30 - version 6.9.1
+* Fix - Accordion in FAQ block
+
+2023-08-10 - version 6.9
+* New - WordPress 6.3 compatibility
+* New - Add your OpenAI API key to your wp-config.php file (PRO)
+* New - Quickly check your OpenAI key status from SEO, PRO, AI (PRO)
+* New - Breadcrumbs block enhanced (PRO)
+* New - FAQ block enhanced (PRO)
+* New - White label: Remove update notification link from plugins list (PRO)
+* New - “seopress_pro_breadcrumbs_html_class_li”, “seopress_pro_breadcrumbs_html_class_li_active” to filter breadcrumbs classes (https://www.seopress.org/support/hooks/filter-the-breadcrumbs-html-classes/ – PRO)
+* New - “seopress_sitemaps_html_product_cat_slug” to filter product category slug (https://www.seopress.org/support/hooks/filter-product-category-slug-used-in-html-sitemap/)
+* New - Massive update for language packs (Polish, Swedish, French, Spanish, German, Portuguese, Dutch, Korean…)
+* Tweak - Use Ajax to generate title and meta using AI in bulk (PRO)
+* Tweak - Improve GDPR (remove UTM links and YouTube embeds from the user interface)
+* Tweak - Add seopress-white-label body class if White Label is enabled
+* Tweak - Add comments for translators (i18n)
+* Tweak - Improved UI for local business hours section
+* Tweak - Stop saving empty entries for automatic schemas
+* Tweak - Improved UI by removing bulk actions for CPT/Tax if SEO is disabled from the global settings
+* Tweak - Improved UI by adding character counter for site title field (SEO, Titles and metas, Home)
+* Fix - Move noscript tag to body for Matomo
+* Fix - Robots.txt file with multisite setup and subdomains
+* Fix - Breadcrumbs compatibility issue with MyListing theme / WP Job Manager
+* Fix - Fatal error with Breadcrumbs on rare cases
+* Fix - PHP Warnings on social meta ($post->ID is null)
+* Fix - PHP Warning Undefined array key “nb_uniq_visitors”
+* Fix - PHP Fatal error array_sum for GA widget in specific cases
+* Fix - PHP Warnings on custom schema in specific cases
+* Fix - Incorrect notice for “Target keyword already used”
+* Fix - Search Console metrics: incorrect matching URL if anchors
+
+2023-07-18 - version 6.8.0.1
+* Fix - Compatibility issue with Hello from Elementor
+
+2023-07-05 - version 6.8
+* New - Google Search Console widgets (PRO) 🎉
+* New - OpenAI: we now pass the post language to improve results when generating meta title / description 🎉
+* New - Application passwords for SEOPress REST API 🎉 (https://www.seopress.org/support/guides/get-started-with-the-seopress-rest-api/)
+* New - Semi-automatic redirection notifications on term slug deletion / edition to prevent 404 errors (PRO) 🎉
+* New - Add bulk actions to send to instant indexing post / page / post type URLs 🎉
+* New - WP CLI SEOPress commands: import / export SEOPress global configuration to a JSON file (https://www.seopress.org/support/guides/seopress-wp-cli/)
+* Tweak - Remove pre_get_posts filter for XML index sitemap
+* Tweak - Improve XML index sitemap performance
+* Tweak - Improve UI/UX
+* Tweak - GA3 (Universal Analytics) has been removed from SEOPress as this version has been deprecated / removed by Google
+* Tweak - Delete all schemas / redirects / broken links entries on uninstallation
+* Fix - Test redirection link button in a multisite network
+* Fix - Fatal error with Broken links checker
+* Fix - Warning if no visits for Matomo widget
+* Fix - Instant Indexing capability issue
+
+2023-06-13 - version 6.7.2
+* Fix - Compatibility issue with beTheme builder for content analysis
+* Fix - White label issue on plugins list
+* Fix - Missing tags causing issue with Article schema / dynamic variables in dropdown list
+
+2023-06-09 - version 6.7.1
+* Tweak - Add a new documentation link for AI feature
+* Fix - Documentation links in SEO dashboard
+* Fix - CSS
+* Fix - Wrong dynamic variable .ds_store with Universal SEO metabox
+* Fix - %%_ucf_first_name%% not rendered with Universal SEO metabox
+* Fix - Prevent fatal error in specific cases with automatic redirects
+* Fix - An issue with Rank Math importer in specific cases
+
+2023-06-07 - version 6.7
+* New - Brand new design for our SEO dashboard (first iteration) 🎉
+* New - Table of Contents block for Gutenberg (PRO) 🎉
+* New - Remove oEmbed links
+* New - Remove WordPress X-Pingback header
+* New - Remove WordPress X-Powered-By header
+* New - Notifications if SEO / Social sharing is not correctly setup from Bricks settings
+* New - ‘seopress_titles_custom_field’ hook to filter %%_cf_your_custom_field_name%% dynamic variable in title and meta (https://www.seopress.org/support/hooks/filter-_cf_your_custom_field_name-dynamic-variable/)
+* New - ‘seopress_titles_user_meta’ hook to filter %%_ucf_your_user_meta%% dynamic variable in title and meta (https://www.seopress.org/support/hooks/filter-_ucf_your_user_meta-dynamic-variable/)
+* Tweak - Improve compatibility with PHP 8.1+
+* Tweak - No more 404 errors in XML sitemaps (flushing permalinks is now automatic)
+* Tweak - Inspect URL is now using the domain property option if checked from SEO, PRO, Google Search Console (hook is no longer needed)
+* Fix - Bricks builder compatibility issue
+* Fix - Video sitemap tab issues in Universal SEO metabox
+* Fix - Missing hook “seopress_matomo_analytics_cron” on uninstall / deactivation
+* Fix - 400 error on IndexNow API key regeneratation
+* Fix - Undefined variables in Inspect URL with Google Search Console tab
+* Fix - Limit to 5 suggestions the internal linking tab in Universal SEO metabox
+* Fix - PHP Warnings with WP Gridbuilder
+* Fix - An issue with JSON breadcrumbs on archive pages with no results
+* Fix - Deprecated PHP 8.1+ Automatic conversion of false to array
+* Fix - Deprecated PHP 8.1+ ltrim()
+
+2023-05-04 - version 6.6.3
+* Fix - XML Sitemaps issue
+
+2023-05-03 - version 6.6.2
+* Fix - Capabilities
+* Fix - Error message: Uncaught TypeError: Cannot access offset of type string on string in Schemas metabox in specific cases
+
+2023-05-03 - version 6.6.1
+* Fix - XML Sitemaps issue
+* Fix - Multisite PRO options
+
+2023-05-03 - version 6.6
+* New - Allow user to move the SEOPress beacon (Universal metabox) from the Block Editor
+* New - Google Search Console option to quickly support Domain Property site
+* New - Google Search Console option to change the date range
+* New - Korean language thanks to @keysuck (awaiting approval)
+* New - Quickly blocks PetalBot and ChatGPT bot from the robots.txt tab (PRO)
+* New - ‘seopress_search_console_date_range’ hook to filter Google Search Console date range (https://www.seopress.org/support/hooks/filter-google-search-console-date-range/)
+* New - ‘seopress_search_console_start_date’ hook to filter Google Search Console start date (https://www.seopress.org/support/hooks/filter-google-search-console-start-date/)
+* New - ‘seopress_search_console_end_date’ hook to filter Google Search Console end date (https://www.seopress.org/support/hooks/filter-google-search-console-end-date/)
+* Tweak - Wizard: add textarea for extra social accounts
+* Tweak - Wizard: automatically select the SEO plugin to migrate from
+* Tweak - Require specific PHP / WP versions from WordPress admin, plugins (thanks to @jeherve)
+* Tweak - Add our index XML sitemap URL to SiteGround Optimizer when using the preheating feature
+* Tweak - Performance enhanced / better UI for universal SEO metabox
+* Tweak - Add preconnect attribute for Matomo Analytics script
+* Tweak - WPML: improve reliability to remove /product-category/
+* Tweak - WP Rocket compatibility for preloading XML sitemaps (please update WP Rocket)
+* Tweak - Product schema is now showing Positive / Negative statements properties even if WooCommerce is disabled
+* Fix - Somme issues with our Google Search Console integration
+* Fix - Link attributes from link modal
+* Fix - Warning: Undefined array key “query”
+* Fix - Warnings in XML sitemaps if not post types and/or taxonomies set
+* Fix - WPML multidomain for XML sitemaps
+* Fix - Toolset compatibility for SEO columns / custom post types
+* Fix - “noimageindex” duplicated in content analysis
+* Fix - WC ecommerce tracking: method_exists(): Argument #1 ($object_or_class) must be of type object|string
+* Fix - Deprecated: htmlentities with PHP >= 8.1
+* Fix - Focus on target keyword fields for Universal SEO metabox
+* Fix - IndexNow API key incorrectly saved
+* Fix - Incorrect SEO meta when using the WooCommerce searchbox
+* Fix - Stop sending empty 404 email alerts
+* Fix - Prevent 404 options when saving PRO settings on some hosts
+* Fix - OpenAI 400 error with Divi
+* Fix - Google Analytics stats in dashboard widget
+* Fix - Capabilities in multisite setup
+
+2023-04-05 - version 6.5.0.3
+* Tweak - Strengthening of security
+* Fix - JS error “_seopress_robots_primary_cat” preventing editing content in specific cases
+* Fix - Link attributes from link modal
+
+2023-03-23 - version 6.5.0.2
+* Fix - An issue in specific cases with XML sitemap
+
+2023-03-23 - version 6.5.0.1
+* Fix - Fatal error
+
+2023-03-22 - version 6.5
+* New - Multi domain XML sitemaps with WPML 🎉
+* New - OpenAI integration now with GPT-3.5 turbo model for more efficiency when we automagically generates title and meta description (PRO) 🎉
+* New - CSV Import/export tool: support for post and term slug (PRO) 🎉
+* New - Add post thumbnail to RSS feed (PRO) 🎉
+* New - Automatically installed SEOPress Free on SEOPress PRO activation to avoid confusion 🎉
+* New - WordPress 6.2 compatibility 🎉
+* New - Add any social accounts / websites to Organization schema (SEO, Social Networks, Social accounts) like your Wikipedia page, TikTok account etc. 🎉
+* New - Add ‘seopress_pro_video_sitemap_content’ hook to filter post content to scan to find new videos to add to the xml video sitemap (PRO – https://www.seopress.org/support/hooks/filter-content-used-to-find-new-video-for-xml-video-sitemap/)
+* New - ‘seopress_disable_archives_redirect_url’ hook to filter redirect URL if author / date archives disabled (https://www.seopress.org/support/hooks/filter-redirect-url-if-author-date-archives-disabled/)
+* New - ‘seopress_disable_archives_redirect_status’ hook to filter status code of the redirect if author / date archives disabled (https://www.seopress.org/support/hooks/filter-redirect-url-status-code-if-author-date-archives-disabled/)
+* New - ‘seopress_pro_significant_kw_disable_shortcode’ hook to disable shortcode execution for internal linking suggestions (https://www.seopress.org/support/hooks/run-shortcodes-to-find-significant-keywords-for-internal-linking-suggestions/)
+* Tweak - Check if post type / taxonomy are viewable for XML sitemaps
+* Tweak - Update Article schema to take into account additional social accounts / websites
+* Tweak - Improve content analysis compatibility for Oxygen if their metabox is hidden for a specific post type
+* Tweak - Update guidelines for Logo schema
+* Fix - Trailing slash on void elements for W3C validator
+* Fix - Energy Consumption property for automatic product schema
+* Fix - WPML compatibility for CSV SEO metadata export
+* Fix - WPML compatibility for removing /product-category/ slug
+* Fix - Compatibility issue with SiteOrigin and WP Bakery builders
+* Fix - PHP 8.2 compatibility: Attempt to read properties on bool in wp-seopress/inc/functions/variables/dynamic-variables.php on line 104
+* Fix - PHP Warnings in wp-seopress-pro/inc/admin/cron.php on line 1075
+* Fix - PHP warning array_count_values() in wp-seopress/src/Services/ContentAnalysis/GetContent.php on line 27
+* Fix - Undefined ajaxurl in SEOPress wizard
+* Fix - White label documentation links
+* Fix - Quick edit redirect fields
+
+2023-02-20 - version 6.4.0.2
+* Fix - Saving Instant Indexing options
+* Fix - SEOPress missing widgets in Elementor
+* Fix - CSS
+
+2023-02-17 - version 6.4.0.1
+* Fix - Fatal error with SEOPress Insights
+
+2023-02-16 - version 6.4
+* New - OpenAI integration #2 iteration (better UX, error handling, universal SEO metabox integration, support for Bricks Builder)
+* New - Internal linking suggestions for standard content analysis metabox (PRO)
+* New - ‘seopress_get_dynamic_variables’ hook to filter the drop-down list of dynamic variables (https://www.seopress.org/support/guides/create-your-custom-dynamic-variable-for-your-meta-title-description-social/)
+* Fix - CSS Dynamic tags dropdown list / Social Preview
+* Fix - Admin notices for PRO version
+* Fix - Prevent Fatal error Cannot access offset of type string on string in wp-seopress/src/Services/ContentAnalysis/RenderContentAnalysis.php:34
+* Fix - Check if Google Search Console feature is enabled before running the CRON task
+* Fix - Fatal error on plugins deactivation
+
+2023-02-01 - version 6.3.2
+* Tweak - Compliance with the w.org plugin guidelines
+* Fix - Revert CSS to display full SEO metadata in post type columns
+* Fix - Check if 404 monitoring / Redirections toggle is checked for CRON task
+
+2023-01-26 - version 6.3.1
+* Tweak - Improve our OpenAI integration
+* Tweak - Update OpenAI hooks to pass the post id
+* Fix - Cleaning media filename
+
+2023-01-26 - version 6.3
+* New - OpenAI integration: generate automagically meta title and description for your content. Bulk actions supported (PRO) 🤯
+* New - Track phone links with Google Analytics
+* New - Display an alert from Social Preview if image filesize is superior to 300KB for WhatsApp
+* New - 404 email alerts: you can now receive weekly reports instead of 1 mail for each new 404
+* New - Add missing UploadedDate property for manual / automatic Video schema (PRO)
+* New - ‘seopress_gtag_phone_tracking_ev’ hook to filter phone links JS tracking (https://www.seopress.org/support/hooks/filter-phone-tracking-links-in-google-analytics/)
+* New - ‘seopress_ai_openai_meta_title’ hook to filter sentence to generate meta title
+* New - ‘seopress_ai_openai_meta_desc’ hook to filter sentence to generate meta description
+* New - ‘seopress_ai_openai_request_args’ hook to filter arguments sent to OpenAI to generate title and description
+* New - ‘seopress_image_seo_before_cleaning’ hook to filter media filename before cleaning (https://www.seopress.org/support/hooks/filter-media-filename-before-cleaning/)
+* New - ‘seopress_image_seo_after_cleaning’ hook to filter media filename after cleaning (https://www.seopress.org/support/hooks/filter-media-filename-after-cleaning/)
+* New - ‘seopress_image_seo_clean_input’ hook to filter input characters (https://www.seopress.org/support/hooks/filter-replaced-characters-from-media-files-inout/)
+* New - ‘seopress_image_seo_clean_output’ hook to filter output characters (https://www.seopress.org/support/hooks/filter-replaced-characters-from-media-files-inout/)
+* Tweak - Automatically get your Google Search Console metrics daily (CRON task)
+* Tweak - Update CSS for Elementor integration (including Dark Mode)
+* Tweak - Update the code for Google Optimize
+* Tweak - ‘seopress_gtag_optimize_id’ hook is now deprecated
+* Tweak - Add documentation links for Redirection metabox
+* Tweak - Import primary post / product categories from SEO Framework
+* Tweak - Quickly set RSS feeds to noindex from SEO, PRO, Robots.txt tab
+* Fix - Matomo tracking code for subdomains / cross domains
+* Fix - CSS for Universal SEO metabox
+* Fix - jQuery autocomplete error when editing a term taxonomy
+* Fix - Term metabox social preview CSS
+* Fix - Google Analytics PHP warnings
+* Fix - Regenerate button for Bing IndexNow API key
+* Fix - Import JSON redirects from Rank Math
+* Fix - InspectURL with non UTF-8 language
+* Fix - Line breaks / paragraphs for term / category / autor description in archive pages
+* Fix - Automatic Local Business opening hours properties
+* Fix - Fatal error with How-to block on Widgets screen
+* Fix - Primary category
+* Fix - i18n
+
+2022-12-21 - version 6.2.0.2
+* Fix - Google Suggestions (PRO)
+
+2022-12-15 - version 6.2.0.1
+* Fix - i18n warning
+
+2022-12-15 - version 6.2
+* New - Google Search Console iteration #2: add clicks, positions, CTR, impressions columns to post/page/post type (PRO)
+* Tweak - Add uninstall.php file to clean up database when uninstalling (https://www.seopress.org/support/guides/uninstall-seopress/)
+* Tweak - Stop saving empty metadata in database
+* Tweak - Add additional checks for SiteNavigationElement schema generation
+* Tweak - Update the Google Preview to follow latest changes
+* Tweak - Remove noodp meta robots
+* Tweak - Allow users with ‘manage_options’ cap to change the number of items displayed from SEO, Redirections, Screen options tab
+* Tweak - Define ‘SEOPRESS_WL_ADMIN_HEADER_LOGO’ deprecated (https://www.seopress.org/support/hooks/add-your-custom-logo-in-seopress-admin-header/)
+* Tweak - Disable Content Analysis metabox now also disable significant keywords
+* Tweak - Remove seopress font to optimize performance
+* Tweak - Remove ‘_seopress_robots_primary_cat’ from default WP API (we recommend to use our SEOPress REST API instead: https://www.seopress.org/support/guides/get-started-with-the-seopress-rest-api/)
+* Tweak - Optimize Twitter Cards
+* Fix - Video xml sitemap regeneration process (go to SEO, Tools, Video Sitemap tab, and click Regenerate button if some YouTube videos are missing from the video sitemap)
+* Fix - servesCuisine for global Local Business schema (SEO, PRO, Local Business)
+* Fix - Do not add the license key to the database if the define ‘SEOPRESS_LICENSE_KEY’ is used in wp-config.php
+* Fix - Add a non breaking space for “Search results:” to breadcrumbs
+* Fix - Nginx rewrite rules for XML sitemaps (https://www.seopress.org/support/guides/xml-sitemap-returns-404-error/), thanks to @seobro_agency
+* Fix - Returns a 404 error if post type doesn’t exist for XML sitemaps
+* Fix - Compatibility issue with modal link
+* Fix - PHP 8.1: strlen(): Passing null to parameter #1 ($string) of type string is deprecated
+* Fix - Thrive Architect compatibility with Content Analysis
+* Fix - Compatibility issue with Beaver Builder Ultimate add-on
+* Fix - Energy Consumption min/max scale (product schema)
+* Fix - Universal SEO Metabox translation
+* Fix - Fatal error from Widgets screen if both Polylang and SEOPress enabled
+
+2022-11-11 - version 6.1.2
+* Fix - Alternative title from Wizard is no longer required
+* Fix - Updater “a new version is available” (PRO)
+
+2022-11-10 - version 6.1.1
+* Fix - Dynamic variables if null
+* Fix - wpml-config.xml file with WPML and Polylang (PRO)
+
+2022-11-10 - version 6.1
+* New - Support for Site names in Google Search
+* New - PHP 8.1 compatibility
+* New - Add “nofollow”, “UGC”, “sponsored” link attributes with Classic Editor
+* New - Import SEO metadata from Slim SEO plugin
+* New - Add a notice to content analysis metabox if a target keyword is already used from another content
+* New - ‘seopress_pro_breadcrumbs_terms’ hook to filter terms taxonomy from the Breadcrumbs (https://www.seopress.org/support/hooks/filter-taxonomy-terms-in-the-breadcrumbs/)
+* New - ‘seopress_schemas_website’ hook to filter Website schema (https://www.seopress.org/support/hooks/filter-website-schema/)
+* New - ‘seopress_matomo_dashboard_widget_cap’ hook to filter Matomo Analytics capability (https://www.seopress.org/support/hooks/filter-matomo-analytics-dashboard-widget-capability/)
+* Tweak - Update Website schema to follow new Google guidelines
+* Tweak - Update GA4 stats in dashboard CSS widget
+* Tweak - REST API: add custom breadcrumbs, attachment ID, image width and image height to post and term metadata endpoints
+* Tweak - Add post/page/post type/term ID as third item for each crumbs of the Breadcrumbs for better flexibility
+* Tweak - Remove request reverse domains from SEO dashboard
+* Tweak - Improve UI for Redirections manager
+* Fix - 404 errors sorting (SEO, Redirections)
+* Fix - A user capability issue with Matomo Analytics & Google Analytics widgets
+* Fix - Word counters with Elementor in specific cases
+* Fix - Undefined SEOPRESS_PRO_VERSION constant
+* Fix - Stop showing Matomo widget if no site ID or tracking ID set
+* Fix - Improve compatibility with Oxygen for Content Analysis
+* Fix - Saving attachment ID / width / height for term SEO metadata
+* Fix - Saving Service type value for automatic Service schema
+* Fix - GA4 stats in dashboard if no GA3 property associated with the Google account
+* Fix - i18n
+* Fix - WPML configuration file
+* Fix - CSS
+
+2022-10-10 - version 6.0.2
+* Fix - AIOSEO import tool
+
+2022-10-06 - version 6.0.1
+* Tweak - Bump min version of WP required to 5.0+
+* Tweak - WPML compatibility for translated archive links in XML sitemaps (thanks to @wpml)
+* Fix - Compatibility with SEOPress for MainWP add-on
+* Fix - Accordion.js error for FAQ block
+* Fix - Doc links
+* Fix - Slow file_get_contents request for robots.txt on very specific server configuration
+* Fix - Warning from Review.php file
+
+2022-10-03 - version 6.0
+* New - Matomo Analytics as a WP Dashboard widget (PRO) 🎉
+* New - Pros and cons for Product structured data types (PRO) 🎉
+* New - +2000% performance improvement on frontend 🎉
+* New - WP Job Manager breadcrumbs compatibility
+* New - “Stop WordPress to attempt to guess a redirect URL for a 404 request” option (SEO, PRO, Redirections / 404)
+* New - “seopress_content_analysis_cleaning” hook to run custom action when cleaning content for analysis (https://www.seopress.org/support/hooks/run-custom-action-when-cleaning-content-for-analysis/)
+* Tweak - Automatically enable by default IndexNow for Bing and Yandex on new installs
+* Tweak - Exclude TablePress “edit” links from Content Analysis – NoFollow links
+* Tweak - Update our block icons for the Block Editor
+* Tweak - Improve Page Speed PDF export
+* Tweak - Remove log for Page Speed CRON
+* Tweak - Add a notice if SEOPress PRO version is extremely old to prevent any issues
+* Tweak - Improve Get started block from SEO Dashboard page
+* Tweak - We now automatically flush permalinks when saving XML sitemaps global settings
+* Tweak - Drop support for Oxygen < 4.0 (please update!)
+* Fix - Remove duplicated posts in HTML sitemap
+* Fix - Warning: Use of undefined constant SEOPRESS_PRO_VERSION – assumed ‘SEOPRESS_PRO_VERSION’
+* Fix - Regenerate IndexNow key button in specific cases
+* Fix - Useless quotes for Post Author name with automatic Recipe schema
+* Fix - CSS conflicts with table
+* Fix - CSS conflits between Universal SEO metabox and a WP theme
+* Fix - Warning on plugin activation related to the significant keywords SQL table
+* Fix - Duplicated custom tracking for BODY tag with Oxygen v4
+* Fix - Tracking scripts with Oxygen v4
+* Fix - Word counters with inline CSS
+* Fix - Sitemap block not listing all CPT
+* Fix - Test URL redirection button in specific cases
+* Fix - Doc links
+
+2022-09-23 - version 5.9.0.4
+* Fix - Compatibility with SEOPress for MainWP add-on
+
+2022-08-23 - version 5.9.0.3
+* Fix - Regression with Analytics and Cookie bar
+
+2022-08-22 - version 5.9.0.2
+* Fix - Fatal error “seopress_amp_compatibility_wp” with older versions of SEOPress PRO (< 5.4 – December 2021)
+
+2022-08-19 - version 5.9.0.1
+* Tweak - Update GA4 docs link
+* Fix - Cookie bar error
+* Fix - Matomo Cloud URL
+
+2022-08-18 - version 5.9
+* New - Google Analytics v4 widget to get stats in WP Dashboard 🎉
+* New - HTML Sitemap block for Gutenberg 🎉
+* New - Compatibility with official AMP plugin (first iteration) 🎉
+* New - Dozens of user interface and user experience enhancements
+* New - Swedish language (professional translation) 🇸🇪
+* New - Option to remove noreferrer attribute on links (SEO, Advanced, Advanced tab)
+* New - ‘seopress_link_attrs’ hook to filter link attribute on post_content (https://www.seopress.org/support/hooks/filter-link-attributes-on-post_content/)
+* New - Add redirection meta to the SEOPress REST API (https://www.seopress.org/support/guides/get-started-with-the-seopress-rest-api/)
+* Tweak - Universal SEO metabox: change quick button order ‘site separator’ and ‘site title’ to match global settings (UI)
+* Tweak - Remove ‘Disable trailing slash for metas’ option from Advanced settings: we now automatically take care of this
+* Tweak - Disable Bing XML sitemap ping (CRON) if IndexNow is enabled (Instant Indexing)
+* Tweak - If ‘seopress_404_cleaning_query’ filter used, the period is now dynamically displayed to the UI
+* Tweak - Improve Google Preview encoding for universal SEO metabox
+* Tweak - Oxygen v4 compatibility for keyword density and word counters
+* Fix - Uncaught TypeError: array_key_first() /wp-seopress/inc/admin/callbacks/InstantIndexing.php:165
+* Fix - Empty xml sub sitemap for product if WC is disabled
+* Fix - Bricks builder compatibility: duplicated beacon on homepage
+* Fix - Trailingslash for post type archive link in XML sitemaps
+* Fix - OG type for products
+* Fix - Redirection suggestion URL by using home_url() instead of site_url()
+* Fix - Missing addressCountry field for manual Job schema
+* Fix - Primary product category
+* Fix - Undefined $html variable with Local Business block
+* Fix - i18n
+
+2022-07-08 - version 5.8.0.5
+* Fix - Downgrade Google Auth API to prevent errors with hosting using PHP parser
+* Fix - “Sorry, you do not have permission to edit the _seopress_robots_primary_cat custom field.” error
+* Fix - Remove “Inspect URL with Google” tab from Universal SEO metabox if disabled
+
+2022-07-06 - version 5.8.0.4
+* Fix - Fatal error in Content Analysis metabox causing jQuery errors (thanks to @polishdreamer)
+
+2022-07-05 - version 5.8.0.3
+* Fix - Block editor compatibility issue with older versions of WordPress (< 6.0)
+
+2022-07-01 - version 5.8.0.2
+* Fix - JS error with editor
+
+2022-06-30 - version 5.8.0.1
+* Fix - Fatal error if PRO not up to date
+* Fix - Can’t redeclare seopress_register_meta on plugin deactivation
+
+2022-06-30 - version 5.8
+* New - Quickly edit your primary category for post and products with the Block Editor 🎉
+* New - Image SEO: cleaning image file when upload a media (e.g. “ExãMple 1 cópy!.jpg” => “example-1-copy.jpg”) 🎉
+* New - Prevent 500 errors when editing / saving .htaccess file 🎉
+* New - Automatically use the Product title when sending images to set the image Title, Alt, Caption and Description (Product post type only)
+* New - Add link on term archives for html sitemap
+* New - Try to automatically override Storefront‘s default breadcrumbs with SEOPress one (PRO)
+* New - Add noindex on add-to-cart links in robots.txt file (go to SEO, PRO, robots.txt tab to add this new rule)
+* New - XML sub-sitemaps URL to better follow the official guidelines of Google (https://www.seopress.org/docs/xml-sitemap)
+* New - ‘seopress_sitemaps_cpt’ hook to filter list of custom post types of XML sitemaps settings (https://www.seopress.org/support/hooks/filter-list-of-post-types-from-xml-sitemap-options/)
+* New - ‘seopress_sitemaps_tax’ hook to filter list of taxonomies of XML sitemaps settings (https://www.seopress.org/support/hooks/filter-list-of-taxonomies-from-xml-sitemap-options/)
+* Tweak - Improve SEO Dashboard
+* Tweak - Optimize video xml sitemap regeneration performance
+* Tweak - Improve Alt text missing UI in Content Analysis
+* Tweak - Improve word counter for Content Analysis
+* Tweak - Add CPT key and Post ID to “seopress_auto_image_title” hook (https://www.seopress.org/support/hooks/filter-automatic-image-title/)
+* Tweak - Automatic handling of the site url to avoid errors with Google Inspect URL
+* Tweak - Stop pinging Bing for XML sitemaps since it’s officially deprecated
+* Tweak - Use the Site icon if no image available for Open Graph Image tag
+* Tweak - Improve block FAQ schema logic
+* Tweak - Update updater
+* Fix - Bricks (1.4) compatibility issue with our content analysis feature
+* Fix - Archives indexing for our Wizard if no post type archives available
+* Fix - SEOPress blocks icons alignment in Gutenberg blocks panel
+* Fix - Duplicated meta robots on search archive page
+* Fix - Knowledge graph option (Person or Organization) option with French translation
+* Fix - GA4 tracking script URL
+* Fix - Import / Export Indexing options
+* Fix - Zion Builder compatibility for Content Analysis
+* Fix - Social Icons Widget & Block by WPZOOM compatibility issue with Block Editor and SEOPress PRO
+* Fix - Video xml sitemap missing video caused by a transient issue
+* Fix - Missing alt text for images analysis with Universal SEO metabox
+* Fix - UI: Remove GA tab from SEO dashboard if disabled
+* Fix - Primary post / product categories in XML sitemaps
+* Fix - Missing sameAs properties for Article automatic schema
+* Fix - i18n
+
+2022-06-01 - version 5.7.3
+* Fix - JS conflict with the Block Editor / other page builders
+
+2022-05-25 - version 5.7.2
+* Fix - Google Inspect URL in Content Analysis metabox
+
+2022-05-13 - version 5.7.1
+* Fix - JS for Insights and Documentation link
+* Fix - Fatal error with automatic update (PRO)
+
+2022-05-11 - version 5.7
+* New - Inspect URL with Google Search Console when you create / edit a post content 🎉
+* New - Matomo On-Premise (self-hosted) tracking 🎉
+* New - Automatically activate your SEOPress PRO license key with the define SEOPRESS_LICENSE_KEY (PRO) 🎉
+* New - Automatically add your YouTube videos to XML video sitemap (PRO) 🎉
+* New - Breadcrumbs block for Gutenberg 🎉
+* New - How-to block for Gutenberg 🎉
+* New - ‘seopress_sitemaps_video_xsl’ hook to filter video XML stylesheet (https://www.seopress.org/support/hooks/filter-xsl-video-sitemap/)
+* New - ‘seopress_inspect_url_permalink’ hook to filter inspected URL (https://www.seopress.org/support/hooks/filter-url-to-inspect-with-google-inspect-url-api/)
+* New - ‘seopress_inspect_url_home_url’ hook to filter home URL with inspect URL tool (https://www.seopress.org/support/hooks/filter-home-url-for-google-inspect-url-api/)
+* Tweak - Remove deprecated xml sitemaps tags by Google for Video, Image and News sitemaps
+* Tweak - Add post thumbnail to Google mobile preview
+* Tweak - Add post date to Google preview for Universal SEO metabox
+* Tweak - Improve accessibility for SEO Dashboard and Content Analysis metabox
+* Tweak - Upgrade our universal SEO metabox to React 18
+* Tweak - Strengthening of security
+* Tweak - Update Monolog 3rd party library
+* Tweak - Improve performance for GA stats in Dashboard widget if disabled
+* Fix - Universal SEO metabox: disable News and Video sitemaps tabs if disabled from global settings
+* Fix - Compatibility issue with TranslatePress: missing a trailing slash for post type archive link in XML sitemaps
+* Fix - Compatibility issue with The Event Calendar (single event and category event archive page)
+* Fix - OG and Twitter image if a user directly paste a URL to set these fields
+* Fix - Content analysis with Oxygen Builder in specific cases
+* Fix - HTML sitemap shortcode with FSE themes
+* Fix - Fatal error with WC and oembed if not a singular product
+
+2022-04-06 - version 5.6
+* New - Local Business block to display business information with the Block Editor (PRO)
+* New - Microsoft Clarity integration: capture session recordings, get instant heatmaps and powerful Insights for Free
+* New - Edit Google Analytics stats in Dashboard widget permissions from SEO, Advanced, Security tab
+* New - Define license key in wp-config.php (PRO – https://www.seopress.org/support/guides/activate-seopress-pro-license/#add-my-license-key-to-wp-config-php)
+* New - directApply property for Job schema (automatic and manual)
+* New - ‘seopress_pro_breadcrumbs_html_markup’ hook to filter schema markup for HTML breadcrumbs (https://www.seopress.org/support/hooks/remove-schema-markup-from-html-breadcrumbs/)
+* New - ‘seopress_clarity_tracking_js’ hook to filter Microsoft Clarity tracking code (https://www.seopress.org/support/hooks/filter-microsoft-clarity-tracking-code/)
+* Tweak - Support login status field for CSV metadata import tool
+* Tweak - Several UI / UX enhancements for CSV metadata import tool and migration tools from other SEO plugins
+* Tweak - Improve UX/UI for automatic schemas
+* Tweak - Remove regex option from SEO metabox when editing term taxonomy because it doesn’t make sense
+* Tweak - Replace header() by wp_redirect (props @ajoah)
+* Tweak - Remove add_theme_support( ‘title-tag’ ); notification is Full Site Editing (FSE) is enabled
+* Tweak - Improve A11Y for FAQ block (aria controls and aria labelledby)
+* Tweak - Quick access links to Google APIs from the UI
+* Tweak - Improve breadcrumbs markup for search engines
+* Tweak - Performance improvement for Google Analytics Dashboard widget
+* Fix - Login status to Redirections tab when editing term taxonomy
+* Fix - Twitter Preview for SEO metabox on term taxonomy
+* Fix - Redirect XML sitemaps if Sitemaps feature is disabled
+* Fix - SiteNavigationElement JSON schema
+* Fix - UI for toggle features
+* Fix - Fatal error get_price() for LinkedIn (oembed JSON)
+* Fix - Disable shortcodes when running broken link checker if “post_content” option set
+* Fix - Internal links analysis with Oxygen Builder
+* Fix - 403 forbidden key for Bing IndexNow API
+* Fix - Elementor deprecations for our Breadcrumbs widget and SEO integration
+* Fix - Undefined index ‘description’ in SEO Dashboard
+* Fix - Quick edit dynamic variables from post types list
+* Fix - Month name translation in date archive when using %%archive_date_month_name%%
+* Fix - Undefined variable: id in RobotSettings (props to @mvdhoek1)
+
+2022-03-02 - version 5.5.1
+* Fix - Error with migration tool if PRO not activated
+
+2022-03-01 - version 5.5
+* New - Regular expressions enhanced for our redirect manager: you can now passed matches to the destination URL (https://www.seopress.org/support/guides/redirections/ – PRO)
+* New - Installation Wizard enhanced
+* New - Polish language (Free already available, PRO incoming soon)
+* New - SEOPress terms metadata added to SEOPress REST API
+* New - SEOPress global settings added to SEOPress REST API
+* New - Test your own URL for Page Speed Insights (PRO)
+* New - “Ignore existing values” option for CSV import tool (PRO)
+* New - Support %%_cf_your_custom_field_name%% dynamic variable for term taxonomy
+* New - Support %%_cf_your_custom_field_name%% dynamic variable for social sharing (posts and taxonomies)
+* New - ‘seopress_content_analysis_target_keywords’ hook to filter analyzed target keywords by the content analysis feature (https://www.seopress.org/support/hooks/filter-analyzed-target-keywords-by-the-content-analysis/)
+* New - ‘seopress_pro_breadcrumbs_last_item_linkable’ hook to force the last item to be linkable (https://www.seopress.org/support/hooks/force-link-on-last-item-of-breadcrumbs/)
+* Tweak - Add Instant Indexing item to SEO admin bar
+* Tweak - Better user experience for Instant Indexing feature
+* Tweak - Decrease severity of having a Headings 3 from medium to low for content analysis feature
+* Fix - Divi and Visual Composer compatibility with our universal SEO metabox
+* Fix - Documentation link
+* Fix - Language Packs for the PRO (go to WP, Updates, Update translations)
+* Fix - Alternative texts of images analysis if no media found
+* Fix - Meta title / description checks in content analysis
+* Fix - Link for “Enable structured data types option” notification
+* Fix - Price for variable products with automatic product schema
+* Fix - Rendering dynamic variables when sharing a post on LinkdedIn (WP-JSON oembed)
+* Fix - Autoload on “seopress_instant_indexing_log_option_name” option
+* Fix - WooCommerce options with TwentyTwentyTwo theme
+* Fix - Conflict with Polylang and our Local Business widget
+* Fix - IndexNow API (Bing) “Something went wrong” false positive for Instant Indexing feature
+* Fix - Notification link to fix robots.txt with multisite installation
+* Fix - Page Speed integration
+* Fix - Type of employment quick buttons (Job Schema – PRO)
+* Fix - Fatal error: Cannot unset string offset (CustomCapabilities.php)
+
+2022-02-01 - version 5.4.4
+* Fix - Guzzle conflict
+* Fix - AIOSEO import tool
+
+2022-01-28 - version 5.4.3
+* Fix - Warning: use statement with non-compound name
+
+2022-01-27 - version 5.4.2
+* New - WordPress 5.9 compatibility
+* New - Choose which search engine to use for instant indexing (Google and/or Bing)
+* Tweak - End of the complete removal of the compatibility center for more performance
+* Fix - Google / Bing instant indexing
+* Fix - Prevent Guzzle conflict
+* Fix - Search / sorting / filtering in Redirections manager
+* Fix - Homepage metadata editing with SEO metabox
+
+2022-01-20 - version 5.4.1
+* Fix - Fatal error on author archives
+
+2022-01-20 - version 5.4
+* New - Google & Bing instant indexing (first iteration – https://www.seopress.org/support/guides/google-indexing-api-with-seopress/) 🎉
+* New - Add menu / acceptsReservations properties to global Local Business schema (SEO, PRO, Local Business)
+* New - Notification to detect if mbstring PHP module is missing on your server
+* New - Notification to detect if “IndexNow”, “Instant Indexing”, or “Bing Webmaster Url Submission” is installed and activated on your site to prevent any conflict with our Instant Indexing feature
+* New - “Description” field for manual / automatic article schema
+* New - ‘seopress_pro_breadcrumbs_html_class’ + ‘seopress_pro_breadcrumbs_html_class_ol’ to filter the breadcrumbs HTML classes (https://www.seopress.org/support/hooks/filter-the-breadcrumbs-html-classes/)
+* New - ‘seopress_stop_attachment_url_to_postid’ to disable attachment_url_to_postid function
+* Tweak - Performance improvement for OG image tags
+* Tweak - Improve Redirections UI with new view filters and bulk actions
+* Tweak - Improve FAQ schema user interface
+* Tweak - Improve Local Business widget (new HTML class “sp-lb-closed-all-day”, display “closed” only if “Closed all the day?” option is checked)
+* Tweak - Use custom meta title if no FB title available for oembed sharing (LinkedIn)
+* Tweak - Minify metaboxe.js to reduce file size by 43% when using the universal SEO metabox
+* Tweak - Do not exclude custom canonical if equals to permalink in XML sitemaps
+* Tweak - Localized our news widget for French audience
+* Tweak - Add all social settings options to wpml-config.xml file to translate them with WPML / Polylang
+* Tweak - Improve UI
+* Fix - Ping button for News XML sitemap
+* Fix - Missing URL tag in XML sitemaps if custom canonical tag
+* Fix - Warning Undefined variables Redirect tab on term taxonomies
+* Fix - Term taxonomy invidually set to noindex in XML sitemaps
+* Fix - Empty “wpseopress-faq-answer-image” div if no image for FAQ Block
+* Fix - global product identifiers parent / child inheritance with automatic product schema and variable products
+* Fix - Fatal error tribe_is_venue or tribe_is_organizer with the Events Calendar plugin in specific cases
+* Fix - Conflict with PODS
+* Fix - Conflict with WooCommerce Memberships
+* Fix - Textdomain
+
+2021-12-23 - version 5.3.1
+* New - ‘seopress_titles_the_title_priority’ hook to filter the title tag priority (https://www.seopress.org/support/hooks/filter-pre_get_document_title-priority-hook/)
+* Tweak - Add Page Speed Insights API key field to use your own API key (by default Google limits to 25K queries per day, we invite you to use your own key: https://www.seopress.org/support/guides/add-your-google-page-speed-insights-api-key-to-seopress/)
+* Fix - Conflict with Events Calendar and title tag generation on Venues and Orgnizers term taxonomies
+* Fix - Conflict with Elementor and Universal SEO metabox
+* Fix - Google Stats in dashboard AJAX 403 error
+* Fix - Universal SEO metabox social tags editing
+* Fix - Page Speed Insights scores
+
+2021-12-16 - version 5.3
+* New - Regular expressions for redirects (PRO)
+* New - Autocomplete for Redirections (PRO)
+* New - Conditions for Redirections: if user logged in, logged out, both (PRO)
+* New - Page Speed Insights redesign, now with Core Web Vitals score, Desktop + Mobile scores, Save as PDF, CRON (PRO)
+* New - Exclude WPML hidden languages from XML sitemaps (post, page, post type and term taxonomy)
+* New - Exclude Polylang PRO hidden languages from XML sitemaps (post, page, post type and term taxonomy)
+* New - Accordion for SEOPress FAQ block (PRO)
+* New - Ping Google and Bing daily automatically for XML Sitemaps
+* New - Drag and drop for SEO dashboard cards
+* New - Notification if a physical robots.txt file already exists
+* New - Notification if your site has disallow all in robots.txt
+* New - Autodetect WooCommerce fields for automatic product schema on creation
+* New - ‘seopress_sitemaps_xsl_css’ hook to filter XML sitemaps CSS (props @edwinsiebel – https://www.seopress.org/support/hooks/filter-css-of-xsl-sitemaps/)
+* New - ‘seopress_sitemaps_xsl’ hook to filter XSL sitemaps (props @edwinsiebel – https://www.seopress.org/support/hooks/filter-xsl-sitemap/)
+* New - ‘seopress_before_redirect’ action hook to run custom code before the redirection (https://www.seopress.org/support/hooks/add-action-before-redirect/)
+* New - ‘seopress_sitemaps_single_url’ hook to filter each URL fron single xml sitemaps (https://www.seopress.org/support/hooks/filter-the-urls-of-each-item-of-a-singular-xml-sitemap/)
+* New - ‘seopress_sitemaps_term_single_url’ hook to filter each URL fron term xml sitemaps (https://www.seopress.org/support/hooks/filter-the-urls-of-each-item-of-a-taxonomy-xml-sitemap/)
+* New - ‘seopress_sitemaps_xml_ping_url’ hook to filter xml sitemaps URL sent via the ping (https://www.seopress.org/support/hooks/filter-index-xml-sitemap-url-sent-to-google/)
+* New - ‘seopress_sitemaps_xml_ping_args’ hook to filter xml sitemaps args for the ping (https://www.seopress.org/support/hooks/filter-the-arguments-of-the-ping-sitemap-query-for-google/)
+* New - ‘seopress_faq_block_inline_css’ hook to filter inline CSS for FAQ block (https://www.seopress.org/support/hooks/disable-seopress-faq-block-inline-css/)
+* New - ‘seopress_faq_block_html’ hook to filter the HTML of our FAQ block (https://www.seopress.org/support/hooks/filter-block-faq-html-block-editor/)
+* Tweak - Redirect sitemap_index.xml, wp-sitemap.xml to sitemaps.xml to avoid resubmit sitemaps in Google Search Console
+* Tweak - Author subtype for schemas will now use the website field first, else the author archive URL
+* Tweak - Add GTIN12 to product global Identifiers type (PRO)
+* Tweak - Remove nofollow links from comments area to content analysis
+* Tweak - Update updater
+* Tweak - Edit your social images (Facebook and Twitter) by clicking on the preview
+* Tweak - Display 100 entries in Redirections post type
+* Tweak - Knowledge Graph is now outputted on homepage only
+* Tweak - Improve hyphenation in Google Snippet Preview
+* Tweak - Disabling RSS feeds will redirect them to homepage if requested
+* Fix - Exclude custom canonical URLs from xml sitemaps
+* Fix - Product price amount OG tag
+* Fix - Temporary fix to remove Add to cart GA event for archive page / related products if Elementor PRO is enabled to prevent a conflict
+* Fix - Duplicated queries seopress_get_page_by_title()
+* Fix - Publisher logo
+* Fix - News xml sitemap with “&” in Publication Name field
+* Fix - Documentation panel for Insights
+* Fix - Author URL in schema (automatic and manual)
+* Fix - Disable Orgnization / Person schemas from Knowledge Graph if Social feature is set to OFF
+* Fix - “seopress_rich_snippets_publisher_logo” missing for wpml-config.xml file (WPML and Polylang users)
+* Fix - Publisher logo Width and Height (it might be necessary to reupload it from SEO, PRO, Structured Data Types)
+* Fix - Custom Shop page breadcrumbs
+* Fix - Help link for Google Ads option
+* Fix - Universal SEO metabox error with singular WC product in frontend
+* Fix - Google Analytics dashboard widget configuration settings
+* Fix - Conflict with Thrive builder
+* Fix - Conflit with Remove /category/ in URL with Events Calendar plugin
+* Fix - Some CSS
+* Fix - CRON tasks
+* Fix - i18n
+
+2021-10-28 - version 5.2
+* New - Universal SEO metabox now with schemas
+* New - Performance improvement and code factorization
+* New - Import CSV metadata now supports comma and semi-colon as delimiter
+* New - Breadcrumbs: add new options to translate “Page” and “Attachments” from SEO, PRO, Breadcrumbs
+* New - Add “nofollow noopener noreferrer” rel attributes to the comments form link (SEO, Advanced, Advanced tab)
+* New - %%archive_date_month_name%% dynamic variable in meta to output month name in archive page
+* New - ‘seopress_get_tag_site_url_value’ hook to filter site_url tag in meta / schema (https://www.seopress.org/support/hooks/filter-site_url-tag/)
+* New - ‘seopress_sitemaps_html_cpt_name’ hook to filter custom post type name in HTML sitemap (https://www.seopress.org/support/hooks/filter-custom-post-type-name-in-html-sitemap/)
+* New - ‘seopress_rss_dyn_vars’ and ‘seopress_rss_dyn_vars_value’ hooks to filter dynamic variables in RSS feeds (https://www.seopress.org/support/hooks/add-your-custom-global-dynamic-variables-for-rss-feeds/)
+* Tweak - Display Blog page for date archive in Breadcrumbs
+* Tweak - Add new HTML class to wrap post and product categories in HTML sitemap
+* Tweak - Remove author meta in source code
+* Tweak - Remove WooCommerce products with visibility “hidden” from XML sitemaps
+* Tweak - Update updater
+* Tweak - Author URL missing for automatic schemas
+* Tweak - Check user capabilities before displaying automatic redirection suggestions notices
+* Tweak - Add image field for HowToStep (How-to schema)
+* Tweak - Remove Action Scheduler
+* Fix - Remove /product-category/ with paginated archive pages (flush your permalinks if you’re using this option)
+* Fix - RSS feeds: display content before / after each post (excerpt of full text)
+* Fix - Wrong quick tags for global meta description template
+* Fix - Export Redirections to CSV file
+* Fix - Missing tooltips from SEO universal metabox
+* Fix - Green circle of the SEO score in the list of posts
+* Fix - JS Arrow state for each analysis
+* Fix - Warning Opening Hours (Local Business schema)
+* Fix - Warning in Schemas post type list if a taxonomy no longer exists
+* Fix - Page Speed full report button link
+* Fix - WPML / Polylang config XML file
+* Fix - White label for SEO dashboard and Wizard
+* Fix - CSS conflicts with default WP theme for Universal SEO metabox
+* Fix - Trying to get property ‘name’ / ‘term_id’ of non-object in HTML sitemap
+* Fix - Uncaught TypeError: array_sum() in /wp-seopress-pro/inc/admin/dashboard-google-analytics.php:224
+* Fix - Warning: Undefined array key “ui_theme” /inc/admin/page-builders/elementor/inc/admin/class-document-settings-section.php on line 37
+* Fix - WPML: Fatal error when adding ‘og:locale:alternate’ link to non-existent post (thanks @vdwijngaert for reporting this)
+* Fix - Redirections: Filter by Count
+
+2021-08-26 - version 5.1
+* New - Internal linking suggestions 🎉🎉🎉 (PRO)
+* New - Video and News sitemaps added to universal SEO metabox
+* New - ‘seopress_automatic_redirect_cpt’ hook to filter post types to watch for automatic redirection suggestions (https://www.seopress.org/support/hooks/filter-post-types-to-watch-for-automatic-redirections/)
+* New - ‘seopress_beacon_svg’ hook to filter beacon SVG icon for universal SEO metabox
+* Tweak - Update French language
+* Tweak - Add author URL in schema
+* Fix - Broken link checker (go to SEO, BOT, Settings and select post types to scan)
+* Fix - Compatibility issue with Slider PRO
+* Fix - FAQ block: duplicated image and incorrect alt text attribute
+* Fix - Fatal error is_plugin_active in rare cases
+* Fix - Local business schema manual type (automatic)
+* Fix - i18n
+* Fix - Missing information from Social Preview
+* Fix - CSS on UI
+* Fix - Conflict with Post Types Order plugin
+* Fix - Global social image buttons for each post types
+* Fix - Use published date in xml sitemaps if modified_date is older
+* Fix - Universal SEO metabox with Block Editor
+* Fix - Words counter / keyword density with Oxygen Builder
+
+2021-08-04 - version 5.0.4
+* New - Edit homepage with universal SEO metabox
+* Tweak - Disable Universal SEO metabox by default (will not affect users who already have version 5.0 of SEOPress)
+* Tweak - Add an option to disable the universal SEO metabox from the configuration wizard
+* Tweak - Strengthening security (thanks to Wordfence)
+* Fix - Add schema notification
+* Fix - Pixel counter for title and meta description
+* Fix - Notice: Undefined index: bestRating wp-seopress-pro/src/JsonSchemas/Review.php
+* Fix - WordPress < 5.0 compatibility (is_block_editor() error)
+* Fix - PHP Fatal error: Uncaught TypeError: method_exists(): Argument #1 ($object_or_class) must be of type object|string, null given in wp-seopress/src/Actions/Admin/ModuleMetabox.php:44
+* Fix - Warning: Undefined variable $sp_seo_admin_menu in wp-seopress-pro/inc/admin/admin.php on line 134 (Multisite only)
+
+2021-07-31 - version 5.0.3
+* Fix - Fatal error: Uncaught Error: Call to undefined function seopress_render_dyn_variables() if “Hide help icons and SEOPress documentation links” (White Label) is enabled
+* Fix - Some CSS
+
+2021-07-31 - version 5.0.2
+* New - Allow user to drag and drop the beacon
+* Tweak - Allow users with edit_posts capability to use the universal SEO metabox in frontend
+* Fix - Fatal error: Uncaught TypeError: method_exists() in some cases
+* Fix - Fatal error: Uncaught Error: Call to undefined function seopress_feature_save() (WP multisite only)
+
+2021-07-30 - version 5.0.1
+* New - Option to disable the universal SEO metabox from SEO, Advanced, Appearance tab
+* Tweak - Improve a11y
+* Fix - Wrong link in SEO Dashboard page
+* Fix - Fatal error in Breadcrumbs.php
+
+2021-07-29 - version 5.0
+* New - [HUGE] Universal SEO Metabox: edit your SEO from all page builders 🎉🎉🎉
+* New - User modern interface 🎉
+* New - SEOPress REST API (first iteration) 🎉
+* New - Remove /product-category/ in your permalinks 🎉
+* New - Add bestRating / worstRating properties for Review schema (including SoftwareApp)
+* New - Reset count column for Redirections
+* New - Bulk actions for Redirections (mark as 301, 302, 307, 410, 451)
+* New - IP Logging options for Redirections with anonymization IP
+* New - Add Referrer column in Redirections if available
+* New - ‘seopress_lb_widget_html’ hook to filter Local Business HTML widget (https://www.seopress.org/support/hooks/filter-local-business-widget-html/)
+* New - ‘seopress_can_enqueue_universal_metabox’ hook to disable the SEO beacon (https://www.seopress.org/support/hooks/disable-seo-beacon/)
+* New - ‘seopress_404_ip’ hook to filter IP for 404 monitoring (https://www.seopress.org/support/hooks/filter-ip-address-for-404-monitoring/)
+* New - ‘seopress_sitemaps_html_product_cat_query’ hook to filter product categories query in HTML sitemap (https://www.seopress.org/support/hooks/filter-html-sitemap-product-category-query-for-products/)
+* New - Translation for “Author:” for Breadcrumbs
+* New - Notification if Swift Performance is caching your XML sitemap
+* New - Order products by category in HTML sitemap
+* New - Check if a target keyword is already used with our Content Analysis feature
+* Tweak - Improve nofollow links analysis
+* Tweak - Automatically strip protocol / domain name when adding a redirection origin
+* Tweak - Add VetenaryCare subtype to Local Business schema (automatic / manual)
+* Tweak - Add Quick tags to meta description template in global title settings
+* Tweak - Allow webp images for Facebook / Twitter metas
+* Tweak - Update i18n
+* Fix - Headings analysis issues
+* Fix - Notices in Redirections
+* Fix - IP logging in Redirections
+* Fix - Send full post thumbnail URL in XML sitemaps (props @cookingwithdog)
+* Fix - Close and Edit cookies button for WPML / Polylang configuration file
+* Fix - Warning preg_match(): Unknown modifier if “/” in category permalink structure
+* Fix - CSS conflict with Easy Digital Downloads and WooCommerce
+* Fix - Compatibility issue with Thrive Builder
+* Fix - Add @id property to Service schema (automatic / manual)
+* Fix - Fatal error in rare cases: Uncaught TypeError: end()
+* Fix - Cookie bar secondary button options
+* Fix - Google Analytics stats in dashboard slowdowns
+* Fix - Hide SEO columns in post type list if Advanced toggle is disabled
+* Fix - PHP 8 oembed notice
+* Fix - Quick tag buttons in Titles and Metas settings page
+* Fix - Broken link checker in specific cases
+
+2021-07-05 - version 4.7.0.2
+* Fix - AIO SEO import tool
+
+2021-05-21 - version 4.7.0.1
+* Fix - Remove old file generating a bug in schema rendering
+
+2021-05-19 - version 4.7
+* New - Apply automatic schemas based on post ID
+* New - Speakable schema (visible under Article manual or automatic schema)
+* New - ReviewBody property for Review schema (manual and automatic)
+* New - Menu and acceptsReservations properties for Local Business schema (manual and automatic)
+* New - Video property for Recipe schema (manual and automatic)
+* New - Author property (custom) for Article schema (manual and automatic)
+* New - Add Organizer Name and Organizer URL properties to Event schema (manual and automatic)
+* New - Add Start Date Timezone property to Event schema (manual and automatic)
+* New - ‘seopress_schemas_mapping_select’, ‘seopress_schemas_dyn_variables’ and ‘seopress_schemas_dyn_variables_replace’ hooks to filter available dynamic variables for automatic schemas (https://www.seopress.org/support/hooks/filter-predefined-dynamic-variables-for-automatic-schemas/)
+* New - “noindex on attachment pages” option (SEO, Titles & metas, Advanced tab)
+* New - “seopress_schemas_auto_article_json” hooks to filter article automatic JSON schema
+* New - “seopress_schemas_auto_lb_json” hooks to filter local business automatic JSON schema
+* New - “seopress_schemas_auto_faq_json” hooks to filter FAQ automatic JSON schema
+* New - “seopress_schemas_auto_course_json” hooks to filter course automatic JSON schema
+* New - “seopress_schemas_auto_recipe_json” hooks to filter recipe automatic JSON schema
+* New - “seopress_schemas_auto_job_json” hooks to filter job automatic JSON schema
+* New - “seopress_schemas_auto_video_json” hooks to filter video automatic JSON schema
+* New - “seopress_schemas_auto_event_json” hooks to filter event automatic JSON schema
+* New - “seopress_schemas_auto_product_json” hooks to filter product automatic JSON schema
+* New - “seopress_schemas_auto_softwareapp_json” hooks to filter software application automatic JSON schema
+* New - “seopress_schemas_auto_service_json” hooks to filter service automatic JSON schema
+* New - “seopress_schemas_auto_review_json” hooks to filter review automatic JSON schema
+* Tweak - Dutch language updated
+* Tweak - Improve UI for Opening hours property with Local Business schema
+* Tweak - Automatically disable SEO options from Jetpack plugin to prevent any SEO conflicts
+* Fix - “location” property with Event schema with specific conditions
+* Fix - Trying to get property ‘term_id’ of non-object
+* Fix - Video schema : Warning A non-numeric value encountered
+* Fix - recipeCuisine property for Recipe manual schema
+* Fix - %%currentmonth%% and %%currentmonth_num%% dynamic variables
+* Fix - Analytics JS conflict with caching plugin in specific cases
+* Fix - “seopress_can_post_redirect” autoload option
+* Fix - Dynamic variables for custom manual schema
+* Fix - Quick edit feature for Redirections post type
+* Fix - Archive link if not available in HTML sitemap (thanks @ajoah)

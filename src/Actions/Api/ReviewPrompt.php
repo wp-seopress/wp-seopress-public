@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 use SEOPress\Helpers\InstallDate;
 use SEOPress\Helpers\WhiteLabel;
 
@@ -19,7 +19,7 @@ use SEOPress\Helpers\WhiteLabel;
  *
  * @since 10.0.0
  */
-class ReviewPrompt implements ExecuteHooks {
+class ReviewPrompt implements ExecuteHooksRestApi {
 
 	/**
 	 * User meta flag set once the prompt is permanently dismissed.

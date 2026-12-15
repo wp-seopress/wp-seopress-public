@@ -41,13 +41,23 @@
 	}
 }
 
-/* Responsive - mobile */
+/* Responsive - mobile: sticky rather than fixed (the admin bar is taller, then
+   scrolls away below 600px) but no longer scrolling out of view with the page,
+   so the Save changes button it holds stays in reach. It sits in the flow, so
+   the content below no longer reserves room for it. */
 @media only screen and (max-width: 782px) {
 	.seopress-styles #seopress-header-wrapper {
-		position: absolute;
-		top: 46px;
-		left: -10px;
-		right: 0;
+		position: sticky;
+		top: var(--wp-admin--admin-bar--height, 46px);
+		left: auto;
+		right: auto;
+		margin-inline-start: -10px;
+	}
+}
+
+@media only screen and (max-width: 600px) {
+	.seopress-styles #seopress-header-wrapper {
+		top: 0;
 	}
 }
 
@@ -863,9 +873,13 @@
    ========================================================================== */
 
 @media (max-width: 782px) {
-	.seopress-styles.has-promo-banner #seopress-content, .seopress-styles.has-promo-banner .seopress-option {
-		margin-top: 95px;
+	/* The sticky header holds the banner in the flow: no room to reserve.
+	   After the 36px rule above, which it overrides. */
+	.seopress-styles.has-promo-banner #seopress-content,
+	.seopress-styles.has-promo-banner .seopress-option {
+		margin-top: 0;
 	}
+
 	/* Adjust sliding panel for mobile with banner */
 	.seopress-styles.has-promo-banner #seopress-activity-panel-help.seopress-activity-panel-wrapper,
 	.seopress-styles.has-promo-banner .seopress-activity-panel-wrapper {

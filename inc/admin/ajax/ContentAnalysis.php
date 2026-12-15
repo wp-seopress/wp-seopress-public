@@ -47,6 +47,13 @@ function seopress_do_real_preview() {
 		return;
 	}
 
+	// A post gets its content analysis, score included, which
+	// GET /posts/{id}/content-analysis refuses to a role blocked from the
+	// content analysis. A term only gets the preview data of the SEO metabox.
+	if ( empty( $taxname ) && seopress_metabox_role_is_blocked( 'CONTENT_ANALYSIS' ) ) {
+		return;
+	}
+
 	if ( 'yes' === get_post_meta( $id, '_seopress_redirections_enabled', true ) ) {
 		$data['title'] = __( 'A redirect is active for this URL. Turn it off to get the Google preview and content analysis.', 'wp-seopress' );
 		wp_send_json_error( $data );
@@ -59,7 +66,7 @@ function seopress_do_real_preview() {
 	if ( ! $dom_result['success'] ) {
 		wp_send_json_success(
 			array(
-				'title'     => $request_preview->getFailureMessage( $dom_result['code'] ),
+				'title'     => $request_preview->getFailureMessage( $dom_result['code'], $dom_result ),
 				'meta_desc' => '...',
 			)
 		);

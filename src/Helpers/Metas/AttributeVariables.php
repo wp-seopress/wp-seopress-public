@@ -33,7 +33,25 @@ abstract class AttributeVariables {
 	 * @return string
 	 */
 	public static function replace( $variables, $values, $subject ) {
-		return str_replace( $variables, self::escape_values( $values ), $subject );
+		if ( ! is_array( $variables ) || ! is_string( $subject ) ) {
+			return str_replace( $variables, self::escape_values( $values ), $subject );
+		}
+
+		// Same result as str_replace() with both arrays, which replaces each pair
+		// in order on the output of the previous one, but a value is escaped only
+		// when its variable is in the tag: most tags hold none of the ~50 variables.
+		$values = is_array( $values ) ? array_values( $values ) : array();
+		foreach ( array_values( $variables ) as $index => $variable ) {
+			$variable = (string) $variable;
+			if ( '' === $variable || false === strpos( $subject, $variable ) ) {
+				continue;
+			}
+
+			$value   = array_key_exists( $index, $values ) ? $values[ $index ] : '';
+			$subject = str_replace( $variable, is_scalar( $value ) || null === $value ? esc_attr( (string) $value ) : '', $subject );
+		}
+
+		return $subject;
 	}
 
 	/**

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * REST endpoint for toggling SEOPress feature modules from the React dashboard.
@@ -17,7 +17,7 @@ use SEOPress\Core\Hooks\ExecuteHooks;
  *
  * @since 9.9.0
  */
-class DashboardFeatureToggle implements ExecuteHooks {
+class DashboardFeatureToggle implements ExecuteHooksRestApi {
 
 	/**
 	 * Register hooks.
@@ -70,7 +70,7 @@ class DashboardFeatureToggle implements ExecuteHooks {
 	 *
 	 * @param \WP_REST_Request $request The REST request.
 	 *
-	 * @return \WP_REST_Response
+	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function process( \WP_REST_Request $request ) {
 		$feature = (string) $request->get_param( 'feature' );
@@ -82,6 +82,16 @@ class DashboardFeatureToggle implements ExecuteHooks {
 		// re-add the prefix here. Accept both forms defensively to keep any
 		// extension that may already send the prefixed key working.
 		$option_key = 0 === strpos( $feature, 'toggle-' ) ? $feature : 'toggle-' . $feature;
+
+		// The dashboard capability is any delegated area: each module still
+		// needs the capability of its own area.
+		if ( ! \SEOPress\Helpers\FeatureToggles::can_toggle( $option_key ) ) {
+			return new \WP_Error(
+				'rest_forbidden',
+				__( 'Sorry, you are not allowed to switch this feature.', 'wp-seopress' ),
+				array( 'status' => rest_authorization_required_code() )
+			);
+		}
 
 		if ( 'toggle-universal-metabox' === $option_key ) {
 			// Since 9.8.0 the universal metabox is always-on; the only related

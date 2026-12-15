@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Core\Hooks\ExecuteHooksRestApi;
 
 /**
  * REST endpoint for the dashboard "Display" panel toggles.
@@ -18,7 +18,7 @@ use SEOPress\Core\Hooks\ExecuteHooks;
  *
  * @since 9.9.0
  */
-class DashboardDisplayPreference implements ExecuteHooks {
+class DashboardDisplayPreference implements ExecuteHooksRestApi {
 
 	/**
 	 * Toggles that map to keys in the seopress_notices option.

@@ -105,7 +105,7 @@ abstract class MetasDefaultValues {
 
 	public static function getArchiveTitlePostType() { // phpcs:ignore -- TODO: check if method is outside this class before renaming.
 		return sprintf(
-			'%s %s %s',
+			'%s %s %s %s',
 			TagCompose::getValueWithTag( CustomPostTypePlural::NAME ),
 			TagCompose::getValueWithTag( CurrentPagination::NAME ),
 			'%%sep%%',

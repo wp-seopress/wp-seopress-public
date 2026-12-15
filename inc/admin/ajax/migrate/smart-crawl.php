@@ -54,6 +54,142 @@ function seopress_smart_crawl_translate_template( $value ) {
 }
 
 /**
+ * Whether a SmartCrawl redirect is a regular expression.
+ *
+ * SmartCrawl stores its flags in the `options` column as a `|`-separated
+ * string (`regex`), and sets the `path` column to `regex` on these rows. A JSON
+ * array or object in `options` is accepted too, the shape this importer used
+ * to expect.
+ *
+ * @param mixed $options Raw `options` column.
+ * @param mixed $path    Raw `path` column.
+ *
+ * @return bool
+ */
+function seopress_smart_crawl_redirect_is_regex( $options, $path = '' ) {
+	if ( 'regex' === $path ) {
+		return true;
+	}
+
+	if ( ! is_string( $options ) || '' === $options ) {
+		return false;
+	}
+
+	$decoded = json_decode( $options, true );
+	if ( is_array( $decoded ) ) {
+		return in_array( 'regex', $decoded, true ) || ! empty( $decoded['regex'] );
+	}
+
+	return in_array( 'regex', array_map( 'trim', explode( '|', $options ) ), true );
+}
+
+/**
+ * Turn a SmartCrawl redirect source into a SEOPress redirection origin.
+ *
+ * Scheme, host, fragment and leading slash dropped, the way the redirection
+ * matcher reads the origin. See \SEOPress\Helpers\RedirectionOrigin::normalize(),
+ * also used by the 10.5.0 upgrade that repairs the origins stored by earlier
+ * versions of this import.
+ *
+ * Only for plain sources: a regex goes through
+ * seopress_smart_crawl_redirect_pattern() instead.
+ *
+ * @param string $source SmartCrawl `source` (or `path`) value.
+ *
+ * @return string
+ */
+function seopress_smart_crawl_redirect_origin( $source ) {
+	return \SEOPress\Helpers\RedirectionOrigin::normalize( $source );
+}
+
+/**
+ * Turn a SmartCrawl regex source into a SEOPress regex origin.
+ *
+ * The two plugins do not apply a pattern to the same string. SmartCrawl
+ * anchors it (`^…$`) and tests the full URL, `https://example.com/path`.
+ * SEOPress PRO tests the path, `/path`, without anchors. Kept as written,
+ * `.*\/shop` would redirect `/shop/item` too, which it never did in SmartCrawl.
+ *
+ * So the anchors are written out, and what stands for the scheme and host is
+ * replaced: a leading `.*` stays (it matches an empty prefix as well), a
+ * written-out scheme and host (`https?://example\.com`) is dropped.
+ *
+ * A pattern that starts with neither cannot match a URL that starts with
+ * `http`, so it never redirected anything in SmartCrawl. An empty string is
+ * returned for it: the caller imports it disabled rather than guessing.
+ *
+ * @param string $source SmartCrawl regex `source`.
+ *
+ * @return string Pattern for `post_title`, or '' when it never matched.
+ */
+function seopress_smart_crawl_redirect_pattern( $source ) {
+	$pattern = trim( (string) $source );
+
+	if ( 0 === strpos( $pattern, '^' ) ) {
+		$pattern = substr( $pattern, 1 );
+	}
+	if ( '$' === substr( $pattern, -1 ) && '\\$' !== substr( $pattern, -2 ) ) {
+		$pattern = substr( $pattern, 0, -1 );
+	}
+
+	// `.*` or `.+` in front of the path: the scheme and host in SmartCrawl.
+	if ( preg_match( '/^\.[*+]\??/', $pattern, $prefix ) ) {
+		return '^.*' . substr( $pattern, strlen( $prefix[0] ) ) . '$';
+	}
+
+	// `https?://example\.com`, `(http|https):\/\/example\.com`… up to the path.
+	if ( preg_match( '#^(?:\((?:https?\??|http\|https|https\|http)\)|https?\??)\\\\?:(?:\\\\?/){2}[^/]*?(?=\\\\?/|$)#i', $pattern, $prefix ) ) {
+		$path = substr( $pattern, strlen( $prefix[0] ) );
+
+		return '^' . ( '' === $path ? '/' : $path ) . '$';
+	}
+
+	return '';
+}
+
+/**
+ * The redirection, and the 404 log entry, stored with this exact origin.
+ *
+ * Both live in the `seopress_404` post type. PRO logs a 404 under the request
+ * path, without slashes (`old-page`), which is also how a plain origin is now
+ * stored: a log entry with the same title is not a redirection, and must not
+ * stop the import.
+ *
+ * @param string $title Origin, as stored in `post_title`.
+ *
+ * @return array{redirection: int, log: int} Post IDs, 0 when there is none.
+ */
+function seopress_smart_crawl_find_redirection( $title ) {
+	$found = array(
+		'redirection' => 0,
+		'log'         => 0,
+	);
+
+	$ids = get_posts(
+		array(
+			'post_type'      => 'seopress_404',
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+			// WP_Query strips the slashes of `title`: without these, `\d` is looked up as `d`.
+			'title'          => wp_slash( $title ),
+			'fields'         => 'ids',
+			'orderby'        => 'ID',
+			'order'          => 'ASC',
+			'no_found_rows'  => true,
+		)
+	);
+
+	foreach ( $ids as $id ) {
+		$key = '' !== (string) get_post_meta( $id, '_seopress_redirections_type', true ) ? 'redirection' : 'log';
+		if ( ! $found[ $key ] ) {
+			$found[ $key ] = (int) $id;
+		}
+	}
+
+	return $found;
+}
+
+/**
  * SmartCrawl migration.
  */
 function seopress_smart_crawl_migration() {
@@ -450,7 +586,7 @@ function seopress_smart_crawl_migration() {
 		}
 
 		// Import XML sitemap.
-		if ( ! empty( $wds_sitemap_options ) ) {
+		if ( ! empty( $wds_sitemap_options ) && is_array( $wds_sitemap_options ) ) {
 			// Master enable. SmartCrawl exposes its sitemap module through `override-native`
 			// (replaces WordPress's core sitemap) or a top-level `active` flag in older versions.
 			// Either implies the user wants a SEOPress sitemap once migrated.
@@ -465,30 +601,35 @@ function seopress_smart_crawl_migration() {
 				$seopress_xml_sitemap['seopress_xml_sitemap_general_enable'] = '1';
 			}
 
+			// Post types and taxonomies in sitemap. SmartCrawl stores `not_in_sitemap=true` to
+			// exclude a type, and only for the types registered when its settings were saved.
+			// Its sitemap includes any public type with a UI that has no truthy flag, so a type
+			// registered later (WooCommerce, WP Job Manager...) is included without a key.
+			foreach ( $post_types as $seopress_cpt_key => $seopress_cpt_value ) {
+				$wds_key = 'post_types-' . $seopress_cpt_key . '-not_in_sitemap';
+				if ( ! array_key_exists( $wds_key, $wds_sitemap_options ) && empty( $seopress_cpt_value->show_ui ) ) {
+					continue;
+				}
+				if ( empty( $wds_sitemap_options[ $wds_key ] ) ) {
+					$seopress_xml_sitemap['seopress_xml_sitemap_post_types_list'][ $seopress_cpt_key ]['include'] = '1';
+				} else {
+					unset( $seopress_xml_sitemap['seopress_xml_sitemap_post_types_list'][ $seopress_cpt_key ]['include'] );
+				}
+			}
+
+			foreach ( $taxonomies as $seopress_tax_key => $seopress_tax_value ) {
+				$wds_key = 'taxonomies-' . $seopress_tax_key . '-not_in_sitemap';
+				if ( ! array_key_exists( $wds_key, $wds_sitemap_options ) && empty( $seopress_tax_value->show_ui ) ) {
+					continue;
+				}
+				if ( empty( $wds_sitemap_options[ $wds_key ] ) ) {
+					$seopress_xml_sitemap['seopress_xml_sitemap_taxonomies_list'][ $seopress_tax_key ]['include'] = '1';
+				} else {
+					unset( $seopress_xml_sitemap['seopress_xml_sitemap_taxonomies_list'][ $seopress_tax_key ]['include'] );
+				}
+			}
+
 			foreach ( $wds_sitemap_options as $key => $value ) {
-				// Post types in sitemap. SmartCrawl stores `not_in_sitemap=true` to exclude a CPT,
-				// so we include in SEOPress only when the SmartCrawl flag is false/empty.
-				foreach ( $post_types as $seopress_cpt_key => $seopress_cpt_value ) {
-					if ( 'post_types-' . $seopress_cpt_key . '-not_in_sitemap' === $key ) {
-						if ( empty( $value ) ) {
-							$seopress_xml_sitemap['seopress_xml_sitemap_post_types_list'][ $seopress_cpt_key ]['include'] = '1';
-						} else {
-							unset( $seopress_xml_sitemap['seopress_xml_sitemap_post_types_list'][ $seopress_cpt_key ]['include'] );
-						}
-					}
-				}
-
-				// Taxonomies in sitemap.
-				foreach ( $taxonomies as $seopress_tax_key => $seopress_tax_value ) {
-					if ( 'taxonomies-' . $seopress_tax_key . '-not_in_sitemap' === $key ) {
-						if ( empty( $value ) ) {
-							$seopress_xml_sitemap['seopress_xml_sitemap_taxonomies_list'][ $seopress_tax_key ]['include'] = '1';
-						} else {
-							unset( $seopress_xml_sitemap['seopress_xml_sitemap_taxonomies_list'][ $seopress_tax_key ]['include'] );
-						}
-					}
-				}
-
 				// News Sitemap.
 				if ( 'enable-news-sitemap' === $key ) {
 					if ( true === $value || 1 === $value || '1' === $value ) {
@@ -700,15 +841,33 @@ function seopress_smart_crawl_migration() {
 					$valid_status_codes = array( '301', '302', '307', '308', '410', '451' );
 
 					foreach ( $rows as $row ) {
+						$is_regex = seopress_smart_crawl_redirect_is_regex( $row->options, $row->path );
+
+						// On a regex row `path` holds the word `regex`, not a fallback.
 						$source = '';
 						if ( ! empty( $row->source ) ) {
 							$source = $row->source;
-						} elseif ( ! empty( $row->path ) ) {
+						} elseif ( ! empty( $row->path ) && ! $is_regex ) {
 							$source = $row->path;
 						}
 
 						if ( '' === $source ) {
 							continue;
+						}
+
+						// The source as SmartCrawl stored it, as earlier versions of this import wrote it.
+						$raw_source = $source;
+						$enabled    = true;
+						if ( ! $is_regex ) {
+							$source = seopress_smart_crawl_redirect_origin( $source );
+						} else {
+							$source = seopress_smart_crawl_redirect_pattern( $raw_source );
+
+							// Never matched in SmartCrawl: imported as written, disabled, for the admin to review.
+							if ( '' === $source ) {
+								$source  = $raw_source;
+								$enabled = false;
+							}
 						}
 
 						// Resolve destination: JSON-encoded object for internal targets, JSON string URL for external.
@@ -731,30 +890,62 @@ function seopress_smart_crawl_migration() {
 						}
 
 						// Skip if a redirection with the same source already exists (idempotent re-runs).
-						$existing = get_posts(
-							array(
-								'post_type'      => 'seopress_404',
-								'post_status'    => 'any',
-								'posts_per_page' => 1,
-								'title'          => $source,
-								'fields'         => 'ids',
-								'no_found_rows'  => true,
-							)
-						);
-						if ( ! empty( $existing ) ) {
+						$found = seopress_smart_crawl_find_redirection( $source );
+						if ( $found['redirection'] ) {
 							continue;
 						}
 
-						// SEOPress stores the matched URL pattern in `post_title`.
-						$post_id = wp_insert_post(
-							array(
-								'post_title'  => $source,
-								'post_name'   => sanitize_title( $source ),
-								'post_type'   => 'seopress_404',
-								'post_status' => 'publish',
-							),
-							true
-						);
+						// Earlier versions stored the source as written, with its leading
+						// slash, and lost the backslashes of a regex on the way in: the
+						// redirection never matched. Repair it instead of adding a second
+						// one next to it. A redirection already flagged as a regex was not
+						// written by those versions, and its pattern is left alone.
+						if ( $raw_source !== $source ) {
+							foreach ( array_unique( array( $raw_source, wp_unslash( $raw_source ) ) ) as $legacy_title ) {
+								$legacy = seopress_smart_crawl_find_redirection( $legacy_title )['redirection'];
+								if ( ! $legacy || 'yes' === get_post_meta( $legacy, '_seopress_redirections_enabled_regex', true ) ) {
+									continue;
+								}
+
+								// Before the title: PRO normalizes the title of a redirection
+								// on update unless it is flagged as a regex.
+								if ( $is_regex ) {
+									update_post_meta( $legacy, '_seopress_redirections_enabled_regex', 'yes' );
+								}
+								if ( '' === (string) get_post_meta( $legacy, '_seopress_redirections_logged_status', true ) ) {
+									update_post_meta( $legacy, '_seopress_redirections_logged_status', 'both' );
+								}
+
+								wp_update_post(
+									wp_slash(
+										array(
+											'ID'         => $legacy,
+											'post_title' => $source,
+										)
+									)
+								);
+								continue 2;
+							}
+						}
+
+						// A 404 logged for this origin becomes the redirection, the way
+						// adding a destination to it in the 404 list would.
+						$post_id = $found['log'];
+						if ( ! $post_id ) {
+							// SEOPress stores the matched URL pattern in `post_title`.
+							// Slashed: wp_insert_post() unslashes, and `\d` would become `d`.
+							$post_id = wp_insert_post(
+								wp_slash(
+									array(
+										'post_title'  => $source,
+										'post_name'   => sanitize_title( $source ),
+										'post_type'   => 'seopress_404',
+										'post_status' => 'publish',
+									)
+								),
+								true
+							);
+						}
 
 						if ( is_wp_error( $post_id ) || ! $post_id ) {
 							continue;
@@ -767,14 +958,14 @@ function seopress_smart_crawl_migration() {
 
 						update_post_meta( $post_id, '_seopress_redirections_value', esc_url_raw( $destination_url ) );
 						update_post_meta( $post_id, '_seopress_redirections_type', $status );
-						update_post_meta( $post_id, '_seopress_redirections_enabled', 'yes' );
+						update_post_meta( $post_id, '_seopress_redirections_enabled', $enabled ? 'yes' : '' );
+						// The defaults of the redirection editor and the PRO importers. The
+						// regex matcher only reads redirections with a `logged_status`.
+						update_post_meta( $post_id, '_seopress_redirections_logged_status', 'both' );
+						update_post_meta( $post_id, '_seopress_redirections_param', 'exact_match' );
 
-						// Regex flag from the `options` JSON, when present.
-						if ( ! empty( $row->options ) ) {
-							$opts = json_decode( $row->options, true );
-							if ( is_array( $opts ) && ! empty( $opts['regex'] ) ) {
-								update_post_meta( $post_id, '_seopress_redirections_enabled_regex', 'yes' );
-							}
+						if ( $is_regex ) {
+							update_post_meta( $post_id, '_seopress_redirections_enabled_regex', 'yes' );
 						}
 					}
 				}

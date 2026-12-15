@@ -71,7 +71,7 @@ class QueryCreateTable {
 				continue;
 			}
 
-			$indexes[] = "CREATE INDEX idx_{$column->getName()} ON {$wpdb->prefix}{$table->getName()} ({$column->getName()})";
+			$indexes[] = "KEY idx_{$column->getName()} ({$column->getName()})";
 		}
 
 		$primary_key = $this->getPrimaryKey( $columns );
@@ -79,6 +79,10 @@ class QueryCreateTable {
 		if ( ! empty( $primary_key ) ) {
 			$data[] = $primary_key;
 		}
+
+		// The indexes are declared inside CREATE TABLE: a separate CREATE INDEX
+		// commits any open transaction, even on a temporary table.
+		$data = array_merge( $data, $indexes );
 
 		$table_name = $wpdb->prefix . $table->getName();
 
@@ -95,14 +99,6 @@ class QueryCreateTable {
 
 		try {
 			maybe_create_table( $table_name, $sql );
-		} catch ( \Exception $e ) {
-			return false;
-		}
-
-		try {
-			foreach ( $indexes as $index ) {
-				$wpdb->query( $index ); // phpcs:ignore -- TODO: prepare and use placeholder.
-			}
 		} catch ( \Exception $e ) {
 			return false;
 		}
