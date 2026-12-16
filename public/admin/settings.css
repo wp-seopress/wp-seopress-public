@@ -1767,33 +1767,6 @@
 }
 
 /*
- * Outline-neutral button variant.
- * Used for snippet/placeholder insertion buttons (Robots, LLMs, .htaccess tabs)
- * where the accent-coloured `is-secondary` would compete with primary CTAs.
- */
-.seopress-btn-outline-neutral.components-button.is-secondary {
-	box-shadow: inset 0 0 0 1px #c3c4c7;
-	color: #1d2327;
-	background: #fff;
-	gap: 4px;
-}
-
-.seopress-btn-outline-neutral.components-button.is-secondary .dashicons {
-	margin: 0;
-}
-
-.seopress-btn-outline-neutral.components-button.is-secondary:hover:not(:disabled) {
-	box-shadow: inset 0 0 0 1px #8c8f94;
-	color: #1d2327;
-	background: #f6f7f7;
-}
-
-.seopress-btn-outline-neutral.components-button.is-secondary:active:not(:disabled) {
-	box-shadow: inset 0 0 0 1px #8c8f94;
-	background: #f0f0f1;
-}
-
-/*
  * Default <pre> behaviour inside settings tabs — wrap long lines so the
  * content stays inside the container (used by AI Logs / PageSpeed Logs).
  */

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-15T13:11:21+00:00\n"
+"POT-Creation-Date: 2026-12-16T13:21:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wp-seopress\n"
@@ -51,7 +51,7 @@ msgstr ""
 #: inc/functions/options-advanced-admin.php:1036
 #: src/Actions/Abilities/AbilitiesApi.php:94
 #: src/Actions/Admin/ModuleAdminHeader.php:141
-#: src/Actions/Admin/ModuleMetabox.php:85
+#: src/Actions/Admin/ModuleMetabox.php:104
 #: src/Services/I18nUniversalMetabox.php:466
 msgid "SEO"
 msgstr ""
@@ -170,7 +170,7 @@ msgstr ""
 #: inc/admin/admin-dyn-variables-helper.php:44
 #: inc/admin/metaboxes/admin-metaboxes-form.php:149
 #: src/Tags/PostTitle.php:25
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Post Title"
 msgstr ""
 
@@ -747,68 +747,76 @@ msgstr ""
 msgid "You cannot uncheck a parameter? This is normal, and it‘s most likely defined in the <a href=\"%s\" class=\"components-button is-link\">global settings of the plugin.</a>"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:288
-#: src/Helpers/Metas/RobotSettings.php:184
-msgid "Search engine indexing"
+#: inc/admin/metaboxes/admin-metaboxes-form.php:296
+#: inc/functions/options-advanced-admin.php:1073
+#: src/Services/I18nUniversalMetabox.php:622
+msgid "Do not display this page in search engine results / XML - HTML sitemaps <strong>(noindex)</strong>"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:289
+#: inc/admin/metaboxes/admin-metaboxes-form.php:297
+#: inc/admin/metaboxes/admin-metaboxes-form.php:308
 #: src/Services/I18nUniversalMetabox.php:626
 msgid "\"noindex\" robots meta tag"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:289
+#: inc/admin/metaboxes/admin-metaboxes-form.php:297
+#: inc/admin/metaboxes/admin-metaboxes-form.php:308
 #: src/Helpers/Metas/RobotSettings.php:185
 msgid "A page set to noindex is also removed from the XML and HTML sitemaps."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:304
+#: inc/admin/metaboxes/admin-metaboxes-form.php:307
+#: src/Helpers/Metas/RobotSettings.php:184
+msgid "Search engine indexing"
+msgstr ""
+
+#: inc/admin/metaboxes/admin-metaboxes-form.php:326
 #: inc/functions/options-advanced-admin.php:1081
 #: src/Services/I18nUniversalMetabox.php:635
 msgid "Do not follow links for this page <strong>(nofollow)</strong>"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:305
+#: inc/admin/metaboxes/admin-metaboxes-form.php:327
 #: src/Services/I18nUniversalMetabox.php:636
 msgid "\"nofollow\" robots meta tag"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:305
+#: inc/admin/metaboxes/admin-metaboxes-form.php:327
 msgid "By checking this option, you will add a meta robots tag with the value \"nofollow\". <br>Search engines will not follow links from this URL."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:314
+#: inc/admin/metaboxes/admin-metaboxes-form.php:336
 #: src/Services/I18nUniversalMetabox.php:654
 msgid "Do not index images for this page <strong>(noimageindex)</strong>"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:315
+#: inc/admin/metaboxes/admin-metaboxes-form.php:337
 #: src/Services/I18nUniversalMetabox.php:655
 msgid "\"noimageindex\" robots meta tag"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:315
+#: inc/admin/metaboxes/admin-metaboxes-form.php:337
 msgid "By checking this option, you will add a meta robots tag with the value \"noimageindex\". <br> Note that your images can always be indexed if they are linked from other pages."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:323
+#: inc/admin/metaboxes/admin-metaboxes-form.php:345
 #: src/Services/I18nUniversalMetabox.php:645
 msgid "Do not display a description in search results for this page <strong>(nosnippet)</strong>"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:324
+#: inc/admin/metaboxes/admin-metaboxes-form.php:346
 #: src/Services/I18nUniversalMetabox.php:649
 msgid "\"nosnippet\" robots meta tag"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:324
+#: inc/admin/metaboxes/admin-metaboxes-form.php:346
 #: src/Services/I18nUniversalMetabox.php:650
 msgid "By checking this option, you will add a meta robots tag with the value \"nosnippet\"."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:330
-#: inc/admin/metaboxes/admin-metaboxes-form.php:331
-#: inc/admin/metaboxes/admin-metaboxes-form.php:337
+#: inc/admin/metaboxes/admin-metaboxes-form.php:352
+#: inc/admin/metaboxes/admin-metaboxes-form.php:353
+#: inc/admin/metaboxes/admin-metaboxes-form.php:359
 #: inc/admin/migrate/MigrationTools.php:43
 #: src/Helpers/ContentAnalysis.php:596
 #: src/Helpers/Metas/RobotSettings.php:219
@@ -821,17 +829,17 @@ msgstr ""
 msgid "Canonical URL"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:331
+#: inc/admin/metaboxes/admin-metaboxes-form.php:353
 msgid "A canonical URL is the URL of the page that Google thinks is most representative from a set of duplicate pages on your site. <br>For example, if you have URLs for the same page (for example: example.com?dress=1234 and example.com/dresses/1234), Google chooses one as canonical. <br>Note that the pages do not need to be absolutely identical; minor changes in sorting or filtering of list pages do not make the page unique (for example, sorting by price or filtering by item color). The canonical can be in a different domain than a duplicate."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:336
+#: inc/admin/metaboxes/admin-metaboxes-form.php:358
 #: src/Helpers/Metas/RobotSettings.php:217
 #: src/Helpers/Metas/TermRobotSettings.php:73
 msgid "Default value: "
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:348
+#: inc/admin/metaboxes/admin-metaboxes-form.php:370
 #: src/Helpers/ContentAnalysis.php:606
 #: src/Services/I18nUniversalMetabox.php:290
 #: src/Services/I18nUniversalMetabox.php:1007
@@ -839,336 +847,336 @@ msgid "Last modified date"
 msgstr ""
 
 #. translators: %s current post modified date
-#: inc/admin/metaboxes/admin-metaboxes-form.php:356
+#: inc/admin/metaboxes/admin-metaboxes-form.php:378
 msgid "Current modified date: %s"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:366
+#: inc/admin/metaboxes/admin-metaboxes-form.php:388
 msgid "Freeze the last modified date <strong>(recommended for minor updates)</strong>"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:367
+#: inc/admin/metaboxes/admin-metaboxes-form.php:389
 #: src/Services/I18nUniversalMetabox.php:1009
 msgid "Freeze last modified date"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:367
+#: inc/admin/metaboxes/admin-metaboxes-form.php:389
 msgid "Enable this option to prevent the last modified date from being updated when you save this post. <br>This is recommended for minor updates like fixing typos, formatting changes, or copyright updates that don't constitute significant content changes. <br>Google recommends only updating the lastmod date for significant content updates."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:373
+#: inc/admin/metaboxes/admin-metaboxes-form.php:395
 #: src/Helpers/Metas/RobotSettings.php:253
 msgid "Set a custom last modified date"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:380
+#: inc/admin/metaboxes/admin-metaboxes-form.php:402
 #: src/Helpers/Metas/RobotSettings.php:254
 msgid "Override the last modified date with a custom value. Leave empty to use the current post modified date."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:402
+#: inc/admin/metaboxes/admin-metaboxes-form.php:424
 msgid "LinkedIn, Instagram, WhatsApp and Pinterest use the same social metadata as Facebook. X does the same if no X Cards tags are defined below."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:405
+#: inc/admin/metaboxes/admin-metaboxes-form.php:427
 #: src/Services/I18nUniversalMetabox.php:928
 msgid "Ask Facebook to update its cache"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:414
-#: inc/admin/metaboxes/admin-metaboxes-form.php:415
-#: inc/admin/metaboxes/admin-metaboxes-form.php:424
+#: inc/admin/metaboxes/admin-metaboxes-form.php:436
+#: inc/admin/metaboxes/admin-metaboxes-form.php:437
+#: inc/admin/metaboxes/admin-metaboxes-form.php:446
 #: src/Helpers/Metas/SocialSettings.php:27
 msgid "Facebook Title"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:415
+#: inc/admin/metaboxes/admin-metaboxes-form.php:437
 msgid "The Facebook title for sharing. If empty, the meta title will be used."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:423
+#: inc/admin/metaboxes/admin-metaboxes-form.php:445
 #: src/Helpers/Metas/SocialSettings.php:24
 msgid "Enter your Facebook title"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:431
-#: inc/admin/metaboxes/admin-metaboxes-form.php:432
-#: inc/admin/metaboxes/admin-metaboxes-form.php:441
+#: inc/admin/metaboxes/admin-metaboxes-form.php:453
+#: inc/admin/metaboxes/admin-metaboxes-form.php:454
+#: inc/admin/metaboxes/admin-metaboxes-form.php:463
 #: src/Helpers/Metas/SocialSettings.php:36
 msgid "Facebook description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:432
+#: inc/admin/metaboxes/admin-metaboxes-form.php:454
 msgid "The Facebook description for sharing. If empty, the meta description will be used."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:440
+#: inc/admin/metaboxes/admin-metaboxes-form.php:462
 #: src/Helpers/Metas/SocialSettings.php:33
 msgid "Enter your Facebook description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:445
-#: inc/admin/metaboxes/admin-metaboxes-form.php:450
+#: inc/admin/metaboxes/admin-metaboxes-form.php:467
+#: inc/admin/metaboxes/admin-metaboxes-form.php:472
 msgid "Facebook Thumbnail"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:449
-#: inc/admin/metaboxes/admin-metaboxes-form.php:584
+#: inc/admin/metaboxes/admin-metaboxes-form.php:471
+#: inc/admin/metaboxes/admin-metaboxes-form.php:606
 #: src/Helpers/Metas/SocialSettings.php:42
 #: src/Helpers/Metas/SocialSettings.php:92
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Select your default thumbnail"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:454
+#: inc/admin/metaboxes/admin-metaboxes-form.php:476
 #: src/Helpers/Metas/SocialSettings.php:47
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Minimum size: 200x200px, ideal ratio 1.91:1, 8Mb max. (e.g. 1640x856px or 3280x1712px for retina screens)"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:464
-#: inc/admin/metaboxes/admin-metaboxes-form.php:599
+#: inc/admin/metaboxes/admin-metaboxes-form.php:486
+#: inc/admin/metaboxes/admin-metaboxes-form.php:621
 #: public/admin/settings.js:1
 msgid "Upload an Image"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:470
+#: inc/admin/metaboxes/admin-metaboxes-form.php:492
 #: src/Services/I18nUniversalMetabox.php:939
 msgid "Facebook Preview"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:474
+#: inc/admin/metaboxes/admin-metaboxes-form.php:496
 #: src/Services/I18nUniversalMetabox.php:940
 msgid "This is what your post will look like in Facebook. You have to publish your post to get the Facebook Preview."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:478
+#: inc/admin/metaboxes/admin-metaboxes-form.php:500
 msgid "The Social Networks feature is disabled. Still seing informations from the FB Preview? You probably have social tags added by your theme or a plugin."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:483
+#: inc/admin/metaboxes/admin-metaboxes-form.php:505
 #: src/Services/I18nUniversalMetabox.php:952
 msgid "File type not supported by Facebook. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:487
+#: inc/admin/metaboxes/admin-metaboxes-form.php:509
 msgid "Minimum size for Facebook is <strong>200x200px</strong>. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:491
-#: inc/admin/metaboxes/admin-metaboxes-form.php:623
+#: inc/admin/metaboxes/admin-metaboxes-form.php:513
+#: inc/admin/metaboxes/admin-metaboxes-form.php:645
 #: src/Services/I18nUniversalMetabox.php:956
 #: src/Services/I18nUniversalMetabox.php:981
 msgid "File error. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:495
-#: inc/admin/metaboxes/admin-metaboxes-form.php:627
+#: inc/admin/metaboxes/admin-metaboxes-form.php:517
+#: inc/admin/metaboxes/admin-metaboxes-form.php:649
 msgid "Your image ratio is: "
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:496
+#: inc/admin/metaboxes/admin-metaboxes-form.php:518
 #: src/Services/I18nUniversalMetabox.php:945
 msgid "The closer to 1.91 the better."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:500
-#: inc/admin/metaboxes/admin-metaboxes-form.php:632
+#: inc/admin/metaboxes/admin-metaboxes-form.php:522
+#: inc/admin/metaboxes/admin-metaboxes-form.php:654
 msgid "File URL is not valid."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:504
+#: inc/admin/metaboxes/admin-metaboxes-form.php:526
 #: src/Services/I18nUniversalMetabox.php:946
 msgid "Your filesize is: "
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:505
+#: inc/admin/metaboxes/admin-metaboxes-form.php:527
 #: src/Services/I18nUniversalMetabox.php:947
 msgid "This is superior to 300KB. WhatsApp will not use your image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:518
+#: inc/admin/metaboxes/admin-metaboxes-form.php:540
 msgid "By "
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:551
-#: inc/admin/metaboxes/admin-metaboxes-form.php:552
-#: inc/admin/metaboxes/admin-metaboxes-form.php:561
+#: inc/admin/metaboxes/admin-metaboxes-form.php:573
+#: inc/admin/metaboxes/admin-metaboxes-form.php:574
+#: inc/admin/metaboxes/admin-metaboxes-form.php:583
 #: src/Helpers/Metas/SocialSettings.php:77
 #: src/Services/ContentAnalysis/GetContent.php:976
 #: src/Services/I18nUniversalMetabox.php:94
 msgid "X Title"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:552
+#: inc/admin/metaboxes/admin-metaboxes-form.php:574
 msgid "The X (Twitter) title for sharing. If empty, the meta title will be used."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:560
+#: inc/admin/metaboxes/admin-metaboxes-form.php:582
 #: src/Helpers/Metas/SocialSettings.php:74
 msgid "Enter your X title"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:568
-#: inc/admin/metaboxes/admin-metaboxes-form.php:569
+#: inc/admin/metaboxes/admin-metaboxes-form.php:590
+#: inc/admin/metaboxes/admin-metaboxes-form.php:591
 #: src/Helpers/Metas/SocialSettings.php:86
 #: src/Services/ContentAnalysis/GetContent.php:1030
 #: src/Services/I18nUniversalMetabox.php:95
 msgid "X Description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:569
+#: inc/admin/metaboxes/admin-metaboxes-form.php:591
 msgid "The X (Twitter) description for sharing. If empty, the meta description will be used."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:577
+#: inc/admin/metaboxes/admin-metaboxes-form.php:599
 #: src/Helpers/Metas/SocialSettings.php:83
 msgid "Enter your X description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:578
+#: inc/admin/metaboxes/admin-metaboxes-form.php:600
 msgid "X description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:581
-#: inc/admin/metaboxes/admin-metaboxes-form.php:598
+#: inc/admin/metaboxes/admin-metaboxes-form.php:603
+#: inc/admin/metaboxes/admin-metaboxes-form.php:620
 #: src/Helpers/Metas/SocialSettings.php:95
 msgid "X Thumbnail"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:588
+#: inc/admin/metaboxes/admin-metaboxes-form.php:610
 #: src/Helpers/Metas/SocialSettings.php:97
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Minimum size: 144x144px (300x157px with large card enabled), ideal ratio 1:1 (2:1 with large card), 5Mb max."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:604
+#: inc/admin/metaboxes/admin-metaboxes-form.php:626
 #: src/Services/I18nUniversalMetabox.php:963
 msgid "X Preview"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:607
+#: inc/admin/metaboxes/admin-metaboxes-form.php:629
 #: src/Services/I18nUniversalMetabox.php:964
 msgid "This is what your post will look like in X. You have to publish your post to get the X Preview."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:610
+#: inc/admin/metaboxes/admin-metaboxes-form.php:632
 msgid "The Social Networks feature is disabled. Still seing informations from the X Preview? You probably have social tags added by your theme or a plugin."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:615
+#: inc/admin/metaboxes/admin-metaboxes-form.php:637
 #: src/Services/I18nUniversalMetabox.php:977
 msgid "File type not supported by X. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:619
+#: inc/admin/metaboxes/admin-metaboxes-form.php:641
 msgid "Minimum size for X is <strong>144x144px</strong>. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:628
+#: inc/admin/metaboxes/admin-metaboxes-form.php:650
 #: src/Services/I18nUniversalMetabox.php:969
 msgid "The closer to 1 the better (with large card, 2 is better)."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:683
+#: inc/admin/metaboxes/admin-metaboxes-form.php:705
 #: inc/functions/options-advanced-admin.php:1089
 msgid "Enable redirection?"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:692
+#: inc/admin/metaboxes/admin-metaboxes-form.php:714
 msgid "Regex?"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:696
+#: inc/admin/metaboxes/admin-metaboxes-form.php:718
 msgid "Learn how to use regular expressions"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:701
+#: inc/admin/metaboxes/admin-metaboxes-form.php:723
 #: src/Helpers/Metas/RedirectionSettings.php:57
 msgid "Select a login status:"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:705
+#: inc/admin/metaboxes/admin-metaboxes-form.php:727
 #: src/Helpers/Metas/RedirectionSettings.php:61
 #: public/admin/settings/684.f0c129ca31f6bc7d121c.js:1
 msgid "All"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:708
+#: inc/admin/metaboxes/admin-metaboxes-form.php:730
 #: src/Helpers/Metas/RedirectionSettings.php:65
 msgid "Only Logged In"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:711
+#: inc/admin/metaboxes/admin-metaboxes-form.php:733
 #: src/Helpers/Metas/RedirectionSettings.php:69
 msgid "Only Not Logged In"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:717
+#: inc/admin/metaboxes/admin-metaboxes-form.php:739
 #: src/Helpers/Metas/RedirectionSettings.php:80
 msgid "Select a redirection type:"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:721
+#: inc/admin/metaboxes/admin-metaboxes-form.php:743
 #: src/Helpers/Metas/RedirectionSettings.php:84
 msgid "301 Moved Permanently"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:724
+#: inc/admin/metaboxes/admin-metaboxes-form.php:746
 #: src/Helpers/Metas/RedirectionSettings.php:88
 msgid "302 Found / Moved Temporarily"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:727
+#: inc/admin/metaboxes/admin-metaboxes-form.php:749
 #: src/Helpers/Metas/RedirectionSettings.php:92
 msgid "307 Moved Temporarily"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:731
+#: inc/admin/metaboxes/admin-metaboxes-form.php:753
 msgid "410 Gone"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:734
+#: inc/admin/metaboxes/admin-metaboxes-form.php:756
 msgid "451 Unavailable For Legal Reasons"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:740
-#: inc/admin/metaboxes/admin-metaboxes-form.php:744
+#: inc/admin/metaboxes/admin-metaboxes-form.php:762
+#: inc/admin/metaboxes/admin-metaboxes-form.php:766
 #: src/Helpers/Metas/RedirectionSettings.php:101
 msgid "URL redirection"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:743
+#: inc/admin/metaboxes/admin-metaboxes-form.php:765
 #: src/Helpers/Metas/RedirectionSettings.php:100
 msgid "Enter your new URL in absolute (e.g. https://www.example.com/)"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:748
+#: inc/admin/metaboxes/admin-metaboxes-form.php:770
 msgid "Enter some keywords to auto-complete this field against your content."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:786
+#: inc/admin/metaboxes/admin-metaboxes-form.php:808
 msgid "Query parameters"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:789
+#: inc/admin/metaboxes/admin-metaboxes-form.php:811
 msgid "Exactly match all parameters"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:792
+#: inc/admin/metaboxes/admin-metaboxes-form.php:814
 msgid "Exclude all parameters"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:795
+#: inc/admin/metaboxes/admin-metaboxes-form.php:817
 msgid "Exclude all parameters and pass them to the redirection"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:828
+#: inc/admin/metaboxes/admin-metaboxes-form.php:850
 #: public/admin/settings/tab-redirection.5a1c3f7bbe5405769d7d.js:2
 msgid "Test your URL"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:839
+#: inc/admin/metaboxes/admin-metaboxes-form.php:861
 msgid "Need help with your redirections? Read our guide"
 msgstr ""
 
@@ -1355,7 +1363,7 @@ msgstr ""
 #: src/Services/Admin/Notifications/Notifications.php:539
 #: src/Services/ContentAnalysis/GetContent.php:230
 #: public/admin/settings.js:1
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Learn more"
 msgstr ""
 
@@ -1635,11 +1643,6 @@ msgstr ""
 #: src/Actions/Admin/ManageColumn.php:181
 #: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
 msgid "Canonical"
-msgstr ""
-
-#: inc/functions/options-advanced-admin.php:1073
-#: src/Services/I18nUniversalMetabox.php:622
-msgid "Do not display this page in search engine results / XML - HTML sitemaps <strong>(noindex)</strong>"
 msgstr ""
 
 #: inc/functions/options-advanced-admin.php:1096
@@ -3651,7 +3654,7 @@ msgstr ""
 msgid "Manage your SEO from your AI assistant: Claude, ChatGPT, Cursor or any MCP client."
 msgstr ""
 
-#: src/Actions/Admin/ModuleMetabox.php:560
+#: src/Actions/Admin/ModuleMetabox.php:579
 msgid "The SEO editor is a sidebar of the block editor now, whose toolbar button shows no text."
 msgstr ""
 
@@ -4067,22 +4070,22 @@ msgid "XML Sitemap › HTML Sitemap"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:124
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Enable XML Sitemap"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:125
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Enable XML Image Sitemap"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:127
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Enable Author Sitemap"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:128
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Enable HTML Sitemap"
 msgstr ""
 
@@ -5996,7 +5999,7 @@ msgid "Content analysis was blocked. A CDN, firewall or security plugin is preve
 msgstr ""
 
 #. translators: %s: post type archive label
-#: src/Services/HTMLSitemap/HTMLSitemapService.php:267
+#: src/Services/HTMLSitemap/HTMLSitemapService.php:287
 msgid "View all %s"
 msgstr ""
 
@@ -8414,12 +8417,12 @@ msgid "Click to hide any SEO metaboxes / columns / bulk actions for this post ty
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Why are some post types missing?"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Only post types registered with the <code>public => true</code> and <code>show_ui => true</code> arguments are listed above."
 msgstr ""
 
@@ -8532,12 +8535,12 @@ msgid "Disable the SEO metabox for this taxonomy."
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Why are some taxonomies missing?"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Only taxonomies registered with the <code>public => true</code> and <code>show_ui => true</code> arguments are listed above."
 msgstr ""
 
@@ -8642,7 +8645,7 @@ msgid "Home"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 #: public/admin/wizard/index.js:1
 msgid "Post Types"
 msgstr ""
@@ -8653,7 +8656,7 @@ msgid "Archives"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 #: public/admin/settings/684.f0c129ca31f6bc7d121c.js:1
 #: public/admin/wizard/index.js:1
 msgid "Taxonomies"
@@ -9488,7 +9491,7 @@ msgid "Copied"
 msgstr ""
 
 #: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Copy"
 msgstr ""
 
@@ -9723,7 +9726,7 @@ msgid "Permalinks are set to Plain on this site, so this is the query string for
 msgstr ""
 
 #: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Troubleshooting"
 msgstr ""
 
@@ -9811,317 +9814,317 @@ msgstr ""
 msgid "MCP"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Fixing…"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Flush permalinks"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Fix it"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "The test could not be completed. Please try again."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Done. Re-testing…"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "The fix could not be applied."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Sitemap health check"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Run a quick diagnostic to catch the most common sitemap problems before search engines do."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Testing…"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Test my sitemap"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Your XML sitemap looks healthy."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Your XML sitemap works, but some points need attention."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "We found issues with your XML sitemap."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "errors"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "warnings"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "passed"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Tested %1$s · %2$d ms"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Create XML and HTML sitemaps to help search engines crawl your content efficiently. Submit the URL below to Google Search Console, Bing Webmaster Tools and others."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Copied!"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "View"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Guide to enable XML Sitemaps"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Enable Image Sitemap"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
-msgid "Includes standard images, image galleries, featured images and WooCommerce product images. Visible only from the source code."
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+msgid "Includes standard images, image galleries, featured images and WooCommerce product images. They are listed under their page in the sitemap."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Image sitemap guide"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Author archive must also be enabled in Titles & Metas → Archives."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Guide to enable a HTML Sitemap"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Your server uses NGINX. If XML Sitemaps don't work properly, you need to add this rule to your configuration."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "NGINX rewrite rules"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Contact your webhost for help and send them these rules."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "About XML sitemaps"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "A sitemap is a file listing the <strong>pages, images, videos and the relationships between them</strong>. Search engines like Google read it to crawl your site more efficiently."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "The XML sitemap is an <strong>exploration aid</strong>. Not having one will <strong>not prevent engines from indexing your content</strong> — use meta robots for that."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "<strong>Noindex content</strong> and pages with a custom canonical URL are excluded from the sitemap."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "If you disable this feature globally (using the toggle at the top of the page), the <strong>native WordPress XML sitemap</strong> takes over."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Blank sitemap?"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "404 error?"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "HTML error? Exclude XML and XSL from caching plugins."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Add your XML sitemaps to Google Search Console (video)"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Choose which post types appear in your XML and HTML sitemaps."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Show in sitemap"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Including the <strong>attachment</strong> post type is rarely useful and can flood your sitemap with media URLs."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Choose which taxonomies appear in your XML and HTML sitemaps. Empty terms (with no associated posts) are excluded automatically to prevent 404 errors."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Create an HTML Sitemap for your visitors and boost your SEO."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Limited to 1,000 posts per post type. You can change the order and sorting criteria below."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Guide to enable a HTML Sitemap - new window"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "How to use the HTML Sitemap?"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Block Editor"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Add the HTML sitemap block using the <strong>Block Editor</strong>."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Shortcode"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "You can also use this shortcode in your content (post, page, post type...):"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "To include specific custom post types, use the CPT attribute:"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "To display only categories and/or product categories, use the terms_only attribute:"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "For advanced usage, you can also use the filters listed in the documentation."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Other"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Dynamically display the sitemap by entering an ID to the first field below."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Post / page IDs to display the sitemap"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Search by title or enter an ID…"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Enter a post, page or custom post type ID(s) to display the sitemap."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Exclude posts / pages"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Exclude some Posts, Pages, Custom Post Types or Terms IDs."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Sort order"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "DESC (descending order from highest to lowest values (3, 2, 1; c, b, a))"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "ASC (ascending order from lowest to highest values (1, 2, 3; a, b, c))"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Order by"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Default (date)"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Modified date"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Post ID"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Menu order"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Disable publication date display"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Disable date after each post, page, post type?"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Disable hierarchy"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Do not display posts and products by categories / product categories?"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Disable post type archive links"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Do not display post type archive links"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "Only post types registered with the <code>is_archive</code> argument set to <code>true</code> will be displayed."
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 #: public/admin/settings/684.f0c129ca31f6bc7d121c.js:1
 #: public/admin/wizard/index.js:1
 msgid "General"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "HTML Sitemap"
 msgstr ""
 
-#: public/admin/settings/385.502d6bf59f10ad4d8811.js:1
+#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
 msgid "XML / HTML Sitemap"
 msgstr ""
 

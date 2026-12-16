@@ -223,7 +223,9 @@ function seopress_display_seo_term_metaboxe() {
 			}
 		}
 		if ( in_array( 'advanced-tab', $seo_tabs, true ) ) {
-			if ( isset( $_POST['seopress_robots_index'] ) ) {
+			// Only "yes" sets noindex. In 10.5 the field was a select that
+			// always posted a value, including "" and "index".
+			if ( isset( $_POST['seopress_robots_index'] ) && 'yes' === sanitize_text_field( wp_unslash( $_POST['seopress_robots_index'] ) ) ) {
 				update_term_meta( $term_id, '_seopress_robots_index', 'yes' );
 			} else {
 				delete_term_meta( $term_id, '_seopress_robots_index', '' );

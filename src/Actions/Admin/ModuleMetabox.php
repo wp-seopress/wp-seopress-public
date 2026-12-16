@@ -15,6 +15,17 @@ use SEOPress\Core\Hooks\ExecuteHooks;
 class ModuleMetabox implements ExecuteHooks {
 
 	/**
+	 * Whether we are currently handling the Mosaic builder's editor
+	 * enqueue hook. Gates reading Mosaic's `context` query arg, which is
+	 * only meaningful on that screen.
+	 *
+	 * @since 10.5.1
+	 *
+	 * @var bool
+	 */
+	protected $is_mosaic_editor = false;
+
+	/**
 	 * The ModuleMetabox hooks.
 	 *
 	 * @since 5.0.0
@@ -30,6 +41,14 @@ class ModuleMetabox implements ExecuteHooks {
 		// Priority 110 so the beacon survives builders that wipe the
 		// script queue mid-flight (Avada Live Builder clears it at 100).
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueueFrontend' ), 110 );
+
+		// Mosaic builder. Its editor prints its own complete document and
+		// exits before admin-header.php, so none of the admin_* asset hooks
+		// ever fire there and the beacon was simply never enqueued. Mosaic
+		// publishes `mosaic_editor_enqueue_scripts` as the equivalent, and
+		// fires it after it has emptied the script and style queues, so an
+		// asset enqueued here survives.
+		add_action( 'mosaic_editor_enqueue_scripts', array( $this, 'enqueueMosaic' ) );
 	}
 
 	/**
@@ -611,6 +630,13 @@ class ModuleMetabox implements ExecuteHooks {
 				}
 			}
 
+			// Mosaic builder. Its editor screen is not a post screen, so the
+			// branch above never matches; the post being edited is named by
+			// the `context` query arg instead.
+			if ( ! $post_id ) {
+				$post_id = $this->getMosaicContextPostId();
+			}
+
 			// Fall back to the global $post when the request did not give us
 			// a usable ID (new posts, other admin screens, etc.).
 			if ( ! $post_id && isset( $post ) && $post instanceof \WP_Post ) {
@@ -688,6 +714,19 @@ class ModuleMetabox implements ExecuteHooks {
 				// role) from frontend contexts where the beacon is still the
 				// only entry point into the overlay.
 				'IS_ADMIN'                  => is_admin(),
+				// Whether the floating beacon is this screen's way into the
+				// SEO editor. Gutenberg has its toolbar button and Classic
+				// Editor its metabox button, so a beacon there would be a
+				// second, redundant entry point. A builder that prints its
+				// own admin screen (Mosaic) has neither, and the beacon is
+				// the only way in.
+				'SHOW_BEACON'               => ! is_admin() || $this->is_mosaic_editor,
+				// POST_ID is the post named in the URL when the page loaded.
+				// Mosaic can refuse that content and draw sample content
+				// instead, and its "Load content" menu swaps the content
+				// without a reload. The client compares what Mosaic draws
+				// with POST_ID and keeps the editor closed when they differ.
+				'MOSAIC_EDITOR'             => $this->is_mosaic_editor,
 				'SELECTOR_GUTENBERG'        => apply_filters( 'seopress_module_metabox_selector_gutenberg', '.edit-post-header .edit-post-header-toolbar__left' ),
 				'TOGGLE_MOBILE_PREVIEW'     => apply_filters( 'seopress_toggle_mobile_preview', 1 ),
 				'GOOGLE_SUGGEST'            => array(
@@ -832,6 +871,111 @@ class ModuleMetabox implements ExecuteHooks {
 	 */
 	public function enqueueElementor() {
 		$this->enqueueModule();
+	}
+
+	/**
+	 * Enqueue the universal metabox on the Mosaic builder editor screen.
+	 *
+	 * Mosaic renders its editor as a standalone document (its own <head>,
+	 * its own footer, then exit) instead of going through
+	 * admin-header.php, so `admin_enqueue_scripts` and the admin_*
+	 * printing hooks never fire and `enqueue()` is never called there. It
+	 * publishes `mosaic_editor_enqueue_scripts` for exactly this, and
+	 * wires `print_head_scripts` / `_wp_footer_scripts` onto its own
+	 * printing hooks, so a normally enqueued script is printed as usual.
+	 *
+	 * Only enqueued when the screen is editing one specific post. Mosaic
+	 * edits a template, and the post is the content loaded into it: for a
+	 * template with no post behind it (an archive, the 404 template, or
+	 * the template list) there is nothing to write SEO metadata to, and
+	 * the beacon would offer an editor pointing at the wrong thing.
+	 *
+	 * Nor for a post type whose SEO metabox is turned off under Titles &
+	 * Metas: the block editor and Classic Editor give that post type no
+	 * SEO editor either.
+	 *
+	 * @since 10.5.1
+	 *
+	 * @return void
+	 */
+	public function enqueueMosaic() {
+		$this->is_mosaic_editor = true;
+
+		$post_id = $this->getMosaicContextPostId();
+
+		if ( ! $post_id || '1' === seopress_get_service( 'TitleOption' )->getSingleCptEnable( get_post_type( $post_id ) ) ) {
+			$this->is_mosaic_editor = false;
+
+			return;
+		}
+
+		$this->enqueueModule();
+	}
+
+	/**
+	 * Resolve the post the Mosaic builder editor is loaded with.
+	 *
+	 * Mosaic names it in a `context` query arg holding one of its resource
+	 * queries: `post/123`, `term/5` or `author/7`. Only a post carries the
+	 * per-post SEO metadata the universal metabox edits, so the other two
+	 * resolve to nothing.
+	 *
+	 * Read only while handling Mosaic's own editor hook, never from the
+	 * query arg alone: `context` is a common enough parameter name that
+	 * trusting it anywhere would let an unrelated screen mount the beacon
+	 * on a post it is not editing.
+	 *
+	 * @since 10.5.1
+	 *
+	 * @return int Post ID, or 0 when the screen is not editing one post.
+	 */
+	protected function getMosaicContextPostId() { // phpcs:ignore -- camelCase is the convention for this class.
+		if ( empty( $this->is_mosaic_editor ) ) {
+			return 0;
+		}
+
+		// Mosaic fires the same hook for its component editor, which takes
+		// the same `context` arg. A component is a reusable fragment and,
+		// in Mosaic's own words, claims no content of its own: the post is
+		// only there to draw it with. Only the template editor is reached
+		// by the "Edit in Mosaic" row action on a page.
+		if ( ! isset( $_GET['page'] ) || 'mosaic_templates' !== $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return 0;
+		}
+
+		if ( ! isset( $_GET['context'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			return 0;
+		}
+
+		$context = sanitize_text_field( wp_unslash( $_GET['context'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		// Same split as Mosaic's own ResourceQuery::create(): the type,
+		// then everything after the first slash as the identifier.
+		$parts = explode( '/', $context, 2 );
+
+		if ( 2 !== count( $parts ) || 'post' !== $parts[0] ) {
+			return 0;
+		}
+
+		// A post's identifier is its ID and nothing else. absint() would
+		// read `-5` as 5 and `12/x` as 12, both of which name a post this
+		// screen is not editing.
+		if ( ! ctype_digit( $parts[1] ) ) {
+			return 0;
+		}
+
+		$post_id = (int) $parts[1];
+
+		// Mosaic lets a template be opened with any resource it renders,
+		// and that is a read. Writing SEO metadata is not, so the beacon
+		// only appears for someone who may edit this particular post. This
+		// also covers an ID that no longer names a post: `edit_post` on one
+		// maps to `do_not_allow`.
+		if ( ! $post_id || ! current_user_can( 'edit_post', $post_id ) ) {
+			return 0;
+		}
+
+		return $post_id;
 	}
 
 	/**

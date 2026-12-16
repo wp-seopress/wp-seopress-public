@@ -148,7 +148,8 @@ class HTMLSitemapService {
 				$heading = strlen( $html );
 				$archive = '';
 				if ( $obj ) {
-					$cpt_name = apply_filters( 'seopress_sitemaps_html_cpt_name', $obj->labels->name, $obj->name );
+					// Filtered before the hook: callbacks may return any markup, an inline SVG for instance.
+					$cpt_name = apply_filters( 'seopress_sitemaps_html_cpt_name', wp_kses_post( $obj->labels->name ), $obj->name );
 					$html    .= '<h2 class="sp-cpt-name">' . $cpt_name . '</h2>';
 
 					// Add archive link if post type has archives enabled.
@@ -196,7 +197,26 @@ class HTMLSitemapService {
 			$html .= '</div>';
 		}
 
-		return $html;
+		return $this->neutralizeShortcodes( $html );
+	}
+
+	/**
+	 * Encode the square brackets so no listed title or name runs as a shortcode.
+	 *
+	 * The sitemap is printed inside the_content, from its own filter or from the
+	 * block, before WordPress runs do_shortcode() on the result. Titles may come
+	 * from users who cannot publish shortcodes, such as forum participants.
+	 *
+	 * The leading zero matters: unescape_invalid_shortcodes() turns &#91; back
+	 * into a bracket at the end of do_shortcode(), but leaves &#091; alone. A
+	 * title already holding &#91; gets the same treatment.
+	 *
+	 * @param string $html The sitemap markup.
+	 *
+	 * @return string
+	 */
+	private function neutralizeShortcodes( $html ) { // phpcs:ignore -- Same naming as the other methods of this class.
+		return str_replace( array( '[', ']', '&#91;', '&#93;' ), array( '&#091;', '&#093;', '&#091;', '&#093;' ), $html );
 	}
 
 	/**
@@ -387,7 +407,7 @@ class HTMLSitemapService {
 		foreach ( $cats as $cat ) {
 			if ( ! is_wp_error( $cat ) && is_object( $cat ) ) {
 				$html .= '<div class="sp-wrap-cat">';
-				$html .= '<h3 class="sp-cat-name"><a href="' . get_term_link( $cat->term_id ) . '">' . $cat->name . '</a></h3>';
+				$html .= '<h3 class="sp-cat-name"><a href="' . esc_url( get_term_link( $cat->term_id ) ) . '">' . esc_html( $cat->name ) . '</a></h3>';
 
 				if ( 'post' === $cpt_key ) {
 					unset( $args['cat'] );

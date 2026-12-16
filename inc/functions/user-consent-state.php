@@ -752,7 +752,7 @@ function seopress_user_consent_clarity_js() {
  * cookies: with "Disable cookies" on, Matomo never sets any, and giving it
  * cookie consent would turn them back on.
  *
- * @since 10.4.1
+ * @since 10.5.0
  *
  * @return bool
  */
@@ -772,7 +772,7 @@ function seopress_user_consent_matomo_requires_cookie_consent() {
  * Matomo belongs to the Analytics category. Until it is granted, Matomo
  * measures without cookies, as Google's tag does under a denied Consent Mode.
  *
- * @since 10.4.1
+ * @since 10.5.0
  *
  * @param string[] $granted The granted categories.
  *
@@ -791,7 +791,7 @@ function seopress_user_consent_matomo_for( array $granted ) {
 /**
  * The Matomo cookie consent calls, resolved by the browser.
  *
- * @since 10.4.1
+ * @since 10.5.0
  *
  * @return string
  */

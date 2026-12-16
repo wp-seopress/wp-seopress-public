@@ -282,6 +282,25 @@ if ( 'term.php' === $pagenow || 'edit-tags.php' === $pagenow ) { ?>
 								echo wp_kses_post( sprintf( __( 'You cannot uncheck a parameter? This is normal, and it‘s most likely defined in the <a href="%s" class="components-button is-link">global settings of the plugin.</a>', 'wp-seopress' ), esc_url( $url ) ) );
 							?>
 						</p>
+							<?php
+							// A term is noindex or follows its taxonomy: there is no
+							// "index" override for terms, and no post to read options from.
+							if ( 'term.php' === $pagenow || 'edit-tags.php' === $pagenow ) {
+								?>
+						<p>
+							<label for="seopress_robots_index_meta">
+								<input type="checkbox" name="seopress_robots_index" id="seopress_robots_index_meta"
+									value="yes" <?php echo checked( $seopress_robots_index, 'yes', false ); ?>
+								<?php echo esc_attr( $disabled['robots_index'] ); ?>/>
+								<?php
+									echo wp_kses_post( __( 'Do not display this page in search engine results / XML - HTML sitemaps <strong>(noindex)</strong>', 'wp-seopress' ) );
+									echo seopress_tooltip( esc_html__( '"noindex" robots meta tag', 'wp-seopress' ), esc_html__( 'A page set to noindex is also removed from the XML and HTML sitemaps.', 'wp-seopress' ), esc_html( '<meta name="robots" content="noindex" />' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Callers pass strings already escaped with esc_html__() / wp_kses_post().
+								?>
+							</label>
+						</p>
+								<?php
+							} else {
+								?>
 						<p>
 							<label for="seopress_robots_index_meta">
 								<?php
@@ -295,6 +314,9 @@ if ( 'term.php' === $pagenow || 'edit-tags.php' === $pagenow ) { ?>
 								<?php } ?>
 							</select>
 						</p>
+								<?php
+							}
+							?>
 						<p>
 							<label for="seopress_robots_follow_meta">
 								<input type="checkbox" name="seopress_robots_follow" id="seopress_robots_follow_meta"

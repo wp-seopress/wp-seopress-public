@@ -1,5 +1,20 @@
 *** SEOPress Changelog ***
 
+2026-12-16 - version 10.5.1
+NEW Mosaic Builder: the SEO settings open from a button inside the Mosaic template editor
+NEW Search Console: "Inspect URL with Google" bulk action in the post lists, run in the background (PRO)
+NEW Search Console: optional automatic inspection of new posts 3, 7 or 14 days after they are published, and an icon and a color for each status in the "Google index (saved)" column (PRO)
+NEW Dashboard: clicks and impressions from AI Overviews and AI Mode in the Search Console widget, and visits from AI assistants (ChatGPT, Perplexity, Gemini, Copilot, Claude and more) in the Google Analytics widget (PRO)
+NEW Site Audit: re-scan only the posts with issues, the posts affected by one issue or a selection of posts, without running a full audit (PRO)
+NEW Developers: seopress_gsc_auto_inspect_delay, seopress_pro_inspect_url_queue_batch, seopress_ga_ai_sources and seopress_site_audit_rescan_max_posts filters (PRO)
+FIX Categories, tags and other terms saved from their edit screen in 10.5 were set to noindex, whatever "Search engine indexing" said. If you saved terms in 10.5, untick the "noindex" box in their SEO metabox (Advanced tab) unless you want them noindexed, or select them in the terms list and use the "Enable index" bulk action
+FIX Security enhancements
+FIX Block editor: the SEO sidebar can be dragged wider, not only narrower, and it gives way when the window gets too narrow
+FIX XML image sitemap: the help text says where the images are listed
+FIX AI: image metadata is generated on upload for originals over the size limit (5 MB by default), and a failure is written to the AI error log (PRO)
+FIX Settings: no more double outline on the buttons of the robots.txt, llms.txt, .htaccess, AI and PageSpeed tabs (PRO)
+FIX Broken links and metadata CSV import: the batch size help says it counts posts, and the noindex column label lists the accepted values (PRO)
+
 2026-12-15 - version 10.5
 NEW Block editor: the SEO settings now live in the native WordPress sidebar, drawn with core components, and the AI Assistant moves into it (PRO)
 NEW Block editor: sponsored, nofollow and UGC toggles on links

@@ -1090,7 +1090,7 @@ function seopress_sitemap_image_url_key( $url ) {
  * SEOPress PRO prints its news and video sitemaps through this function too,
  * behind a function_exists() check.
  *
- * @since 10.4.1
+ * @since 10.5.0
  *
  * @param string $context Sitemap being rendered: index, post_type, term,
  *                        author, news or video.
@@ -1104,7 +1104,7 @@ function seopress_sitemaps_stylesheet_pi( $context ) {
 	 *
 	 * Return false to declare none: browsers then show the raw XML tree.
 	 *
-	 * @since 10.4.1
+	 * @since 10.5.0
 	 *
 	 * @param array|false $stylesheet {
 	 *     @type string $type Stylesheet MIME type.

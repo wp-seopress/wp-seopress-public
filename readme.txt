@@ -6,7 +6,7 @@ Tags: seo, ai seo, schema, xml sitemap, google search console
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 10.5
+Stable tag: 10.5.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -22,8 +22,8 @@ WordPress SEO plugin with AI SEO metadata, schema, XML sitemap, redirections & S
 
 <ul>
 	<li>✔ <strong>One SEO plugin, every page builder</strong>: Universal SEO metabox for Gutenberg, Elementor, Divi 4 & 5, Bricks, Oxygen, Breakdance, WPBakery, Avada, Kadence and more. <a href="https://www.seopress.org/features/page-builders-integration/" target="_blank">See all integrations</a>.</li>
-	<li>✔ <strong>AI-powered metadata</strong>: Generate SEO titles, meta descriptions, Open Graph, X (Twitter) Cards and image alt text in bulk with OpenAI, Google Gemini, Anthropic Claude, MistralAI or DeepSeek. <a href="https://www.seopress.org/features/openai/" target="_blank">Learn more</a>.</li>
-	<li>✔ <strong>Built for AI search (AEO / GEO)</strong>: Native llms.txt support and one-click Agent Readiness toggle so ChatGPT, Claude, Perplexity & Gemini understand your content.</li>
+	<li>✔ <strong>AI-powered metadata</strong> (PRO): Generate SEO titles, meta descriptions, Open Graph, X (Twitter) Cards and image alt text in bulk with OpenAI, Google Gemini, Anthropic Claude, MistralAI or DeepSeek. <a href="https://www.seopress.org/features/openai/" target="_blank">Learn more</a>.</li>
+	<li>✔ <strong>Built for AI search (AEO / GEO)</strong> (PRO): Native llms.txt support and one-click Agent Readiness toggle so ChatGPT, Claude, Perplexity & Gemini understand your content.</li>
 	<li>✔ <strong>Privacy-first &amp; fully white label</strong>: No tracking, no data footprint, no upsells in admin. Your data stays yours. <a href="https://www.seopress.org/features/seopress-white-label/" target="_blank">Why white label matters</a>.</li>
 	<li>✔ <strong>Content analysis with unlimited target keywords</strong>: No artificial limit per post.</li>
 	<li>✔ <strong>Migrate in one click</strong>: From Yoast SEO, Rank Math, AIOSEO, The SEO Framework, Slim SEO, SmartCrawl, Squirrly, SEO Ultimate, WP Meta SEO, Premium SEO Pack, SiteSEO. <a href="https://www.seopress.org/solutions/migrate-from/" target="_blank">Start migration</a>.</li>
@@ -84,6 +84,7 @@ Your SEO settings in the native editor sidebar, a cookie banner that holds back 
 	<li><strong>URL clean-up</strong>: Remove /category/, /product-category/, ?replytocom; redirect attachment pages to parent or file URL.</li>
 	<li><a href="https://www.seopress.org/features/image-seo/" target="_blank"><strong>Image SEO</strong></a>: Auto-set image title, alt, caption and description.</li>
 	<li><a href="https://www.seopress.org/support/guides/google-indexing-api-with-seopress/"><strong>Google Indexing API &amp; IndexNow</strong></a> (Bing/Yandex) for instant indexing.</li>
+	<li><a href="https://www.seopress.org/support/guides/seopress-mcp-server/" target="_blank"><strong>MCP server</strong></a>: Let Claude, ChatGPT, Cursor and other MCP clients read and update your SEO titles, meta descriptions, robots and social settings, find content with missing metadata and run the content analysis (WordPress 6.9+).</li>
 	<li><strong>Import/export settings</strong> from site to site.</li>
 	<li><strong>One-click migration</strong> from Yoast, Rank Math, AIOSEO, SEO Framework, SureRank, Slim SEO, SmartCrawl, Squirrly, SEO Ultimate, WP Meta SEO, Premium SEO Pack, SiteSEO.</li>
 </ul>
@@ -200,7 +201,7 @@ We support these SEO plugins:
 
 = What is "Agent Readiness" and llms.txt? =
 
-LLMs and AI answer engines (ChatGPT, Claude, Perplexity, Gemini) discover and quote websites differently from classic search engines. SEOPress 9.8 adds an <strong>Agent Readiness toggle</strong> that publishes plain-text versions of your content and a standardized `/llms.txt` file so AI agents can understand your site's structure, services and policies: improving your visibility in <strong>AEO (Answer Engine Optimization)</strong> and <strong>GEO (Generative Engine Optimization)</strong>.
+LLMs and AI answer engines (ChatGPT, Claude, Perplexity, Gemini) discover and quote websites differently from classic search engines. SEOPress PRO includes an <strong>Agent Readiness toggle</strong> that publishes plain-text versions of your content and a standardized `/llms.txt` file so AI agents can understand your site's structure, services and policies: improving your visibility in <strong>AEO (Answer Engine Optimization)</strong> and <strong>GEO (Generative Engine Optimization)</strong>.
 
 = How does the new command palette work? =
 
@@ -216,7 +217,7 @@ Yes. SEOPress PRO includes deep WooCommerce SEO (product schema with GTIN/MPN/br
 
 = Does SEOPress support multilingual sites? =
 
-Yes: Polylang, WPML and TranslatePress. SEOPress 9.8 adds <strong>multilingual llms.txt</strong> with TranslatePress.
+Yes: Polylang, WPML and TranslatePress. SEOPress PRO adds <strong>multilingual llms.txt</strong> with TranslatePress.
 
 = How many languages are available for our user interface? =
 +30 languages and counting!
@@ -315,6 +316,21 @@ By using our contact form (select Misc as subject), or directly from <a href="ht
 11. Schema metabox
 
 == Changelog ==
+= 10.5.1 =
+NEW Mosaic Builder: the SEO settings open from a button inside the Mosaic template editor
+NEW Search Console: "Inspect URL with Google" bulk action in the post lists, run in the background (PRO)
+NEW Search Console: optional automatic inspection of new posts 3, 7 or 14 days after they are published, and an icon and a color for each status in the "Google index (saved)" column (PRO)
+NEW Dashboard: clicks and impressions from AI Overviews and AI Mode in the Search Console widget, and visits from AI assistants (ChatGPT, Perplexity, Gemini, Copilot, Claude and more) in the Google Analytics widget (PRO)
+NEW Site Audit: re-scan only the posts with issues, the posts affected by one issue or a selection of posts, without running a full audit (PRO)
+NEW Developers: seopress_gsc_auto_inspect_delay, seopress_pro_inspect_url_queue_batch, seopress_ga_ai_sources and seopress_site_audit_rescan_max_posts filters (PRO)
+FIX Categories, tags and other terms saved from their edit screen in 10.5 were set to noindex, whatever "Search engine indexing" said. If you saved terms in 10.5, untick the "noindex" box in their SEO metabox (Advanced tab) unless you want them noindexed, or select them in the terms list and use the "Enable index" bulk action
+FIX Security enhancements
+FIX Block editor: the SEO sidebar can be dragged wider, not only narrower, and it gives way when the window gets too narrow
+FIX XML image sitemap: the help text says where the images are listed
+FIX AI: image metadata is generated on upload for originals over the size limit (5 MB by default), and a failure is written to the AI error log (PRO)
+FIX Settings: no more double outline on the buttons of the robots.txt, llms.txt, .htaccess, AI and PageSpeed tabs (PRO)
+FIX Broken links and metadata CSV import: the batch size help says it counts posts, and the noindex column label lists the accepted values (PRO)
+
 = 10.5 <a href="https://www.seopress.org/newsroom/product-news/seopress-10-5/">Read the blog post update</a> =
 NEW Block editor: the SEO settings now live in the native WordPress sidebar, drawn with core components, and the AI Assistant moves into it (PRO)
 NEW Block editor: sponsored, nofollow and UGC toggles on links
