@@ -3,7 +3,7 @@
 defined( 'ABSPATH' ) || exit;
 return array (
   'format' => 1,
-  'version' => '10.5.1',
+  'version' => '10.5.2',
   'services' => 
   array (
     'Notifications' => '\\SEOPress\\Services\\Admin\\Notifications\\Notifications',

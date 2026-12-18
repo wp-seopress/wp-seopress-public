@@ -16,19 +16,16 @@ $request_uri = '';
 if ( isset( $_SERVER['REQUEST_URI'] ) ) {
 	$request_uri = esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 }
-$offset = basename( (string) wp_parse_url( $request_uri, PHP_URL_PATH ), '.xml' );
-$offset = preg_match_all( '/\d+/', $offset, $matches );
-$offset = end( $matches[0] );
+$seopress_page = basename( (string) wp_parse_url( $request_uri, PHP_URL_PATH ), '.xml' );
+preg_match_all( '/\d+/', $seopress_page, $matches );
+$seopress_page = max( 1, absint( end( $matches[0] ) ) );
 
-// Max posts per paginated sitemap.
-$max = 1000;
-$max = apply_filters( 'seopress_sitemaps_max_posts_per_sitemap', $max );
+// Max URLs per paginated sitemap: the "Maximum URLs per sitemap" setting, then the filter.
+$max = seopress_get_service( 'SitemapOption' )->getMaxUrlsPerSitemap();
+$max = max( 1, (int) apply_filters( 'seopress_sitemaps_max_posts_per_sitemap', $max ) );
 
-if ( isset( $offset ) && absint( $offset ) && '' !== $offset && 0 !== $offset ) {
-	$offset = ( ( --$offset ) * $max );
-} else {
-	$offset = 0;
-}
+// Position of the first URL of this file among all the URLs of the post type.
+$seopress_first_url = ( $seopress_page - 1 ) * $max;
 
 $home_url = home_url() . '/';
 
@@ -40,222 +37,32 @@ $urlset = '<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:sch
 
 echo apply_filters( 'seopress_sitemaps_urlset', $urlset ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered markup, third parties are expected to return HTML.
 
-// Archive link.
-if ( get_post_type_archive_link( $path ) && 0 === $offset ) {
-	if ( ! function_exists( 'seopress_get_service' ) ) {
-		return;
-	}
-	if ( '1' !== seopress_get_service( 'TitleOption' )->getTitlesCptNoIndexByPath( $path ) ) {
-		$sitemap_url   = '';
-		$archive_links = array();
+// Archive links: the post type archive, or the page standing in for it, once
+// per language. They come before the posts and count toward the limit, so a
+// file never holds more than $max URLs. See #2405.
+$seopress_archive_links = \SEOPress\Helpers\SitemapArchiveLinks::get( $path );
 
-		/**
-		 * Queue an archive link, unless the page standing in for that archive
-		 * asks to stay out of the sitemaps.
-		 *
-		 * The archive of `post` is the static Posts page and the archive of
-		 * `product` is the WooCommerce shop page. Both are ordinary pages whose
-		 * per-page noindex checkbox promises an exclusion from the XML and HTML
-		 * sitemaps, while the setting checked above is the global "noindex" of
-		 * the post type and never looks at them. The Posts page is also left
-		 * out while it is not published.
-		 *
-		 * @param string   $link    Archive URL.
-		 * @param int|null $page_id Page behind that URL when the caller already
-		 *                          resolved it, a translation for instance.
-		 *                          Resolved from the current language otherwise.
-		 */
-		$seopress_queue_archive_link = function ( $link, $page_id = null ) use ( $path, &$archive_links ) {
-			if ( empty( $link ) || is_wp_error( $link ) ) {
-				return;
-			}
+foreach ( array_slice( $seopress_archive_links, $seopress_first_url, $max ) as $loc ) {
+	$seopress_url = array(
+		'loc'    => $loc,
+		'mod'    => '',
+		'images' => array(),
+	);
+	$sitemap_url  = sprintf( "<url>\n<loc>%s</loc>\n</url>", $loc );
 
-			if ( null === $page_id ) {
-				$page_id = seopress_sitemap_get_archive_page_id( $path );
-			}
+	$sitemap_url = apply_filters( 'seopress_sitemaps_no_archive_link', $sitemap_url, $path );
 
-			if ( seopress_sitemap_is_page_noindex( $page_id ) ) {
-				return;
-			}
-
-			// The posts index of a static front page only has the address of the
-			// Posts page, a `?page_id=` URL while that page is not published.
-			// WooCommerce serves the shop archive on its own rewrite rule whatever
-			// the status of the shop page, so `product` keeps its link.
-			if ( 'post' === $path && seopress_sitemap_is_page_unpublished( $page_id ) ) {
-				return;
-			}
-
-			// The archive of a post type without rewrite is a query-string URL,
-			// where a trailing slash would end up in the parameter value.
-			if ( false === strpos( $link, '?' ) ) {
-				$link = user_trailingslashit( $link );
-			}
-
-			$archive_links[] = htmlspecialchars( seopress_sitemap_xml_clean( urldecode( $link ) ), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 );
-		};
-
-		// WPML Workaround.
-		if ( class_exists( 'SitePress' ) ) {
-			if ( 2 != apply_filters( 'wpml_setting', false, 'language_negotiation_type' ) ) {
-				$original_language = apply_filters( 'wpml_current_language', null );
-				$language_list     = apply_filters( 'wpml_active_languages', null, 'orderby=id&order=desc' );
-
-				if ( ! empty( $language_list ) ) {
-					foreach ( $language_list as $key => $language_infos ) {
-						if ( $original_language !== $language_infos['language_code'] ) {
-
-							// Switch Language. Closed with the token below rather
-							// than by naming the language we came from: on WPML
-							// 5.0 a language code only opens a scope, so restoring
-							// by name would stack a pair of them per language and
-							// never come back.
-							$wpml_scope = seopress_wpml_open_language_switch( $language_infos['language_code'] );
-
-							try {
-								if ( is_plugin_active( 'woocommerce/woocommerce.php' ) && 'product' === $path ) {
-									if ( function_exists( 'wc_get_page_id' ) ) {
-										$shop_id = wc_get_page_id( 'shop' );
-
-										$seopress_queue_archive_link( get_permalink( $shop_id ), $shop_id );
-									}
-								} else {
-									$seopress_queue_archive_link( get_post_type_archive_link( $path ) );
-								}
-							} finally {
-								// Restore language to the original.
-								seopress_wpml_close_language_switch( $wpml_scope );
-							}
-						}
-					}
-				}
-			}
-		}
-
-		// Polylang support.
-		$polylang_handled = false;
-		if ( function_exists( 'PLL' )
-			&& function_exists( 'pll_current_language' )
-			&& function_exists( 'pll_is_translated_post_type' )
-			&& pll_is_translated_post_type( $path )
-			&& ( is_plugin_active( 'polylang/polylang.php' ) || is_plugin_active( 'polylang-pro/polylang.php' ) )
-		) {
-			$pll_options     = PLL()->options;
-			$is_multi_domain = isset( $pll_options['force_lang'] ) && $pll_options['force_lang'] >= 2;
-
-			if ( $is_multi_domain ) {
-				// Multi-domain / subdomain: each host has its own sitemap,
-				// only include the current language archive link.
-				$pll_current_lang = pll_current_language();
-
-				if ( ! empty( $pll_current_lang ) ) {
-					$polylang_handled  = true;
-					$localized_archive = '';
-					$localized_page_id = null;
-
-					if ( is_plugin_active( 'woocommerce/woocommerce.php' ) && 'product' === $path && function_exists( 'wc_get_page_id' ) ) {
-						$shop_id = wc_get_page_id( 'shop' );
-
-						if ( $shop_id && function_exists( 'pll_get_post' ) ) {
-							$translated_shop_id = pll_get_post( $shop_id, $pll_current_lang );
-
-							if ( $translated_shop_id ) {
-								$localized_archive = get_permalink( $translated_shop_id );
-								$localized_page_id = $translated_shop_id;
-							}
-						}
-					} else {
-						$localized_archive = get_post_type_archive_link( $path );
-					}
-
-					// Replace default home URL with the current language home URL
-					// so the domain is correct in multi-domain setups.
-					if ( ! empty( $localized_archive ) && function_exists( 'pll_home_url' ) ) {
-						$default_home = untrailingslashit( get_option( 'home' ) );
-						$lang_home    = untrailingslashit( pll_home_url( $pll_current_lang ) );
-
-						if ( $default_home !== $lang_home ) {
-							$localized_archive = str_replace( $default_home, $lang_home, $localized_archive );
-						}
-					}
-
-					$seopress_queue_archive_link( $localized_archive, $localized_page_id );
-				}
-			} else {
-				// Single-domain (directory mode): one sitemap contains all
-				// languages, include archive links for every active language.
-				$languages = PLL()->model->get_languages_list();
-
-				if ( ! empty( $languages ) ) {
-					$polylang_handled       = true;
-					$previous_language_slug = pll_current_language();
-
-					foreach ( $languages as $language ) {
-						if ( ! $language->active ) {
-							continue;
-						}
-
-						if ( function_exists( 'pll_switch_language' ) ) {
-							pll_switch_language( $language->slug );
-						} elseif ( isset( PLL()->curlang ) ) {
-							PLL()->curlang = $language;
-						}
-
-						$localized_archive = '';
-						$localized_page_id = null;
-
-						if ( is_plugin_active( 'woocommerce/woocommerce.php' ) && 'product' === $path && function_exists( 'wc_get_page_id' ) ) {
-							$shop_id = wc_get_page_id( 'shop' );
-
-							if ( $shop_id && function_exists( 'pll_get_post' ) ) {
-								$translated_shop_id = pll_get_post( $shop_id, $language->slug );
-
-								if ( $translated_shop_id ) {
-									$localized_archive = get_permalink( $translated_shop_id );
-									$localized_page_id = $translated_shop_id;
-								}
-							}
-						} else {
-							$localized_archive = get_post_type_archive_link( $path );
-						}
-
-						$seopress_queue_archive_link( $localized_archive, $localized_page_id );
-					}
-
-					// Restore original language.
-					if ( function_exists( 'pll_switch_language' ) && ! empty( $previous_language_slug ) ) {
-						pll_switch_language( $previous_language_slug );
-					}
-				}
-			}
-		}
-
-		// Fallback when Polylang is not handling this post type.
-		if ( ! $polylang_handled ) {
-			$seopress_queue_archive_link( get_post_type_archive_link( $path ) );
-		}
-
-		$archive_links = array_unique( $archive_links );
-
-		foreach ( $archive_links as $loc ) {
-			$seopress_url = array(
-				'loc'    => $loc,
-				'mod'    => '',
-				'images' => array(),
-			);
-			$sitemap_url  = sprintf( "<url>\n<loc>%s</loc>\n</url>", $loc );
-
-			$sitemap_url = apply_filters( 'seopress_sitemaps_no_archive_link', $sitemap_url, $path );
-
-			echo apply_filters( 'seopress_sitemaps_url', $sitemap_url, $seopress_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered markup, third parties are expected to return HTML.
-		}
-	}
+	echo apply_filters( 'seopress_sitemaps_url', $sitemap_url, $seopress_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered markup, third parties are expected to return HTML.
 }
+
+// Posts of this file: the URLs left once the archive links are counted.
+$offset                 = max( 0, $seopress_first_url - count( $seopress_archive_links ) );
+$seopress_posts_in_file = $seopress_first_url + $max - count( $seopress_archive_links ) - $offset;
 
 remove_all_filters( 'pre_get_posts' );
 
 $args = array(
-	'posts_per_page' => $max,
+	'posts_per_page' => max( 1, $seopress_posts_in_file ),
 	'offset'         => $offset,
 	'order'          => 'DESC',
 	'orderby'        => 'modified',
@@ -291,7 +98,23 @@ $args = \SEOPress\Helpers\NoIndexPostTypes::restrict_query( $args, $path );
 
 $args = apply_filters( 'seopress_sitemaps_single_query', $args, $path );
 
-$postslist = get_posts( $args );
+// Posts modified in the same second have no order of their own, and MySQL can
+// sort them differently for each file: some were listed twice, others never.
+// The ID settles the order, unless a callback chose another one.
+if ( isset( $args['orderby'] ) && 'modified' === $args['orderby'] ) {
+	$seopress_order  = isset( $args['order'] ) && 'ASC' === strtoupper( (string) $args['order'] ) ? 'ASC' : 'DESC';
+	$args['orderby'] = array(
+		'modified' => $seopress_order,
+		'ID'       => $seopress_order,
+	);
+}
+
+// IDs only: the posts are loaded a batch at a time below. Loading the whole
+// page with its meta at once ran out of memory on large stores. See #2405.
+$args['fields'] = 'ids';
+
+// No room left once the archive links are listed: a file of archive links only.
+$seopress_post_ids = $seopress_posts_in_file > 0 ? get_posts( $args ) : array();
 
 if ( ! function_exists( 'seopress_sitemaps_primary_cat_hook' ) ) {
 	/**
@@ -330,16 +153,18 @@ if ( ! function_exists( 'seopress_sitemaps_primary_cat_hook' ) ) {
 	}
 }
 
+// Posts loaded a batch at a time, each batch removed from the object cache
+// before the next one is loaded. See #2405.
 // Galleries that keep their images in block attributes (Kadence Advanced
-// Gallery), read once for the whole page so their attachments load a chunk at
-// a time instead of one by one. See #2353.
-$seopress_gallery_images = null;
-if ( '1' === seopress_get_service( 'SitemapOption' )->imageIsEnable() ) {
-	$seopress_gallery_images = new \SEOPress\Helpers\SitemapGalleryImages( $postslist );
-}
+// Gallery) are read once per batch, so their attachments load a chunk at a
+// time instead of one by one. See #2353.
+$seopress_image_sitemap = '1' === seopress_get_service( 'SitemapOption' )->imageIsEnable();
+$seopress_post_batches  = new \SEOPress\Helpers\SitemapPostBatches( $seopress_post_ids, $path, $seopress_image_sitemap );
 
-foreach ( $postslist as $post ) {
+foreach ( $seopress_post_batches->get_posts() as $post ) {
 	setup_postdata( $post );
+
+	$seopress_gallery_images = $seopress_post_batches->get_gallery_images();
 
 	$dom         = '';
 	$images      = '';
@@ -543,9 +368,7 @@ foreach ( $postslist as $post ) {
 	echo apply_filters( 'seopress_sitemaps_url', $sitemap_data, $seopress_url ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered markup, third parties are expected to return HTML.
 }
 
-if ( null !== $seopress_gallery_images ) {
-	$seopress_gallery_images->release();
-}
+$seopress_post_batches->release();
 
 wp_reset_postdata();
 ?>

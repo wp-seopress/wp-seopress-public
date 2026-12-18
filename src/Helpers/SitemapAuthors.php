@@ -38,10 +38,14 @@ class SitemapAuthors {
 	/**
 	 * Maximum number of users per author sitemap.
 	 *
+	 * The "Maximum URLs per sitemap" setting (1000 when empty), then the
+	 * `seopress_sitemaps_max_authors_per_sitemap` filter. See #2405.
+	 *
 	 * @return int
 	 */
 	public static function get_max_per_sitemap() {
-		$max = (int) apply_filters( 'seopress_sitemaps_max_authors_per_sitemap', 1000 );
+		$max = seopress_get_service( 'SitemapOption' )->getMaxUrlsPerSitemap();
+		$max = (int) apply_filters( 'seopress_sitemaps_max_authors_per_sitemap', $max );
 
 		return max( 1, $max );
 	}
@@ -51,7 +55,8 @@ class SitemapAuthors {
 	 *
 	 * As before the sitemap was paginated, a callback that sets `number` caps
 	 * the number of authors listed, and `offset` or `paged` move that window.
-	 * The size of each file comes from `seopress_sitemaps_max_authors_per_sitemap`.
+	 * The size of each file comes from the "Maximum URLs per sitemap" setting
+	 * and the `seopress_sitemaps_max_authors_per_sitemap` filter.
 	 *
 	 * @return array
 	 */

@@ -93,6 +93,18 @@ if ( ! function_exists( 'seopress_xml_sitemap_index' ) ) {
 							// Polylang: exclude hidden languages.
 							$args = seopress_pll_exclude_hidden_lang( $args );
 
+							// The product sitemap leaves out the products hidden from the
+							// catalog: count the same set, or the index lists files the
+							// product sitemap has nothing to put in.
+							if ( function_exists( 'is_plugin_active' ) && is_plugin_active( 'woocommerce/woocommerce.php' ) && 'product' === $cpt_key ) {
+								$args['tax_query'][] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- same query as the product sitemap.
+									'taxonomy' => 'product_visibility',
+									'field'    => 'slug',
+									'terms'    => array( 'exclude-from-catalog' ),
+									'operator' => 'NOT IN',
+								);
+							}
+
 							// A noindex post type only lists the posts set to index.
 							$only_index = \SEOPress\Helpers\NoIndexPostTypes::is_excluded( $cpt_key );
 							$args       = \SEOPress\Helpers\NoIndexPostTypes::restrict_query( $args, $cpt_key );
@@ -107,12 +119,16 @@ if ( ! function_exists( 'seopress_xml_sitemap_index' ) ) {
 								continue;
 							}
 
-							// Max posts per paginated sitemap.
-							$max = 1000;
-							$max = apply_filters( 'seopress_sitemaps_max_posts_per_sitemap', $max );
+							// Max URLs per paginated sitemap: the "Maximum URLs per sitemap" setting, then the filter.
+							$max = seopress_get_service( 'SitemapOption' )->getMaxUrlsPerSitemap();
+							$max = max( 1, (int) apply_filters( 'seopress_sitemaps_max_posts_per_sitemap', $max ) );
 
-							if ( $count_posts >= $max ) {
-								$max_loop = $count_posts / $max;
+							// The archive links come first in the post type sitemap and
+							// count toward the limit, as the posts do.
+							$archive_count = count( \SEOPress\Helpers\SitemapArchiveLinks::get( $cpt_key ) );
+
+							if ( $count_posts + $archive_count >= $max ) {
+								$max_loop = ( $count_posts + $archive_count ) / $max;
 							} else {
 								$max_loop = 1;
 							}
@@ -120,7 +136,7 @@ if ( ! function_exists( 'seopress_xml_sitemap_index' ) ) {
 							// Performance optimization: Get all lastmod dates in a single query instead of one query per page.
 							// This avoids expensive OFFSET queries that become slower with each page. Updated in 9.3.0.
 							global $wpdb;
-							$cache_key_all = 'seopress_sitemap_lastmod_all_' . $cpt_key . '_' . $max;
+							$cache_key_all = 'seopress_sitemap_lastmod_all_' . $cpt_key . '_' . $max . '_' . $archive_count;
 							if ( $only_index ) {
 								$cache_key_all .= '_index';
 							}
@@ -129,6 +145,8 @@ if ( ! function_exists( 'seopress_xml_sitemap_index' ) ) {
 							if ( false === $all_lastmod_dates ) {
 								// Get the first post_modified for each sitemap page in one query.
 								// Then use a subquery with row numbering to get every Nth post efficiently.
+								// The archive links fill the start of the first file, so the
+								// first post of each later file comes $archive_count rows earlier.
 								$sql = $wpdb->prepare(
 									"SELECT post_modified
 									FROM (
@@ -147,11 +165,12 @@ if ( ! function_exists( 'seopress_xml_sitemap_index' ) ) {
 										AND (%d = 0 OR pm_noindex.meta_value = 'index')
 										ORDER BY p.post_modified DESC
 									) AS numbered_posts
-									WHERE (row_num - 1) %% %d = 0",
+									WHERE row_num = 1 OR (row_num - 1 + %d) %% %d = 0",
 									$cpt_key,
 									$post_status,
 									esc_url( get_permalink( get_the_ID() ) ),
 									$only_index,
+									$archive_count,
 									$max
 								);
 
@@ -171,7 +190,9 @@ if ( ! function_exists( 'seopress_xml_sitemap_index' ) ) {
 								}
 
 								// Get lastmod date from cached array (already fetched above).
-								$last_mod_date = isset( $all_lastmod_dates[ $i ] ) ? $all_lastmod_dates[ $i ] : null;
+								// A file filled with archive links only has no post date.
+								$lastmod_row   = $i - intdiv( $archive_count, $max );
+								$last_mod_date = $lastmod_row >= 0 && isset( $all_lastmod_dates[ $lastmod_row ] ) ? $all_lastmod_dates[ $lastmod_row ] : null;
 
 								$seopress_sitemaps .= "\n";
 								$seopress_sitemaps .= '<sitemap>';
@@ -243,8 +264,8 @@ if ( ! function_exists( 'seopress_xml_sitemap_index' ) ) {
 								$count_terms = count( $terms_data );
 							}
 
-							// Max terms per paginated sitemap.
-							$max = 1000;
+							// Max terms per paginated sitemap: the "Maximum URLs per sitemap" setting, then the filter.
+							$max = seopress_get_service( 'SitemapOption' )->getMaxUrlsPerSitemap();
 							$max = apply_filters( 'seopress_sitemaps_max_terms_per_sitemap', $max );
 
 							if ( $count_terms >= $max ) {

@@ -346,6 +346,26 @@ if ( 'term.php' === $pagenow || 'edit-tags.php' === $pagenow ) { ?>
 								<?php echo seopress_tooltip( esc_html__( '"nosnippet" robots meta tag', 'wp-seopress' ), wp_kses_post( __( 'By checking this option, you will add a meta robots tag with the value "nosnippet".', 'wp-seopress' ) ), esc_html( '<meta name="robots" content="nosnippet" />' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Callers pass strings already escaped with esc_html__() / wp_kses_post(). ?>
 							</label>
 						</p>
+							<?php
+							if ( isset( $seopress_ai_preferences ) && is_array( $seopress_ai_preferences ) ) {
+								foreach ( $seopress_ai_preferences as $seopress_ai_preference => $seopress_ai_preference_state ) {
+									$seopress_ai_field = \SEOPress\Helpers\Metas\AiPreferences::get_meta_key( $seopress_ai_preference );
+									?>
+							<p>
+								<label for="<?php echo esc_attr( $seopress_ai_field . '_meta' ); ?>">
+									<?php echo esc_html( \SEOPress\Helpers\Metas\AiPreferences::get_label( $seopress_ai_preference ) ); ?>
+								</label>
+								<select name="<?php echo esc_attr( ltrim( $seopress_ai_field, '_' ) ); ?>" id="<?php echo esc_attr( $seopress_ai_field . '_meta' ); ?>" aria-describedby="<?php echo esc_attr( $seopress_ai_field . '_description' ); ?>">
+									<?php foreach ( \SEOPress\Helpers\Metas\AiPreferences::get_options( $seopress_ai_preference, $seopress_ai_preference_state['inherited'] ) as $seopress_ai_option ) { ?>
+										<option value="<?php echo esc_attr( $seopress_ai_option['value'] ); ?>" <?php selected( $seopress_ai_preference_state['value'], $seopress_ai_option['value'] ); ?>><?php echo esc_html( $seopress_ai_option['label'] ); ?></option>
+									<?php } ?>
+								</select>
+								<span class="description" id="<?php echo esc_attr( $seopress_ai_field . '_description' ); ?>"><?php echo esc_html( \SEOPress\Helpers\Metas\AiPreferences::get_description( $seopress_ai_preference ) ); ?></span>
+							</p>
+									<?php
+								}
+							}
+							?>
 						<p>
 							<label for="seopress_robots_canonical_meta">
 								<?php

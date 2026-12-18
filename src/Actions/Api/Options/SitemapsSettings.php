@@ -101,14 +101,49 @@ class SitemapsSettings implements ExecuteHooksRestApi {
 
 		do_action( 'seopress_sitemaps_settings_updated', $sanitized_options );
 
-		return new \WP_REST_Response(
-			array(
-				'success' => true,
-				'message' => __( 'Settings saved successfully.', 'wp-seopress' ),
-				'data'    => $sanitized_options,
-			),
-			200
+		$response = array(
+			'success' => true,
+			'message' => __( 'Settings saved successfully.', 'wp-seopress' ),
+			'data'    => $sanitized_options,
 		);
+
+		// The screen keeps what was typed unless the key is listed here: 99999
+		// is stored as 50000, and the field has to show it.
+		$adjusted = $this->adjustedKeys( $new_options, $sanitized_options );
+		if ( ! empty( $adjusted ) ) {
+			$response['adjusted'] = $adjusted;
+		}
+
+		return new \WP_REST_Response( $response, 200 );
+	}
+
+	/**
+	 * The settings stored differently from what was sent, for the keys the
+	 * screen shows as typed.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param array $submitted The values sent by the client.
+	 * @param array $saved     The values stored after sanitization.
+	 *
+	 * @return string[] Setting keys.
+	 */
+	protected function adjustedKeys( $submitted, $saved ) {
+		$adjusted = array();
+
+		foreach ( array( 'seopress_xml_sitemap_max_urls' ) as $key ) {
+			if ( ! isset( $submitted[ $key ] ) || ! is_scalar( $submitted[ $key ] ) ) {
+				continue;
+			}
+
+			$stored = isset( $saved[ $key ] ) && is_scalar( $saved[ $key ] ) ? (string) $saved[ $key ] : '';
+
+			if ( (string) $submitted[ $key ] !== $stored ) {
+				$adjusted[] = $key;
+			}
+		}
+
+		return $adjusted;
 	}
 
 	/**

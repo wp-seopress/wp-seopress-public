@@ -283,6 +283,63 @@ class SitemapOption {
 	}
 
 	/**
+	 * Default number of URLs in one post type, taxonomy or author sitemap.
+	 *
+	 * @since 10.5.2
+	 * @var int
+	 */
+	const DEFAULT_MAX_URLS = 1000;
+
+	/**
+	 * Highest number of URLs the sitemap protocol allows in one file.
+	 *
+	 * @since 10.5.2
+	 * @var int
+	 */
+	const MAX_URLS_LIMIT = 50000;
+
+	/**
+	 * Number of URLs in one post type, taxonomy or author sitemap, from the
+	 * "Maximum URLs per sitemap" setting.
+	 *
+	 * Empty, zero or not a number gives the default. A value above the
+	 * protocol limit is lowered to it. The `seopress_sitemaps_max_posts_per_sitemap`,
+	 * `seopress_sitemaps_max_terms_per_sitemap` and
+	 * `seopress_sitemaps_max_authors_per_sitemap` filters still run on the
+	 * value returned here.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @return int
+	 */
+	public function getMaxUrlsPerSitemap() { // phpcs:ignore -- matches the camelCase used across this service.
+		return self::sanitizeMaxUrls( $this->searchOptionByKey( 'seopress_xml_sitemap_max_urls' ) );
+	}
+
+	/**
+	 * Clean a "Maximum URLs per sitemap" value.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param mixed $value Raw value.
+	 *
+	 * @return int Between 1 and MAX_URLS_LIMIT, DEFAULT_MAX_URLS when the value is not a positive number.
+	 */
+	public static function sanitizeMaxUrls( $value ) { // phpcs:ignore -- matches the camelCase used across this service.
+		if ( ! is_scalar( $value ) || ! is_numeric( $value ) ) {
+			return self::DEFAULT_MAX_URLS;
+		}
+
+		$value = (int) $value;
+
+		if ( $value < 1 ) {
+			return self::DEFAULT_MAX_URLS;
+		}
+
+		return min( $value, self::MAX_URLS_LIMIT );
+	}
+
+	/**
 	 * The imageIsEnable function.
 	 *
 	 * @since 4.3.0

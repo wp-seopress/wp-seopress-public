@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use SEOPress\Core\Hooks\ExecuteHooksRestApi;
+use SEOPress\Helpers\Metas\AiPreferences;
 use SEOPress\Helpers\Metas\PrimaryTerm;
 use SEOPress\Helpers\Metas\RobotIndex;
 use SEOPress\Helpers\Metas\RobotSettings as MetaRobotSettingsHelper;
@@ -103,6 +104,8 @@ class RobotSettings implements ExecuteHooksRestApi {
 				'_seopress_robots_breadcrumbs',
 				'_seopress_robots_freeze_modified_date',
 				'_seopress_robots_custom_modified_date',
+				AiPreferences::TRAINING_META_KEY,
+				AiPreferences::GROUNDING_META_KEY,
 			);
 
 			foreach ( $metas as $key => $value ) {
@@ -135,6 +138,14 @@ class RobotSettings implements ExecuteHooksRestApi {
 					|| '_seopress_robots_custom_modified_date' === $value['key']
 				) {
 					$item = sanitize_text_field( $item );
+				}
+
+				// An AI preference is one of the values Bing documents, or
+				// nothing to follow the post type.
+				if ( AiPreferences::TRAINING_META_KEY === $value['key'] ) {
+					$item = AiPreferences::sanitize( AiPreferences::TRAINING, $item );
+				} elseif ( AiPreferences::GROUNDING_META_KEY === $value['key'] ) {
+					$item = AiPreferences::sanitize( AiPreferences::GROUNDING, $item );
 				}
 
 				// A primary term is a term id or nothing. `none`, free text or a

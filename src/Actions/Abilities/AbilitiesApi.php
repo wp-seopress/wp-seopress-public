@@ -14,6 +14,7 @@ use SEOPress\Actions\Api\Options\SitemapsSettings;
 use SEOPress\Actions\Api\Options\SocialSettings as GlobalSocialSettings;
 use SEOPress\Actions\Api\TitleDescriptionMeta;
 use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Helpers\Metas\AiPreferences;
 use SEOPress\Helpers\Metas\PrimaryTerm;
 use SEOPress\Helpers\Metas\SocialSettings as SocialSettingsHelper;
 use SEOPress\Helpers\Metas\TermRobotSettings;
@@ -1488,6 +1489,16 @@ class AbilitiesApi implements ExecuteHooks {
 			'_seopress_robots_breadcrumbs'          => array( 'type' => 'string' ),
 			'_seopress_robots_freeze_modified_date' => $checkbox,
 			'_seopress_robots_custom_modified_date' => array( 'type' => 'string' ),
+			AiPreferences::TRAINING_META_KEY        => array(
+				'type'        => 'string',
+				'enum'        => array_merge( array( '' ), AiPreferences::get_values( AiPreferences::TRAINING ) ),
+				'description' => __( 'Bing AI training preference: "allow", "disallow", or "" to follow the setting of the post type.', 'wp-seopress' ),
+			),
+			AiPreferences::GROUNDING_META_KEY       => array(
+				'type'        => 'string',
+				'enum'        => array_merge( array( '' ), AiPreferences::get_values( AiPreferences::GROUNDING ) ),
+				'description' => __( 'Bing AI grounding preference: "allow", "disallowextended" (only in Microsoft services), "disallow", or "" to follow the setting of the post type.', 'wp-seopress' ),
+			),
 		);
 	}
 

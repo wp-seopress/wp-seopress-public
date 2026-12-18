@@ -224,6 +224,17 @@ function seopress_sanitize_options_fields( $input, $option_name = '' ) {
 		}
 	}
 
+	// Maximum URLs per sitemap: a whole number between 1 and 50,000, or empty
+	// for the default. The sitemaps read it through SitemapOption, which
+	// applies the same rule, so a value stored before this check still works.
+	if ( isset( $input['seopress_xml_sitemap_max_urls'] ) ) {
+		$max_urls = $input['seopress_xml_sitemap_max_urls'];
+
+		$input['seopress_xml_sitemap_max_urls'] = is_scalar( $max_urls ) && '' !== trim( (string) $max_urls )
+			? (string) \SEOPress\Services\Options\SitemapOption::sanitizeMaxUrls( $max_urls )
+			: '';
+	}
+
 	// The MCP tool switches are a list of ability names, and this function
 	// hands everything it does not name back untouched, so the list has to be
 	// cleaned here or an arbitrary structure would be written to the option.
@@ -244,6 +255,14 @@ function seopress_sanitize_options_fields( $input, $option_name = '' ) {
 		}
 
 		$input['seopress_advanced_abilities_api_mcp_disabled'] = array_values( array_unique( $names ) );
+	}
+
+	// The AI preferences of each post type and taxonomy are printed in a meta
+	// tag: only the values Bing documents are kept.
+	foreach ( array( 'seopress_titles_single_titles', 'seopress_titles_tax_titles' ) as $value ) {
+		if ( is_array( $input ) && isset( $input[ $value ] ) ) {
+			$input[ $value ] = \SEOPress\Helpers\Metas\AiPreferences::sanitize_settings( $input[ $value ] );
+		}
 	}
 
 	// This function is the register_setting() callback of every SEOPress

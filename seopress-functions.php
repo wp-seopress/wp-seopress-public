@@ -1915,7 +1915,14 @@ function seopress_capability( $cap, $context = '' ) {
  * hides.
  *
  * Super admins are never blocked: the settings screen excludes the
- * administrator role, so they can never be a legitimate target.
+ * administrator role, so they can never be a legitimate target. The one
+ * exception is a content analysis turned off for the whole site (see
+ * seopress_content_analysis_is_enabled()): the area is then closed to every
+ * user, administrators included.
+ *
+ * The stored metas follow seopress_metabox_role_restriction_applies()
+ * instead, which leaves that setting out: turning the analysis off does not
+ * make its target keywords read-only for the code that writes them.
  *
  * @since 10.1.1
  *
@@ -1925,6 +1932,32 @@ function seopress_capability( $cap, $context = '' ) {
  * @return bool True when the current user is blocked from editing that area.
  */
 function seopress_metabox_role_is_blocked( $type ) {
+	if ( 'CONTENT_ANALYSIS' === $type && ! seopress_content_analysis_is_enabled() ) {
+		return true;
+	}
+
+	return seopress_metabox_role_restriction_applies( $type );
+}
+
+/**
+ * Whether the Advanced > Security role restrictions alone keep the current
+ * user out of a metabox area.
+ *
+ * Same rule as seopress_metabox_role_is_blocked() without the site-wide
+ * "Disable the content analysis" setting. That setting turns a feature off;
+ * it is not a permission. What it must not reach goes through this function:
+ * the writes to the restricted metas (an import, WP-CLI or another feature
+ * still sets the target keywords) and the views of the Content Analysis tab
+ * that are not the analysis (Inspect URL, Internal Linking, Indexing
+ * history).
+ *
+ * @since 10.5.2
+ *
+ * @param string $type Area to check: 'CONTENT_ANALYSIS' or 'GLOBAL'.
+ *
+ * @return bool True when a role of the current user is blocked from that area.
+ */
+function seopress_metabox_role_restriction_applies( $type ) {
 	if ( is_super_admin() ) {
 		return false;
 	}
@@ -1953,6 +1986,39 @@ function seopress_metabox_role_is_blocked( $type ) {
 	}
 
 	return false;
+}
+
+/**
+ * Whether the content analysis is turned on for the site.
+ *
+ * Off when "Disable the content analysis" is checked under Advanced >
+ * Appearance. It then applies to every user, administrators included, which
+ * the Advanced > Security role restrictions cannot do: the Content Analysis
+ * area of the metabox is hidden, the metabox no longer downloads the rendered
+ * page to analyse it, the content analysis REST routes refuse the request and
+ * the Score column of the post lists is not added. The SEO metabox itself
+ * (titles, metas, social, redirections, schemas) is unchanged, and so are the
+ * stored target keywords (see seopress_metabox_role_restriction_applies()).
+ *
+ * @since 10.5.2
+ *
+ * @return bool
+ */
+function seopress_content_analysis_is_enabled() {
+	$enabled = '1' !== (string) seopress_get_service( 'AdvancedOption' )->getAppearanceContentAnalysisDisable();
+
+	/**
+	 * Filter whether the content analysis is turned on for the site.
+	 *
+	 * Returning false turns it off for every user, administrators included,
+	 * as the Advanced > Appearance setting does. Returning true turns it back
+	 * on, the Advanced > Security role restrictions still applying.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param bool $enabled Whether the content analysis is turned on.
+	 */
+	return (bool) apply_filters( 'seopress_content_analysis_enabled', $enabled );
 }
 
 /**

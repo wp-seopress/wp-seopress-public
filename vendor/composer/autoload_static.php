@@ -27,8 +27,6 @@ class ComposerStaticInit303c06f6dc8f80594e3f972f929a39ce
             'SEOPress\\Vendor\\Psr\\Cache\\' => 26,
             'SEOPress\\Vendor\\ParagonIE\\ConstantTime\\' => 39,
             'SEOPress\\Vendor\\Monolog\\' => 24,
-            'SEOPress\\Vendor\\MatthiasMullie\\PathConverter\\' => 45,
-            'SEOPress\\Vendor\\MatthiasMullie\\Minify\\' => 38,
             'SEOPress\\Vendor\\GuzzleHttp\\Psr7\\' => 32,
             'SEOPress\\Vendor\\GuzzleHttp\\Promise\\' => 35,
             'SEOPress\\Vendor\\GuzzleHttp\\' => 27,
@@ -73,14 +71,6 @@ class ComposerStaticInit303c06f6dc8f80594e3f972f929a39ce
         'SEOPress\\Vendor\\Monolog\\' => 
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
-        ),
-        'SEOPress\\Vendor\\MatthiasMullie\\PathConverter\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/matthiasmullie/path-converter/src',
-        ),
-        'SEOPress\\Vendor\\MatthiasMullie\\Minify\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/matthiasmullie/minify/src',
         ),
         'SEOPress\\Vendor\\GuzzleHttp\\Psr7\\' => 
         array (
@@ -290,17 +280,6 @@ class ComposerStaticInit303c06f6dc8f80594e3f972f929a39ce
         'SEOPress\\Vendor\\GuzzleHttp\\TransferStats' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/TransferStats.php',
         'SEOPress\\Vendor\\GuzzleHttp\\TransportSharing' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/TransportSharing.php',
         'SEOPress\\Vendor\\GuzzleHttp\\Utils' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/Utils.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\Minify\\CSS' => __DIR__ . '/..' . '/matthiasmullie/minify/src/CSS.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\Minify\\Exception' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exception.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\Minify\\Exceptions\\BasicException' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exceptions/BasicException.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\Minify\\Exceptions\\FileImportException' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exceptions/FileImportException.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\Minify\\Exceptions\\IOException' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exceptions/IOException.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\Minify\\Exceptions\\PatternMatchException' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Exceptions/PatternMatchException.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\Minify\\JS' => __DIR__ . '/..' . '/matthiasmullie/minify/src/JS.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\Minify\\Minify' => __DIR__ . '/..' . '/matthiasmullie/minify/src/Minify.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\PathConverter\\Converter' => __DIR__ . '/..' . '/matthiasmullie/path-converter/src/Converter.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\PathConverter\\ConverterInterface' => __DIR__ . '/..' . '/matthiasmullie/path-converter/src/ConverterInterface.php',
-        'SEOPress\\Vendor\\MatthiasMullie\\PathConverter\\NoConverter' => __DIR__ . '/..' . '/matthiasmullie/path-converter/src/NoConverter.php',
         'SEOPress\\Vendor\\Monolog\\Attribute\\AsMonologProcessor' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/Attribute/AsMonologProcessor.php',
         'SEOPress\\Vendor\\Monolog\\DateTimeImmutable' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/DateTimeImmutable.php',
         'SEOPress\\Vendor\\Monolog\\ErrorHandler' => __DIR__ . '/..' . '/monolog/monolog/src/Monolog/ErrorHandler.php',

@@ -1183,6 +1183,15 @@ if ( '0' !== (string) get_option( 'blog_public' ) ) {
 	add_action( 'wp_head', 'seopress_titles_advanced_robots_hook', 1 );
 }
 
+/**
+ * AI training and AI grounding preferences (Bing), printed only when one is set
+ * on the post, the term, or their post type or taxonomy.
+ */
+function seopress_titles_ai_preferences_hook() {
+	echo \SEOPress\Helpers\Metas\AiPreferences::get_tags( \SEOPress\Helpers\Metas\AiPreferences::get_current_directives() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Each attribute is escaped with esc_attr() in get_tags().
+}
+add_action( 'wp_head', 'seopress_titles_ai_preferences_hook', 1 );
+
 if ( seopress_get_service( 'TitleOption' )->getPagedRel() ) {
 	/**
 	 * Link rel prev/next.

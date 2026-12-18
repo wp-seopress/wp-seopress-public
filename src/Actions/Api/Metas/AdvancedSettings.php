@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use SEOPress\Core\Hooks\ExecuteHooks;
+use SEOPress\Helpers\Metas\AiPreferences;
 use SEOPress\Helpers\Metas\PrimaryTerm;
 
 
@@ -50,6 +51,20 @@ class AdvancedSettings implements ExecuteHooks {
 	protected $restricted_meta_keys = array();
 
 	/**
+	 * Meta errors of save_rest_meta_without_schema(), by request, until
+	 * return_rest_meta_errors() returns them.
+	 *
+	 * Keyed on the request object itself rather than on its hash: an entry
+	 * left behind by a request that never went through the REST server keeps
+	 * that request alive, so a later request cannot get its id and its error.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @var \SplObjectStorage|null \WP_REST_Request => \WP_Error.
+	 */
+	protected $rest_meta_errors = null;
+
+	/**
 	 * The Advanced Settings register.
 	 *
 	 * Every meta key registered here is exposed to Gutenberg via the standard
@@ -84,6 +99,8 @@ class AdvancedSettings implements ExecuteHooks {
 		$this->register_string_meta( '_seopress_robots_freeze_modified_date' );
 		$this->register_string_meta( '_seopress_robots_custom_modified_date' );
 		$this->register_url_meta( '_seopress_robots_canonical' );
+		$this->register_ai_preference_meta( AiPreferences::TRAINING );
+		$this->register_ai_preference_meta( AiPreferences::GROUNDING );
 
 		// Social tab — Facebook.
 		$this->register_string_meta( '_seopress_social_fb_title' );
@@ -171,8 +188,214 @@ class AdvancedSettings implements ExecuteHooks {
 		// a published post.
 		foreach ( get_post_types() as $post_type ) {
 			$this->register_rest_meta_visibility( $post_type );
+			$this->register_rest_meta_fallback( $post_type );
 		}
 		add_action( 'registered_post_type', array( $this, 'register_rest_meta_visibility' ) );
+		add_action( 'registered_post_type', array( $this, 'register_rest_meta_fallback' ) );
+
+		// Errors of save_rest_meta_without_schema(), returned with the response.
+		add_filter( 'rest_request_after_callbacks', array( $this, 'return_rest_meta_errors' ), 10, 3 );
+	}
+
+	/**
+	 * Save the SEO metas sent to /wp/v2 for a post type whose REST schema has
+	 * no `meta` field.
+	 *
+	 * Core adds that field to a custom post type only when it supports
+	 * `custom-fields` (posts, pages and attachments always have it), and
+	 * ignores the `meta` sent to a route without it. The Block Editor sidebar
+	 * saves the SEO fields through that field alone (SyncMetaToEditor), so on
+	 * such a post type the post saved and the SEO fields were lost.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param string $post_type Post type name.
+	 *
+	 * @return void
+	 */
+	public function register_rest_meta_fallback( $post_type ) {
+		add_filter( "rest_pre_insert_{$post_type}", array( $this, 'validate_rest_meta_without_schema' ), 10, 2 );
+		add_action( "rest_after_insert_{$post_type}", array( $this, 'save_rest_meta_without_schema' ), 5, 2 );
+	}
+
+	/**
+	 * Fail a /wp/v2 write whose SEO metas do not match their registered
+	 * schema, on a post type whose REST schema has no `meta` field.
+	 *
+	 * Core validates the metas after the post is saved and returns the error
+	 * before `rest_after_insert_{$post_type}` and `wp_after_insert_post` fire.
+	 * The metas of such a post type are only written on the first of these
+	 * actions, which cannot fail the request: checking them here, before the
+	 * post is saved, keeps the callbacks of both actions (PRO's among them)
+	 * from running for a save that is then reported as failed. The post is
+	 * not saved either, where core would have saved it.
+	 *
+	 * Same check as WP_REST_Meta_Fields::update_value(). A `null` (reset) is
+	 * left to it: it validates the stored value, which a new post does not
+	 * have yet.
+	 *
+	 * Not on the autosave route: it runs this filter too, but never writes
+	 * these metas, and it saves the filter's return value without checking
+	 * for an error.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param \stdClass|\WP_Error $prepared_post The post about to be saved.
+	 * @param \WP_REST_Request    $request       The request.
+	 *
+	 * @return \stdClass|\WP_Error
+	 */
+	public function validate_rest_meta_without_schema( $prepared_post, $request ) {
+		if ( is_wp_error( $prepared_post ) || ! $request instanceof \WP_REST_Request ) {
+			return $prepared_post;
+		}
+
+		if ( '/autosaves' === substr( untrailingslashit( $request->get_route() ), -10 ) ) {
+			return $prepared_post;
+		}
+
+		$post_type = substr( current_filter(), strlen( 'rest_pre_insert_' ) );
+		$seo_meta  = $this->get_seo_meta_without_schema( $post_type, $request );
+
+		if ( empty( $seo_meta ) ) {
+			return $prepared_post;
+		}
+
+		$fields = new \WP_REST_Post_Meta_Fields( $post_type );
+		$schema = $fields->get_field_schema();
+		$error  = new \WP_Error();
+
+		foreach ( $seo_meta as $name => $value ) {
+			if ( null === $value || ! isset( $schema['properties'][ $name ] ) ) {
+				continue;
+			}
+
+			$is_valid = rest_validate_value_from_schema( $value, $schema['properties'][ $name ], 'meta.' . $name );
+
+			if ( is_wp_error( $is_valid ) ) {
+				$is_valid->add_data( array( 'status' => 400 ) );
+				$error->merge_from( $is_valid );
+			}
+		}
+
+		return $error->has_errors() ? $error : $prepared_post;
+	}
+
+	/**
+	 * Write the SEO metas of a /wp/v2 write core ignored, as core would have.
+	 *
+	 * Only the SEOPress keys, free and PRO: the other plugins' metas stay as
+	 * the post type declared them. Core's own meta handler writes them, so the
+	 * registered schema, sanitizer and `auth_callback` apply.
+	 *
+	 * Runs early on `rest_after_insert_{$post_type}`, so other callbacks of
+	 * that action read the new values, as they do after core's own write.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param \WP_Post         $post    The post inserted or updated.
+	 * @param \WP_REST_Request $request The request.
+	 *
+	 * @return void
+	 */
+	public function save_rest_meta_without_schema( $post, $request ) {
+		if ( ! $post instanceof \WP_Post || ! $request instanceof \WP_REST_Request ) {
+			return;
+		}
+
+		$seo_meta = $this->get_seo_meta_without_schema( $post->post_type, $request );
+
+		if ( empty( $seo_meta ) ) {
+			return;
+		}
+
+		$fields = new \WP_REST_Post_Meta_Fields( $post->post_type );
+		$result = $fields->update_value( $seo_meta, $post->ID );
+
+		if ( is_wp_error( $result ) ) {
+			if ( null === $this->rest_meta_errors ) {
+				$this->rest_meta_errors = new \SplObjectStorage();
+			}
+
+			$this->rest_meta_errors[ $request ] = $result;
+		}
+	}
+
+	/**
+	 * The SEOPress metas of a /wp/v2 write that core ignores, because the
+	 * post type's REST schema has no `meta` field.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param string           $post_type Post type name.
+	 * @param \WP_REST_Request $request   The request.
+	 *
+	 * @return array<string, mixed> Meta key => value, empty when core writes
+	 *                              the metas itself or none are SEOPress's.
+	 */
+	protected function get_seo_meta_without_schema( $post_type, $request ) {
+		$meta = $request['meta'];
+
+		if ( ! is_array( $meta ) || empty( $meta ) ) {
+			return array();
+		}
+
+		$post_type_object = get_post_type_object( $post_type );
+		$controller       = $post_type_object ? $post_type_object->get_rest_controller() : null;
+
+		if ( ! $controller instanceof \WP_REST_Posts_Controller ) {
+			return array();
+		}
+
+		$schema = $controller->get_item_schema();
+
+		// Core writes them.
+		if ( ! empty( $schema['properties']['meta'] ) ) {
+			return array();
+		}
+
+		$restricted = $this->get_restricted_meta_keys();
+		$seo_meta   = array();
+
+		foreach ( $meta as $meta_key => $value ) {
+			$meta_key = (string) $meta_key;
+
+			if ( isset( $restricted[ $meta_key ] ) || 0 === strpos( $meta_key, '_seopress_' ) ) {
+				$seo_meta[ $meta_key ] = $value;
+			}
+		}
+
+		return $seo_meta;
+	}
+
+	/**
+	 * Return the error of a meta write save_rest_meta_without_schema() made.
+	 *
+	 * The action it runs on cannot fail the request, so the error is returned
+	 * here, as the response. validate_rest_meta_without_schema() already
+	 * failed the request on an invalid value; what is left is what only the
+	 * write can tell, such as a reset to `null` over an invalid stored value
+	 * or a database error. Unlike core, the post is saved and the callbacks
+	 * of `rest_after_insert_{$post_type}` and `wp_after_insert_post` have run
+	 * by then.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param \WP_REST_Response|\WP_Error|mixed $response The response.
+	 * @param array                             $handler  The matched route handler.
+	 * @param \WP_REST_Request                  $request  The request.
+	 *
+	 * @return \WP_REST_Response|\WP_Error|mixed
+	 */
+	public function return_rest_meta_errors( $response, $handler, $request ) { // phpcs:ignore -- $handler is required by the filter signature.
+		if ( null === $this->rest_meta_errors || ! $request instanceof \WP_REST_Request || ! $this->rest_meta_errors->contains( $request ) ) {
+			return $response;
+		}
+
+		$error = $this->rest_meta_errors[ $request ];
+		$this->rest_meta_errors->detach( $request );
+
+		return is_wp_error( $response ) ? $response : $error;
 	}
 
 	/**
@@ -355,6 +578,36 @@ class AdvancedSettings implements ExecuteHooks {
 				'type'              => 'string',
 				'auth_callback'     => array( $this, 'meta_auth' ),
 				'sanitize_callback' => '_seopress_titles_desc' === $key ? 'sanitize_textarea_field' : 'sanitize_text_field',
+			)
+		);
+	}
+
+	/**
+	 * Register a Bing AI preference meta key: one of the values Bing documents,
+	 * or an empty string to follow the post type, as the robots route stores it.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param string $preference AiPreferences::TRAINING or AiPreferences::GROUNDING.
+	 *
+	 * @return void
+	 */
+	protected function register_ai_preference_meta( $preference ) {
+		$key = AiPreferences::get_meta_key( $preference );
+
+		$this->restricted_meta_keys[ $key ] = 'GLOBAL';
+
+		register_post_meta(
+			'',
+			$key,
+			array(
+				'show_in_rest'      => true,
+				'single'            => true,
+				'type'              => 'string',
+				'auth_callback'     => array( $this, 'meta_auth' ),
+				'sanitize_callback' => function ( $value ) use ( $preference ) {
+					return AiPreferences::sanitize( $preference, $value );
+				},
 			)
 		);
 	}
@@ -583,7 +836,7 @@ class AdvancedSettings implements ExecuteHooks {
 	 * @return bool
 	 */
 	public static function role_is_blocked_on( $post_type, $area ) {
-		if ( ! is_string( $post_type ) || ! function_exists( 'seopress_metabox_role_is_blocked' ) ) {
+		if ( ! is_string( $post_type ) || ! function_exists( 'seopress_metabox_role_restriction_applies' ) ) {
 			return false;
 		}
 
@@ -599,7 +852,11 @@ class AdvancedSettings implements ExecuteHooks {
 			return false;
 		}
 
-		return seopress_metabox_role_is_blocked( $area );
+		// The role restrictions alone, not the site-wide "Disable the content
+		// analysis" setting: that one turns a feature off, it does not make
+		// the target keywords read-only for an import, WP-CLI or the post
+		// deletion. See seopress_metabox_role_restriction_applies().
+		return seopress_metabox_role_restriction_applies( $area );
 	}
 
 	/**

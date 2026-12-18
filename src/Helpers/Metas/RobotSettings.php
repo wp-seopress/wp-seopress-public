@@ -149,6 +149,33 @@ abstract class RobotSettings {
 	}
 
 	/**
+	 * The select of an AI preference (training or grounding).
+	 *
+	 * Its first option follows the post type, and says what that is.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param string|false $post_type  The post type.
+	 * @param string       $preference AiPreferences::TRAINING or AiPreferences::GROUNDING.
+	 *
+	 * @return array
+	 */
+	protected static function get_ai_preference_field( $post_type, $preference ) {
+		$inherited = $post_type ? AiPreferences::get_post_type_default( $post_type, $preference ) : '';
+
+		return array(
+			'key'         => AiPreferences::get_meta_key( $preference ),
+			'type'        => 'select',
+			'use_default' => false,
+			'default'     => '',
+			'label'       => AiPreferences::get_label( $preference ),
+			'description' => AiPreferences::get_description( $preference ),
+			'options'     => AiPreferences::get_options( $preference, $inherited ),
+			'visible'     => true,
+		);
+	}
+
+	/**
 	 * The getMetaKeys function.
 	 *
 	 * @since 5.0.0
@@ -210,6 +237,8 @@ abstract class RobotSettings {
 				'label'       => __( 'Do not index images for this page (noimageindex)', 'wp-seopress' ),
 				'visible'     => true,
 			),
+			self::get_ai_preference_field( $post_type, AiPreferences::TRAINING ),
+			self::get_ai_preference_field( $post_type, AiPreferences::GROUNDING ),
 			array(
 				'key'         => '_seopress_robots_canonical',
 				'type'        => 'input',

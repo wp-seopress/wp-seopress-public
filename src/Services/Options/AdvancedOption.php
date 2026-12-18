@@ -456,6 +456,18 @@ class AdvancedOption {
 	}
 
 	/**
+	 * Whether the content analysis is turned off for every user, administrators
+	 * included ("1" when it is). Read through seopress_content_analysis_is_enabled().
+	 *
+	 * @since 10.5.2
+	 *
+	 * @return string|null
+	 */
+	public function getAppearanceContentAnalysisDisable() { // phpcs:ignore WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid -- Same naming as the other getters of this class.
+		return $this->searchOptionByKey( 'seopress_advanced_appearance_content_analysis_disable' );
+	}
+
+	/**
 	 * The getAppearanceUniversalMetaboxFrontendDisable function.
 	 *
 	 * @since 9.8.1

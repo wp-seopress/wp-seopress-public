@@ -429,6 +429,8 @@ function seopress_display_seo_metaboxe() {
 			$seopress_robots_imageindex = get_post_meta( $post->ID, '_seopress_robots_imageindex', true );
 		}
 
+		$seopress_ai_preferences = \SEOPress\Helpers\Metas\AiPreferences::get_form_state( 'post', $post->ID, (string) get_post_type( $post ) );
+
 		$seopress_robots_canonical                 = get_post_meta( $post->ID, '_seopress_robots_canonical', true );
 		$seopress_robots_primary_cat               = get_post_meta( $post->ID, '_seopress_robots_primary_cat', true );
 		$seopress_robots_freeze_modified_date      = get_post_meta( $post->ID, '_seopress_robots_freeze_modified_date', true );
@@ -528,6 +530,7 @@ function seopress_display_seo_metaboxe() {
 				} else {
 					delete_post_meta( $post_id, '_seopress_robots_snippet' );
 				}
+				\SEOPress\Helpers\Metas\AiPreferences::save_submitted( 'post', $post_id, wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only the two AI preference fields are read, each checked against a list of values.
 				if ( ! empty( $_POST['seopress_robots_canonical'] ) ) {
 					update_post_meta( $post_id, '_seopress_robots_canonical', sanitize_url( $_POST['seopress_robots_canonical'] ) );
 				} else {

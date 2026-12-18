@@ -14,8 +14,6 @@ return array(
     'SEOPress\\Vendor\\Psr\\Cache\\' => array($vendorDir . '/psr/cache/src'),
     'SEOPress\\Vendor\\ParagonIE\\ConstantTime\\' => array($vendorDir . '/paragonie/constant_time_encoding/src'),
     'SEOPress\\Vendor\\Monolog\\' => array($vendorDir . '/monolog/monolog/src/Monolog'),
-    'SEOPress\\Vendor\\MatthiasMullie\\PathConverter\\' => array($vendorDir . '/matthiasmullie/path-converter/src'),
-    'SEOPress\\Vendor\\MatthiasMullie\\Minify\\' => array($vendorDir . '/matthiasmullie/minify/src'),
     'SEOPress\\Vendor\\GuzzleHttp\\Psr7\\' => array($vendorDir . '/guzzlehttp/psr7/src'),
     'SEOPress\\Vendor\\GuzzleHttp\\Promise\\' => array($vendorDir . '/guzzlehttp/promises/src'),
     'SEOPress\\Vendor\\GuzzleHttp\\' => array($vendorDir . '/guzzlehttp/guzzle/src'),

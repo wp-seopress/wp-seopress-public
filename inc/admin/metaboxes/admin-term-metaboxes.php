@@ -164,6 +164,8 @@ function seopress_display_seo_term_metaboxe() {
 			$seopress_robots_imageindex = get_term_meta( $term->term_id, '_seopress_robots_imageindex', true );
 		}
 
+		$seopress_ai_preferences = \SEOPress\Helpers\Metas\AiPreferences::get_form_state( 'term', $term->term_id, $term->taxonomy );
+
 		$seopress_robots_canonical                 = get_term_meta( $term->term_id, '_seopress_robots_canonical', true );
 		$seopress_robots_freeze_modified_date      = '';
 		$seopress_robots_custom_modified_date      = '';
@@ -245,6 +247,7 @@ function seopress_display_seo_term_metaboxe() {
 			} else {
 				delete_term_meta( $term_id, '_seopress_robots_snippet', '' );
 			}
+			\SEOPress\Helpers\Metas\AiPreferences::save_submitted( 'term', $term_id, wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only the two AI preference fields are read, each checked against a list of values.
 			if ( ! empty( $_POST['seopress_robots_canonical'] ) ) {
 				update_term_meta( $term_id, '_seopress_robots_canonical', sanitize_url( $_POST['seopress_robots_canonical'] ) );
 			} else {

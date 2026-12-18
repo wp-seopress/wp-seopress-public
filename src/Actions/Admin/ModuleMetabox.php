@@ -245,6 +245,12 @@ class ModuleMetabox implements ExecuteHooks {
 			'_seopress_robots_breadcrumbs'         => 'text',
 			'_seopress_robots_freeze_modified_date' => 'text',
 			'_seopress_robots_custom_modified_date' => 'text',
+			'_seopress_robots_ai_training'         => function ( $raw ) {
+				return \SEOPress\Helpers\Metas\AiPreferences::sanitize( \SEOPress\Helpers\Metas\AiPreferences::TRAINING, $raw );
+			},
+			'_seopress_robots_ai_grounding'        => function ( $raw ) {
+				return \SEOPress\Helpers\Metas\AiPreferences::sanitize( \SEOPress\Helpers\Metas\AiPreferences::GROUNDING, $raw );
+			},
 			// Redirections (per-post) tab.
 			'_seopress_redirections_value'         => 'url',
 			'_seopress_redirections_enabled'       => 'text',
@@ -748,6 +754,15 @@ class ModuleMetabox implements ExecuteHooks {
 					'GLOBAL'           => seopress_metabox_role_is_blocked( 'GLOBAL' ),
 					'CONTENT_ANALYSIS' => seopress_metabox_role_is_blocked( 'CONTENT_ANALYSIS' ),
 				),
+				// The Advanced > Security restrictions alone, without the
+				// site-wide "Disable the content analysis" setting. With the
+				// analysis off, the Content Analysis tab keeps its other views
+				// (Inspect URL, Internal Linking, Indexing history) for a user
+				// these restrictions do not block.
+				'ROLES_RESTRICTED_FOR_USER' => array(
+					'GLOBAL'           => seopress_metabox_role_restriction_applies( 'GLOBAL' ),
+					'CONTENT_ANALYSIS' => seopress_metabox_role_restriction_applies( 'CONTENT_ANALYSIS' ),
+				),
 				'OPTIONS'                   => array(
 					/**
 					 * Filter whether the AI generation buttons are exposed in the
@@ -762,11 +777,17 @@ class ModuleMetabox implements ExecuteHooks {
 					 * @param bool     $enabled Whether AI buttons are enabled.
 					 * @param int|null $post_id The current post ID, if any.
 					 */
-					'AI' => apply_filters(
+					'AI'               => apply_filters(
 						'seopress_metabox_options_ai',
 						seopress_get_service( 'ToggleOption' )->getToggleAi() === '1' ? true : false,
 						$post_id
 					),
+					// False when the content analysis is turned off for the
+					// whole site: the metabox then skips the rendered-page
+					// download the analysis and the snippet preview share.
+					// The Content Analysis tab itself follows
+					// ROLES_BLOCKED_FOR_USER, which is true in that case.
+					'CONTENT_ANALYSIS' => seopress_content_analysis_is_enabled(),
 				),
 				// Per-user capability flags. Nested so wp_localize_script
 				// does not cast their booleans to strings (it only stringifies
@@ -811,14 +832,20 @@ class ModuleMetabox implements ExecuteHooks {
 				// /title-description-metas REST endpoint. SWRConfig wires
 				// this into the SWR cache as fallback data.
 				'INITIAL_DATA'              => $post_id ? array(
-					'titleDescription'   => array(
+					'titleDescription'          => array(
 						'title'       => html_entity_decode( (string) get_post_meta( $post_id, '_seopress_titles_title', true ), ENT_QUOTES | ENT_XML1, 'UTF-8' ),
 						'description' => html_entity_decode( (string) get_post_meta( $post_id, '_seopress_titles_desc', true ), ENT_QUOTES | ENT_XML1, 'UTF-8' ),
 					),
 					// Lets the tab navigation flag the Redirection tab when a
 					// redirect is already enabled, so the user knows without
 					// opening it (a hidden redirect skews the content analysis).
-					'redirectionEnabled' => 'yes' === get_post_meta( $post_id, '_seopress_redirections_enabled', true ), // phpcs:ignore
+					'redirectionEnabled'        => 'yes' === get_post_meta( $post_id, '_seopress_redirections_enabled', true ), // phpcs:ignore
+					// The Titles & Metas templates the front end applies to
+					// this post. With the content analysis turned off, the
+					// rendered page is not downloaded, so the snippet preview
+					// resolves these when the post has no title or description
+					// of its own.
+					'titleDescriptionTemplates' => $this->getPreviewTemplates( $post_id ),
 				) : null,
 			),
 			$args_localize
@@ -1104,6 +1131,46 @@ class ModuleMetabox implements ExecuteHooks {
 		}
 
 		return 'elsewhere';
+	}
+
+	/**
+	 * The Titles & Metas templates the front end applies to a post with no
+	 * title or description of its own.
+	 *
+	 * The templates of its post type, except on the static front page, which
+	 * the front end titles with the Home templates when they are not blank
+	 * (options-titles-metas.php, "STATIC HOMEPAGE"). Title and description
+	 * are decided separately, as they are there.
+	 *
+	 * @since 10.5.2
+	 *
+	 * @param int $post_id Post edited.
+	 *
+	 * @return array{title:string,description:string}
+	 */
+	protected function getPreviewTemplates( $post_id ) { // phpcs:ignore -- camelCase is the convention for this class.
+		$titles    = seopress_get_service( 'TitleOption' );
+		$templates = array(
+			'title'       => (string) $titles->getSingleCptTitle( $post_id ),
+			'description' => (string) $titles->getSingleCptDesc( $post_id ),
+		);
+
+		if ( ! \SEOPress\Helpers\StaticPages::matches( $post_id ) ) {
+			return $templates;
+		}
+
+		$home = array(
+			'title'       => (string) $titles->getHomeSiteTitle(),
+			'description' => (string) $titles->getHomeDescriptionTitle(),
+		);
+
+		foreach ( $home as $key => $template ) {
+			if ( '' !== trim( $template ) ) {
+				$templates[ $key ] = $template;
+			}
+		}
+
+		return $templates;
 	}
 
 	/**

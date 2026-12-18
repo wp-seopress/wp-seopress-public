@@ -6,7 +6,7 @@ Tags: seo, ai seo, schema, xml sitemap, google search console
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 10.5.1
+Stable tag: 10.5.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -316,6 +316,11 @@ By using our contact form (select Misc as subject), or directly from <a href="ht
 11. Schema metabox
 
 == Changelog ==
+= 10.5.2 =
+FIX Block editor: the SEO fields of a custom post type without custom fields support are saved with the post again
+FIX Redirections: a post redirection saved from the block editor with the default "301 Moved Permanently" and "All" now redirects. Posts already saved this way start sending a permanent 301, which browsers cache, as soon as the site updates
+FIX XML sitemaps: posts modified in the same second are no longer listed twice or left out, and the sitemap index no longer counts products hidden from the catalog
+
 = 10.5.1 =
 NEW Mosaic Builder: the SEO settings open from a button inside the Mosaic template editor
 NEW Search Console: "Inspect URL with Google" bulk action in the post lists, run in the background (PRO)

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T13:21:51+00:00\n"
+"POT-Creation-Date: 2026-12-18T15:04:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: wp-seopress\n"
@@ -49,7 +49,7 @@ msgstr ""
 #: inc/admin/metaboxes/admin-metaboxes.php:377
 #: inc/admin/page-builders/gutenberg/blocks.php:26
 #: inc/functions/options-advanced-admin.php:1036
-#: src/Actions/Abilities/AbilitiesApi.php:94
+#: src/Actions/Abilities/AbilitiesApi.php:95
 #: src/Actions/Admin/ModuleAdminHeader.php:141
 #: src/Actions/Admin/ModuleMetabox.php:104
 #: src/Services/I18nUniversalMetabox.php:466
@@ -129,7 +129,7 @@ msgstr ""
 #: src/Actions/Admin/ModuleSettings.php:202
 #: src/Services/I18nUniversalMetabox.php:446
 #: public/admin/settings.js:1
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 #: public/admin/settings/891.8316a238c6f25edb7104.js:1
 #: public/admin/wizard/index.js:1
 msgid "Advanced"
@@ -170,7 +170,7 @@ msgstr ""
 #: inc/admin/admin-dyn-variables-helper.php:44
 #: inc/admin/metaboxes/admin-metaboxes-form.php:149
 #: src/Tags/PostTitle.php:25
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Post Title"
 msgstr ""
 
@@ -378,7 +378,7 @@ msgid "Current month in digital format"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:97
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Target keyword"
 msgstr ""
 
@@ -395,17 +395,17 @@ msgid "Alternative site title"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:103
-#: src/Data/CommandPaletteIndex.php:148
+#: src/Data/CommandPaletteIndex.php:149
 msgid "Knowledge Graph type"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:104
-#: src/Data/CommandPaletteIndex.php:149
+#: src/Data/CommandPaletteIndex.php:150
 msgid "Knowledge Graph name"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:105
-#: src/Data/CommandPaletteIndex.php:154
+#: src/Data/CommandPaletteIndex.php:155
 msgid "Knowledge Graph legal name"
 msgstr ""
 
@@ -414,17 +414,17 @@ msgid "Knowledge Graph description"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:107
-#: src/Data/CommandPaletteIndex.php:150
+#: src/Data/CommandPaletteIndex.php:151
 msgid "Knowledge Graph image / logo"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:108
-#: src/Data/CommandPaletteIndex.php:152
+#: src/Data/CommandPaletteIndex.php:153
 msgid "Knowledge Graph email"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:109
-#: src/Data/CommandPaletteIndex.php:151
+#: src/Data/CommandPaletteIndex.php:152
 msgid "Knowledge Graph phone number"
 msgstr ""
 
@@ -437,85 +437,85 @@ msgid "Knowledge Graph contact option"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:112
-#: src/Data/CommandPaletteIndex.php:157
+#: src/Data/CommandPaletteIndex.php:158
 msgid "Knowledge Graph street address"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:113
-#: src/Data/CommandPaletteIndex.php:158
+#: src/Data/CommandPaletteIndex.php:159
 msgid "Knowledge Graph city"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:114
-#: src/Data/CommandPaletteIndex.php:159
+#: src/Data/CommandPaletteIndex.php:160
 msgid "Knowledge Graph region"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:115
-#: src/Data/CommandPaletteIndex.php:160
+#: src/Data/CommandPaletteIndex.php:161
 msgid "Knowledge Graph postal code"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:116
-#: src/Data/CommandPaletteIndex.php:161
+#: src/Data/CommandPaletteIndex.php:162
 msgid "Knowledge Graph country"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:117
-#: src/Data/CommandPaletteIndex.php:155
+#: src/Data/CommandPaletteIndex.php:156
 msgid "Knowledge Graph founding date"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:118
-#: src/Data/CommandPaletteIndex.php:156
+#: src/Data/CommandPaletteIndex.php:157
 msgid "Knowledge Graph number of employees"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:119
-#: src/Data/CommandPaletteIndex.php:153
+#: src/Data/CommandPaletteIndex.php:154
 msgid "Knowledge Graph tax / VAT ID"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:120
-#: src/Data/CommandPaletteIndex.php:164
+#: src/Data/CommandPaletteIndex.php:165
 msgid "Facebook page URL"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:121
-#: src/Data/CommandPaletteIndex.php:165
+#: src/Data/CommandPaletteIndex.php:166
 msgid "X / Twitter URL"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:122
-#: src/Data/CommandPaletteIndex.php:166
+#: src/Data/CommandPaletteIndex.php:167
 #: src/Tags/Schema/SocialAccount/Instagram.php:23
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Instagram URL"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:123
-#: src/Data/CommandPaletteIndex.php:167
+#: src/Data/CommandPaletteIndex.php:168
 #: src/Tags/Schema/SocialAccount/Youtube.php:23
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "YouTube URL"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:124
-#: src/Data/CommandPaletteIndex.php:168
+#: src/Data/CommandPaletteIndex.php:169
 #: src/Tags/Schema/SocialAccount/Linkedin.php:23
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "LinkedIn URL"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:125
-#: src/Data/CommandPaletteIndex.php:169
+#: src/Data/CommandPaletteIndex.php:170
 #: src/Tags/Schema/SocialAccount/Pinterest.php:23
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Pinterest URL"
 msgstr ""
 
 #: inc/admin/admin-dyn-variables-helper.php:126
-#: src/Data/CommandPaletteIndex.php:170
+#: src/Data/CommandPaletteIndex.php:171
 msgid "Additional accounts (sameAs)"
 msgstr ""
 
@@ -655,7 +655,7 @@ msgstr ""
 #: inc/admin/metaboxes/admin-metaboxes-form.php:128
 #: src/Services/I18nUniversalMetabox.php:61
 #: src/Services/I18nUniversalMetabox.php:482
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Title"
 msgstr ""
 
@@ -698,7 +698,7 @@ msgstr ""
 #: src/Services/I18nUniversalMetabox.php:486
 #: public/admin/settings.js:1
 #: public/admin/settings/163.2d6f46d63b9f1d4a5773.js:1
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 #: public/admin/wizard/index.js:9
 msgid "Meta description"
 msgstr ""
@@ -761,12 +761,12 @@ msgstr ""
 
 #: inc/admin/metaboxes/admin-metaboxes-form.php:297
 #: inc/admin/metaboxes/admin-metaboxes-form.php:308
-#: src/Helpers/Metas/RobotSettings.php:185
+#: src/Helpers/Metas/RobotSettings.php:212
 msgid "A page set to noindex is also removed from the XML and HTML sitemaps."
 msgstr ""
 
 #: inc/admin/metaboxes/admin-metaboxes-form.php:307
-#: src/Helpers/Metas/RobotSettings.php:184
+#: src/Helpers/Metas/RobotSettings.php:211
 msgid "Search engine indexing"
 msgstr ""
 
@@ -814,32 +814,32 @@ msgstr ""
 msgid "By checking this option, you will add a meta robots tag with the value \"nosnippet\"."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:352
-#: inc/admin/metaboxes/admin-metaboxes-form.php:353
-#: inc/admin/metaboxes/admin-metaboxes-form.php:359
+#: inc/admin/metaboxes/admin-metaboxes-form.php:372
+#: inc/admin/metaboxes/admin-metaboxes-form.php:373
+#: inc/admin/metaboxes/admin-metaboxes-form.php:379
 #: inc/admin/migrate/MigrationTools.php:43
 #: src/Helpers/ContentAnalysis.php:596
-#: src/Helpers/Metas/RobotSettings.php:219
+#: src/Helpers/Metas/RobotSettings.php:248
 #: src/Helpers/Metas/TermRobotSettings.php:75
 #: src/Services/I18nUniversalMetabox.php:409
 #: src/Services/I18nUniversalMetabox.php:991
 #: public/admin/settings/163.2d6f46d63b9f1d4a5773.js:1
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 #: public/admin/wizard/index.js:9
 msgid "Canonical URL"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:353
+#: inc/admin/metaboxes/admin-metaboxes-form.php:373
 msgid "A canonical URL is the URL of the page that Google thinks is most representative from a set of duplicate pages on your site. <br>For example, if you have URLs for the same page (for example: example.com?dress=1234 and example.com/dresses/1234), Google chooses one as canonical. <br>Note that the pages do not need to be absolutely identical; minor changes in sorting or filtering of list pages do not make the page unique (for example, sorting by price or filtering by item color). The canonical can be in a different domain than a duplicate."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:358
-#: src/Helpers/Metas/RobotSettings.php:217
+#: inc/admin/metaboxes/admin-metaboxes-form.php:378
+#: src/Helpers/Metas/RobotSettings.php:246
 #: src/Helpers/Metas/TermRobotSettings.php:73
 msgid "Default value: "
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:370
+#: inc/admin/metaboxes/admin-metaboxes-form.php:390
 #: src/Helpers/ContentAnalysis.php:606
 #: src/Services/I18nUniversalMetabox.php:290
 #: src/Services/I18nUniversalMetabox.php:1007
@@ -847,336 +847,336 @@ msgid "Last modified date"
 msgstr ""
 
 #. translators: %s current post modified date
-#: inc/admin/metaboxes/admin-metaboxes-form.php:378
+#: inc/admin/metaboxes/admin-metaboxes-form.php:398
 msgid "Current modified date: %s"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:388
+#: inc/admin/metaboxes/admin-metaboxes-form.php:408
 msgid "Freeze the last modified date <strong>(recommended for minor updates)</strong>"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:389
+#: inc/admin/metaboxes/admin-metaboxes-form.php:409
 #: src/Services/I18nUniversalMetabox.php:1009
 msgid "Freeze last modified date"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:389
+#: inc/admin/metaboxes/admin-metaboxes-form.php:409
 msgid "Enable this option to prevent the last modified date from being updated when you save this post. <br>This is recommended for minor updates like fixing typos, formatting changes, or copyright updates that don't constitute significant content changes. <br>Google recommends only updating the lastmod date for significant content updates."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:395
-#: src/Helpers/Metas/RobotSettings.php:253
+#: inc/admin/metaboxes/admin-metaboxes-form.php:415
+#: src/Helpers/Metas/RobotSettings.php:282
 msgid "Set a custom last modified date"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:402
-#: src/Helpers/Metas/RobotSettings.php:254
+#: inc/admin/metaboxes/admin-metaboxes-form.php:422
+#: src/Helpers/Metas/RobotSettings.php:283
 msgid "Override the last modified date with a custom value. Leave empty to use the current post modified date."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:424
+#: inc/admin/metaboxes/admin-metaboxes-form.php:444
 msgid "LinkedIn, Instagram, WhatsApp and Pinterest use the same social metadata as Facebook. X does the same if no X Cards tags are defined below."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:427
+#: inc/admin/metaboxes/admin-metaboxes-form.php:447
 #: src/Services/I18nUniversalMetabox.php:928
 msgid "Ask Facebook to update its cache"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:436
-#: inc/admin/metaboxes/admin-metaboxes-form.php:437
-#: inc/admin/metaboxes/admin-metaboxes-form.php:446
+#: inc/admin/metaboxes/admin-metaboxes-form.php:456
+#: inc/admin/metaboxes/admin-metaboxes-form.php:457
+#: inc/admin/metaboxes/admin-metaboxes-form.php:466
 #: src/Helpers/Metas/SocialSettings.php:27
 msgid "Facebook Title"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:437
+#: inc/admin/metaboxes/admin-metaboxes-form.php:457
 msgid "The Facebook title for sharing. If empty, the meta title will be used."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:445
+#: inc/admin/metaboxes/admin-metaboxes-form.php:465
 #: src/Helpers/Metas/SocialSettings.php:24
 msgid "Enter your Facebook title"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:453
-#: inc/admin/metaboxes/admin-metaboxes-form.php:454
-#: inc/admin/metaboxes/admin-metaboxes-form.php:463
+#: inc/admin/metaboxes/admin-metaboxes-form.php:473
+#: inc/admin/metaboxes/admin-metaboxes-form.php:474
+#: inc/admin/metaboxes/admin-metaboxes-form.php:483
 #: src/Helpers/Metas/SocialSettings.php:36
 msgid "Facebook description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:454
+#: inc/admin/metaboxes/admin-metaboxes-form.php:474
 msgid "The Facebook description for sharing. If empty, the meta description will be used."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:462
+#: inc/admin/metaboxes/admin-metaboxes-form.php:482
 #: src/Helpers/Metas/SocialSettings.php:33
 msgid "Enter your Facebook description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:467
-#: inc/admin/metaboxes/admin-metaboxes-form.php:472
+#: inc/admin/metaboxes/admin-metaboxes-form.php:487
+#: inc/admin/metaboxes/admin-metaboxes-form.php:492
 msgid "Facebook Thumbnail"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:471
-#: inc/admin/metaboxes/admin-metaboxes-form.php:606
+#: inc/admin/metaboxes/admin-metaboxes-form.php:491
+#: inc/admin/metaboxes/admin-metaboxes-form.php:626
 #: src/Helpers/Metas/SocialSettings.php:42
 #: src/Helpers/Metas/SocialSettings.php:92
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Select your default thumbnail"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:476
+#: inc/admin/metaboxes/admin-metaboxes-form.php:496
 #: src/Helpers/Metas/SocialSettings.php:47
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Minimum size: 200x200px, ideal ratio 1.91:1, 8Mb max. (e.g. 1640x856px or 3280x1712px for retina screens)"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:486
-#: inc/admin/metaboxes/admin-metaboxes-form.php:621
+#: inc/admin/metaboxes/admin-metaboxes-form.php:506
+#: inc/admin/metaboxes/admin-metaboxes-form.php:641
 #: public/admin/settings.js:1
 msgid "Upload an Image"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:492
+#: inc/admin/metaboxes/admin-metaboxes-form.php:512
 #: src/Services/I18nUniversalMetabox.php:939
 msgid "Facebook Preview"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:496
+#: inc/admin/metaboxes/admin-metaboxes-form.php:516
 #: src/Services/I18nUniversalMetabox.php:940
 msgid "This is what your post will look like in Facebook. You have to publish your post to get the Facebook Preview."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:500
+#: inc/admin/metaboxes/admin-metaboxes-form.php:520
 msgid "The Social Networks feature is disabled. Still seing informations from the FB Preview? You probably have social tags added by your theme or a plugin."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:505
+#: inc/admin/metaboxes/admin-metaboxes-form.php:525
 #: src/Services/I18nUniversalMetabox.php:952
 msgid "File type not supported by Facebook. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:509
+#: inc/admin/metaboxes/admin-metaboxes-form.php:529
 msgid "Minimum size for Facebook is <strong>200x200px</strong>. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:513
-#: inc/admin/metaboxes/admin-metaboxes-form.php:645
+#: inc/admin/metaboxes/admin-metaboxes-form.php:533
+#: inc/admin/metaboxes/admin-metaboxes-form.php:665
 #: src/Services/I18nUniversalMetabox.php:956
 #: src/Services/I18nUniversalMetabox.php:981
 msgid "File error. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:517
-#: inc/admin/metaboxes/admin-metaboxes-form.php:649
+#: inc/admin/metaboxes/admin-metaboxes-form.php:537
+#: inc/admin/metaboxes/admin-metaboxes-form.php:669
 msgid "Your image ratio is: "
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:518
+#: inc/admin/metaboxes/admin-metaboxes-form.php:538
 #: src/Services/I18nUniversalMetabox.php:945
 msgid "The closer to 1.91 the better."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:522
-#: inc/admin/metaboxes/admin-metaboxes-form.php:654
+#: inc/admin/metaboxes/admin-metaboxes-form.php:542
+#: inc/admin/metaboxes/admin-metaboxes-form.php:674
 msgid "File URL is not valid."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:526
+#: inc/admin/metaboxes/admin-metaboxes-form.php:546
 #: src/Services/I18nUniversalMetabox.php:946
 msgid "Your filesize is: "
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:527
+#: inc/admin/metaboxes/admin-metaboxes-form.php:547
 #: src/Services/I18nUniversalMetabox.php:947
 msgid "This is superior to 300KB. WhatsApp will not use your image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:540
+#: inc/admin/metaboxes/admin-metaboxes-form.php:560
 msgid "By "
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:573
-#: inc/admin/metaboxes/admin-metaboxes-form.php:574
-#: inc/admin/metaboxes/admin-metaboxes-form.php:583
+#: inc/admin/metaboxes/admin-metaboxes-form.php:593
+#: inc/admin/metaboxes/admin-metaboxes-form.php:594
+#: inc/admin/metaboxes/admin-metaboxes-form.php:603
 #: src/Helpers/Metas/SocialSettings.php:77
 #: src/Services/ContentAnalysis/GetContent.php:976
 #: src/Services/I18nUniversalMetabox.php:94
 msgid "X Title"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:574
+#: inc/admin/metaboxes/admin-metaboxes-form.php:594
 msgid "The X (Twitter) title for sharing. If empty, the meta title will be used."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:582
+#: inc/admin/metaboxes/admin-metaboxes-form.php:602
 #: src/Helpers/Metas/SocialSettings.php:74
 msgid "Enter your X title"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:590
-#: inc/admin/metaboxes/admin-metaboxes-form.php:591
+#: inc/admin/metaboxes/admin-metaboxes-form.php:610
+#: inc/admin/metaboxes/admin-metaboxes-form.php:611
 #: src/Helpers/Metas/SocialSettings.php:86
 #: src/Services/ContentAnalysis/GetContent.php:1030
 #: src/Services/I18nUniversalMetabox.php:95
 msgid "X Description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:591
+#: inc/admin/metaboxes/admin-metaboxes-form.php:611
 msgid "The X (Twitter) description for sharing. If empty, the meta description will be used."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:599
+#: inc/admin/metaboxes/admin-metaboxes-form.php:619
 #: src/Helpers/Metas/SocialSettings.php:83
 msgid "Enter your X description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:600
+#: inc/admin/metaboxes/admin-metaboxes-form.php:620
 msgid "X description"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:603
-#: inc/admin/metaboxes/admin-metaboxes-form.php:620
+#: inc/admin/metaboxes/admin-metaboxes-form.php:623
+#: inc/admin/metaboxes/admin-metaboxes-form.php:640
 #: src/Helpers/Metas/SocialSettings.php:95
 msgid "X Thumbnail"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:610
+#: inc/admin/metaboxes/admin-metaboxes-form.php:630
 #: src/Helpers/Metas/SocialSettings.php:97
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Minimum size: 144x144px (300x157px with large card enabled), ideal ratio 1:1 (2:1 with large card), 5Mb max."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:626
+#: inc/admin/metaboxes/admin-metaboxes-form.php:646
 #: src/Services/I18nUniversalMetabox.php:963
 msgid "X Preview"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:629
+#: inc/admin/metaboxes/admin-metaboxes-form.php:649
 #: src/Services/I18nUniversalMetabox.php:964
 msgid "This is what your post will look like in X. You have to publish your post to get the X Preview."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:632
+#: inc/admin/metaboxes/admin-metaboxes-form.php:652
 msgid "The Social Networks feature is disabled. Still seing informations from the X Preview? You probably have social tags added by your theme or a plugin."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:637
+#: inc/admin/metaboxes/admin-metaboxes-form.php:657
 #: src/Services/I18nUniversalMetabox.php:977
 msgid "File type not supported by X. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:641
+#: inc/admin/metaboxes/admin-metaboxes-form.php:661
 msgid "Minimum size for X is <strong>144x144px</strong>. Please choose another image."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:650
+#: inc/admin/metaboxes/admin-metaboxes-form.php:670
 #: src/Services/I18nUniversalMetabox.php:969
 msgid "The closer to 1 the better (with large card, 2 is better)."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:705
+#: inc/admin/metaboxes/admin-metaboxes-form.php:725
 #: inc/functions/options-advanced-admin.php:1089
 msgid "Enable redirection?"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:714
+#: inc/admin/metaboxes/admin-metaboxes-form.php:734
 msgid "Regex?"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:718
+#: inc/admin/metaboxes/admin-metaboxes-form.php:738
 msgid "Learn how to use regular expressions"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:723
+#: inc/admin/metaboxes/admin-metaboxes-form.php:743
 #: src/Helpers/Metas/RedirectionSettings.php:57
 msgid "Select a login status:"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:727
+#: inc/admin/metaboxes/admin-metaboxes-form.php:747
 #: src/Helpers/Metas/RedirectionSettings.php:61
 #: public/admin/settings/684.f0c129ca31f6bc7d121c.js:1
 msgid "All"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:730
+#: inc/admin/metaboxes/admin-metaboxes-form.php:750
 #: src/Helpers/Metas/RedirectionSettings.php:65
 msgid "Only Logged In"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:733
+#: inc/admin/metaboxes/admin-metaboxes-form.php:753
 #: src/Helpers/Metas/RedirectionSettings.php:69
 msgid "Only Not Logged In"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:739
+#: inc/admin/metaboxes/admin-metaboxes-form.php:759
 #: src/Helpers/Metas/RedirectionSettings.php:80
 msgid "Select a redirection type:"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:743
+#: inc/admin/metaboxes/admin-metaboxes-form.php:763
 #: src/Helpers/Metas/RedirectionSettings.php:84
 msgid "301 Moved Permanently"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:746
+#: inc/admin/metaboxes/admin-metaboxes-form.php:766
 #: src/Helpers/Metas/RedirectionSettings.php:88
 msgid "302 Found / Moved Temporarily"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:749
+#: inc/admin/metaboxes/admin-metaboxes-form.php:769
 #: src/Helpers/Metas/RedirectionSettings.php:92
 msgid "307 Moved Temporarily"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:753
+#: inc/admin/metaboxes/admin-metaboxes-form.php:773
 msgid "410 Gone"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:756
+#: inc/admin/metaboxes/admin-metaboxes-form.php:776
 msgid "451 Unavailable For Legal Reasons"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:762
-#: inc/admin/metaboxes/admin-metaboxes-form.php:766
+#: inc/admin/metaboxes/admin-metaboxes-form.php:782
+#: inc/admin/metaboxes/admin-metaboxes-form.php:786
 #: src/Helpers/Metas/RedirectionSettings.php:101
 msgid "URL redirection"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:765
+#: inc/admin/metaboxes/admin-metaboxes-form.php:785
 #: src/Helpers/Metas/RedirectionSettings.php:100
 msgid "Enter your new URL in absolute (e.g. https://www.example.com/)"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:770
+#: inc/admin/metaboxes/admin-metaboxes-form.php:790
 msgid "Enter some keywords to auto-complete this field against your content."
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:808
+#: inc/admin/metaboxes/admin-metaboxes-form.php:828
 msgid "Query parameters"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:811
+#: inc/admin/metaboxes/admin-metaboxes-form.php:831
 msgid "Exactly match all parameters"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:814
+#: inc/admin/metaboxes/admin-metaboxes-form.php:834
 msgid "Exclude all parameters"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:817
+#: inc/admin/metaboxes/admin-metaboxes-form.php:837
 msgid "Exclude all parameters and pass them to the redirection"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:850
-#: public/admin/settings/tab-redirection.5a1c3f7bbe5405769d7d.js:2
+#: inc/admin/metaboxes/admin-metaboxes-form.php:870
+#: public/admin/settings/tab-redirection.e43c699d2b93497c6813.js:2
 msgid "Test your URL"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes-form.php:861
+#: inc/admin/metaboxes/admin-metaboxes-form.php:881
 msgid "Need help with your redirections? Read our guide"
 msgstr ""
 
@@ -1187,12 +1187,13 @@ msgstr ""
 msgid "None (will disable this feature)"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes.php:686
+#: inc/admin/metaboxes/admin-metaboxes.php:689
 #: src/Services/ContentAnalysis/RenderContentAnalysis.php:31
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Content analysis"
 msgstr ""
 
-#: inc/admin/metaboxes/admin-metaboxes.php:718
+#: inc/admin/metaboxes/admin-metaboxes.php:721
 #: inc/admin/metaboxes/admin-term-metaboxes.php:121
 msgid "Analysis in progress..."
 msgstr ""
@@ -1290,7 +1291,7 @@ msgstr ""
 #: inc/admin/migrate/MigrationTools.php:52
 #: src/Actions/Admin/ManageColumn.php:178
 #: public/admin/settings/163.2d6f46d63b9f1d4a5773.js:1
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 #: public/admin/wizard/index.js:9
 msgid "Redirect URL"
 msgstr ""
@@ -1363,7 +1364,7 @@ msgstr ""
 #: src/Services/Admin/Notifications/Notifications.php:539
 #: src/Services/ContentAnalysis/GetContent.php:230
 #: public/admin/settings.js:1
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Learn more"
 msgstr ""
 
@@ -1630,7 +1631,7 @@ msgstr[1] ""
 
 #: inc/functions/options-advanced-admin.php:1039
 #: src/Actions/Admin/ManageColumn.php:169
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Title tag"
 msgstr ""
 
@@ -1641,7 +1642,7 @@ msgstr ""
 
 #: inc/functions/options-advanced-admin.php:1064
 #: src/Actions/Admin/ManageColumn.php:181
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Canonical"
 msgstr ""
 
@@ -1881,7 +1882,7 @@ msgstr ""
 msgid "URL rewriting is NOT enabled on your site. Select a permalink structure that is optimized for SEO (NOT Plain)."
 msgstr ""
 
-#: seopress-functions.php:2248
+#: seopress-functions.php:2314
 #: public/admin/settings.js:1
 #: public/admin/settings/684.f0c129ca31f6bc7d121c.js:1
 msgid "Save changes"
@@ -1916,488 +1917,496 @@ msgstr ""
 msgid "GO PRO!"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:95
+#: src/Actions/Abilities/AbilitiesApi.php:96
 msgid "Read and manage SEO data (titles, meta descriptions, robots directives, social metadata, content analysis)."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:118
+#: src/Actions/Abilities/AbilitiesApi.php:119
 msgid "The ID of the post, page or custom post type entry."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:129
+#: src/Actions/Abilities/AbilitiesApi.php:130
 msgid "Get post SEO title and meta description"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:130
+#: src/Actions/Abilities/AbilitiesApi.php:131
 msgid "Retrieve the custom SEO title and meta description set for a specific post, page or custom post type entry."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:138
-#: src/Actions/Abilities/AbilitiesApi.php:820
+#: src/Actions/Abilities/AbilitiesApi.php:139
+#: src/Actions/Abilities/AbilitiesApi.php:821
 msgid "The custom SEO title (empty if the global template is used)."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:142
-#: src/Actions/Abilities/AbilitiesApi.php:824
+#: src/Actions/Abilities/AbilitiesApi.php:143
+#: src/Actions/Abilities/AbilitiesApi.php:825
 msgid "The custom meta description (empty if the global template is used)."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:146
+#: src/Actions/Abilities/AbilitiesApi.php:147
 msgid "The ID of the post that was read."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:150
+#: src/Actions/Abilities/AbilitiesApi.php:151
 msgid "The title of the post itself, which is not the SEO title."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:154
+#: src/Actions/Abilities/AbilitiesApi.php:155
 msgid "The post type of the post that was read."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:158
+#: src/Actions/Abilities/AbilitiesApi.php:159
 msgid "The publication status of the post that was read."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:189
+#: src/Actions/Abilities/AbilitiesApi.php:190
 msgid "Update post SEO title and meta description"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:190
+#: src/Actions/Abilities/AbilitiesApi.php:191
 msgid "Set or clear the custom SEO title and/or meta description of a specific post. An empty string clears the value and falls back to the global template."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:198
+#: src/Actions/Abilities/AbilitiesApi.php:199
 msgid "The ID of the post to update."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:202
-#: src/Actions/Abilities/AbilitiesApi.php:881
+#: src/Actions/Abilities/AbilitiesApi.php:203
+#: src/Actions/Abilities/AbilitiesApi.php:882
 msgid "New SEO title. Pass an empty string to clear it."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:206
-#: src/Actions/Abilities/AbilitiesApi.php:885
+#: src/Actions/Abilities/AbilitiesApi.php:207
+#: src/Actions/Abilities/AbilitiesApi.php:886
 msgid "New meta description. Pass an empty string to clear it."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:245
+#: src/Actions/Abilities/AbilitiesApi.php:246
 msgid "Get post robots settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:246
+#: src/Actions/Abilities/AbilitiesApi.php:247
 msgid "Retrieve the robots/indexing directives of a post (noindex, nofollow, canonical URL, primary category, breadcrumbs, etc.)."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:251
+#: src/Actions/Abilities/AbilitiesApi.php:252
 msgid "List of robots settings as { key, value } entries."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:277
+#: src/Actions/Abilities/AbilitiesApi.php:278
 msgid "Update post robots settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:278
+#: src/Actions/Abilities/AbilitiesApi.php:279
 msgid "Update the robots/indexing directives of a post. Only the robots meta keys listed in the input schema are accepted; an unknown key is refused."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:289
+#: src/Actions/Abilities/AbilitiesApi.php:290
 msgid "Map of SEOPress robots meta keys to values, e.g. { \"_seopress_robots_index\": \"yes\", \"_seopress_robots_canonical\": \"https://example.com/\" }. \"_seopress_robots_index\" takes \"yes\" for noindex, \"index\" to index the post even when its post type is set to noindex, and \"\" to follow the setting of its post type."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:294
+#: src/Actions/Abilities/AbilitiesApi.php:295
 msgid "Primary term of the taxonomy named after the prefix: a term ID, or an empty string to remove it."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:330
+#: src/Actions/Abilities/AbilitiesApi.php:331
 msgid "Get post social settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:331
+#: src/Actions/Abilities/AbilitiesApi.php:332
 msgid "Retrieve the social (Facebook/Open Graph and X/Twitter) title, description and image metadata of a post."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:336
+#: src/Actions/Abilities/AbilitiesApi.php:337
 msgid "List of social settings as { key, value } entries."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:364
+#: src/Actions/Abilities/AbilitiesApi.php:365
 msgid "Update post social settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:365
+#: src/Actions/Abilities/AbilitiesApi.php:366
 msgid "Update the social (Facebook/Open Graph and X/Twitter) metadata of a post. Only known SEOPress social meta keys are accepted."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:376
+#: src/Actions/Abilities/AbilitiesApi.php:377
 msgid "Map of SEOPress social meta keys to values, e.g. { \"_seopress_social_fb_title\": \"...\", \"_seopress_social_fb_desc\": \"...\" }."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:411
+#: src/Actions/Abilities/AbilitiesApi.php:412
 msgid "Analyze post content"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:412
+#: src/Actions/Abilities/AbilitiesApi.php:413
 msgid "Run the SEOPress content analysis on a published post and return the SEO score, checks and recommendations. The result is stored as the latest analysis of the post, along with the target keywords it ran against."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:423
+#: src/Actions/Abilities/AbilitiesApi.php:424
 msgid "Optional comma-separated target keywords to analyze against (overrides the saved ones)."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:427
+#: src/Actions/Abilities/AbilitiesApi.php:428
 msgid "Optional rendered HTML of the post page. When it is given, the analysis uses it instead of loading the page from the server, which a CDN or firewall can block."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:435
+#: src/Actions/Abilities/AbilitiesApi.php:436
 msgid "The content analysis payload (score, checks, links, keywords)."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:492
+#: src/Actions/Abilities/AbilitiesApi.php:493
 msgid "Get global title & meta description settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:493
+#: src/Actions/Abilities/AbilitiesApi.php:494
 msgid "Retrieve the site-wide SEOPress title and meta description templates and separator configuration."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:502
+#: src/Actions/Abilities/AbilitiesApi.php:503
 msgid "The seopress_titles_option_name option contents."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:525
+#: src/Actions/Abilities/AbilitiesApi.php:526
 msgid "List posts missing SEO metadata"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:526
+#: src/Actions/Abilities/AbilitiesApi.php:527
 msgid "List the posts, pages and custom post type entries that have no custom SEO title and/or no custom meta description, so the site-wide gaps can be found without opening each post. Only posts the current user may read are returned."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:533
-#: src/Actions/Abilities/AbilitiesApi.php:953
+#: src/Actions/Abilities/AbilitiesApi.php:534
+#: src/Actions/Abilities/AbilitiesApi.php:954
 msgid "Which gap to look for: \"title\", \"description\", \"any\" of the two (default) or \"both\" at once."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:564
+#: src/Actions/Abilities/AbilitiesApi.php:565
 msgid "List posts with their content analysis score"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:565
+#: src/Actions/Abilities/AbilitiesApi.php:566
 msgid "List posts with the verdict of their last SEOPress content analysis: \"good\", \"needs_improvement\", or \"not_analyzed\" when the analysis has never run on that post. The score is read from the stored analysis, no post is re-analyzed, and only posts the current user may read are returned."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:573
+#: src/Actions/Abilities/AbilitiesApi.php:574
 msgid "The verdict of the last content analysis of this post."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:578
+#: src/Actions/Abilities/AbilitiesApi.php:579
 msgid "The distinct impact levels recorded by the last analysis, ignored checks left out (empty when never analyzed)."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:582
+#: src/Actions/Abilities/AbilitiesApi.php:583
 msgid "How many checks of the last analysis the post passes, or null when the stored analysis predates the per-check detail."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:586
+#: src/Actions/Abilities/AbilitiesApi.php:587
 msgid "How many checks the last analysis ran, ignored ones left out, or null when the stored analysis predates the per-check detail."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:658
+#: src/Actions/Abilities/AbilitiesApi.php:659
 msgid "List posts excluded from search engines"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:659
+#: src/Actions/Abilities/AbilitiesApi.php:660
 msgid "List the posts whose SEOPress robots settings carry an explicit noindex directive, so pages hidden from search engines by mistake can be found site-wide. Only posts the current user may read are returned."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:696
+#: src/Actions/Abilities/AbilitiesApi.php:697
 msgid "Get sitemap settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:697
+#: src/Actions/Abilities/AbilitiesApi.php:698
 msgid "Retrieve the XML and HTML sitemap configuration: whether the sitemaps are enabled, which post types and taxonomies are included, and the related display options."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:702
+#: src/Actions/Abilities/AbilitiesApi.php:703
 msgid "The seopress_xml_sitemap_option_name option contents."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:723
+#: src/Actions/Abilities/AbilitiesApi.php:724
 msgid "Get Instant Indexing settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:724
+#: src/Actions/Abilities/AbilitiesApi.php:725
 msgid "Retrieve the Instant Indexing (IndexNow and Google Indexing API) configuration and the submission log. API keys are never returned: only whether each credential is configured."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:729
+#: src/Actions/Abilities/AbilitiesApi.php:730
 msgid "The Instant Indexing settings and log, with every credential replaced by a boolean \"configured\" flag."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:756
+#: src/Actions/Abilities/AbilitiesApi.php:757
 msgid "Get global social and Knowledge Graph settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:757
+#: src/Actions/Abilities/AbilitiesApi.php:758
 msgid "Retrieve the site-wide social settings: the Knowledge Graph site identity (person or organization, name, logo, social profiles) and the default Open Graph and X/Twitter card configuration."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:762
+#: src/Actions/Abilities/AbilitiesApi.php:763
 msgid "The seopress_social_option_name option contents."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:800
+#: src/Actions/Abilities/AbilitiesApi.php:801
 msgid "The ID of the term (category, tag, product category or custom taxonomy term)."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:811
+#: src/Actions/Abilities/AbilitiesApi.php:812
 msgid "Get term SEO title and meta description"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:812
+#: src/Actions/Abilities/AbilitiesApi.php:813
 msgid "Retrieve the custom SEO title and meta description set for a taxonomy term, such as a product category, a category or a tag."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:828
-#: src/Actions/Abilities/AbilitiesApi.php:1595
+#: src/Actions/Abilities/AbilitiesApi.php:829
+#: src/Actions/Abilities/AbilitiesApi.php:1606
 msgid "The ID of the term that was read."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:832
-#: src/Actions/Abilities/AbilitiesApi.php:1599
+#: src/Actions/Abilities/AbilitiesApi.php:833
+#: src/Actions/Abilities/AbilitiesApi.php:1610
 msgid "The name of the term itself, which is not the SEO title."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:836
-#: src/Actions/Abilities/AbilitiesApi.php:1603
+#: src/Actions/Abilities/AbilitiesApi.php:837
+#: src/Actions/Abilities/AbilitiesApi.php:1614
 msgid "The taxonomy of the term that was read."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:868
+#: src/Actions/Abilities/AbilitiesApi.php:869
 msgid "Update term SEO title and meta description"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:869
+#: src/Actions/Abilities/AbilitiesApi.php:870
 msgid "Set or clear the custom SEO title and/or meta description of a taxonomy term, such as a product category, a category or a tag. An empty string clears the value and falls back to the global template."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:877
-#: src/Actions/Abilities/AbilitiesApi.php:1543
+#: src/Actions/Abilities/AbilitiesApi.php:878
+#: src/Actions/Abilities/AbilitiesApi.php:1554
 msgid "The ID of the term to update."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:937
+#: src/Actions/Abilities/AbilitiesApi.php:938
 msgid "List terms missing SEO metadata"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:938
+#: src/Actions/Abilities/AbilitiesApi.php:939
 msgid "List the taxonomy terms (product categories, categories, tags, custom taxonomies) that have no custom SEO title and/or no custom meta description, so the gaps can be found without opening each term. Only terms of the taxonomies the current user may manage are returned."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:948
+#: src/Actions/Abilities/AbilitiesApi.php:949
 msgid "Taxonomies to scan, e.g. [\"product_cat\"]. Defaults to every taxonomy with an SEO metabox. Unknown or unsupported taxonomies are ignored."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:959
+#: src/Actions/Abilities/AbilitiesApi.php:960
 msgid "How many terms to return per page. Defaults to 20."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:965
-#: src/Actions/Abilities/AbilitiesApi.php:2240
+#: src/Actions/Abilities/AbilitiesApi.php:966
+#: src/Actions/Abilities/AbilitiesApi.php:2251
 msgid "Which page of results to return. Defaults to 1."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:980
+#: src/Actions/Abilities/AbilitiesApi.php:981
 msgid "The term ID."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:984
+#: src/Actions/Abilities/AbilitiesApi.php:985
 msgid "The term name."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:990
+#: src/Actions/Abilities/AbilitiesApi.php:991
 msgid "How many published objects the term is assigned to."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:995
+#: src/Actions/Abilities/AbilitiesApi.php:996
 msgid "The custom SEO title, empty when the global template applies."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:999
+#: src/Actions/Abilities/AbilitiesApi.php:1000
 msgid "The custom meta description, empty when the global template applies."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1006
+#: src/Actions/Abilities/AbilitiesApi.php:1007
 msgid "How many terms match across every page."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1044
+#: src/Actions/Abilities/AbilitiesApi.php:1045
 msgid "Get term robots settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1045
+#: src/Actions/Abilities/AbilitiesApi.php:1046
 msgid "Retrieve the robots/indexing directives of a taxonomy term (noindex, nofollow, nosnippet, noimageindex, canonical URL). A directive forced on by the global settings is reported with can_modify false and the setting that holds it."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1048
+#: src/Actions/Abilities/AbilitiesApi.php:1049
 msgid "The robots settings of the term as { key, value } entries."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1071
+#: src/Actions/Abilities/AbilitiesApi.php:1072
 msgid "Update term robots settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1072
+#: src/Actions/Abilities/AbilitiesApi.php:1073
 msgid "Update the robots/indexing directives of a taxonomy term. A checkbox takes \"yes\" (or true) to set it and \"\" (or false) to clear it. A directive forced on by the global settings is not written and is returned in \"skipped\"."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1075
+#: src/Actions/Abilities/AbilitiesApi.php:1076
 msgid "Map of robots meta keys to values, e.g. { \"_seopress_robots_index\": \"yes\", \"_seopress_robots_canonical\": \"https://example.com/\" }. Only the keys listed here are accepted."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1083
+#: src/Actions/Abilities/AbilitiesApi.php:1084
 msgid "An absolute http(s) URL, or an empty string to remove it."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1144
+#: src/Actions/Abilities/AbilitiesApi.php:1145
 msgid "Get term social settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1145
+#: src/Actions/Abilities/AbilitiesApi.php:1146
 msgid "Retrieve the social (Facebook/Open Graph and X/Twitter) title, description and image of a taxonomy term. Each image comes with its media library attachment ID and its size when it is one."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1148
+#: src/Actions/Abilities/AbilitiesApi.php:1149
 msgid "The social settings of the term as { key, value } entries."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1175
+#: src/Actions/Abilities/AbilitiesApi.php:1176
 msgid "Image URL (absolute, http or https). When it is a media library image, its attachment ID and size are filled in from it. An empty string removes the image."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1180
+#: src/Actions/Abilities/AbilitiesApi.php:1181
 msgid "Media library image to use: its URL and size are taken from it, and it wins over an image URL passed alongside. 0, with no image URL, removes the image."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1188
+#: src/Actions/Abilities/AbilitiesApi.php:1189
 msgid "Update term social settings"
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1189
+#: src/Actions/Abilities/AbilitiesApi.php:1190
 msgid "Update the social (Facebook/Open Graph and X/Twitter) title, description and image of a taxonomy term. Set an image by media library attachment ID or by URL: the attachment ID, width and height are always worked out from the image, never written on their own. An empty string clears a value."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1192
+#: src/Actions/Abilities/AbilitiesApi.php:1193
 msgid "Map of social meta keys to values, e.g. { \"_seopress_social_fb_title\": \"...\", \"_seopress_social_fb_img_attachment_id\": 123 }. Only the keys listed here are accepted."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1262
+#: src/Actions/Abilities/AbilitiesApi.php:1263
 msgid "Read from the image: set the image or its attachment ID to change it."
 msgstr ""
 
 #. translators: %s: meta key, e.g. _seopress_robots_canonical
-#: src/Actions/Abilities/AbilitiesApi.php:1369
+#: src/Actions/Abilities/AbilitiesApi.php:1370
 msgid "%s must be an absolute http or https URL, or an empty string to remove it."
 msgstr ""
 
 #. translators: 1: attachment ID, 2: meta key
-#: src/Actions/Abilities/AbilitiesApi.php:1419
+#: src/Actions/Abilities/AbilitiesApi.php:1420
 msgid "Attachment %1$d passed in %2$s is not an image of the media library you can use."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1584
+#: src/Actions/Abilities/AbilitiesApi.php:1495
+msgid "Bing AI training preference: \"allow\", \"disallow\", or \"\" to follow the setting of the post type."
+msgstr ""
+
+#: src/Actions/Abilities/AbilitiesApi.php:1500
+msgid "Bing AI grounding preference: \"allow\", \"disallowextended\" (only in Microsoft services), \"disallow\", or \"\" to follow the setting of the post type."
+msgstr ""
+
+#: src/Actions/Abilities/AbilitiesApi.php:1595
 msgid "False when the value cannot be set on this term, see locked_reason."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1588
+#: src/Actions/Abilities/AbilitiesApi.php:1599
 msgid "Why the value cannot be set on this term, e.g. the global setting that forces it."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1621
+#: src/Actions/Abilities/AbilitiesApi.php:1632
 msgid "The keys passed that were not written, each with the reason."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1649
+#: src/Actions/Abilities/AbilitiesApi.php:1660
 msgid "The provided post does not exist."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1656
+#: src/Actions/Abilities/AbilitiesApi.php:1667
 msgid "You are not allowed to edit this post."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1688
+#: src/Actions/Abilities/AbilitiesApi.php:1699
 msgid "Your role is not allowed to read the SEO data of this post."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1740
+#: src/Actions/Abilities/AbilitiesApi.php:1751
 msgid "Your role is not allowed to run the content analysis."
 msgstr ""
 
 #. translators: %s: maximum size, e.g. "2 MB".
-#: src/Actions/Abilities/AbilitiesApi.php:1751
+#: src/Actions/Abilities/AbilitiesApi.php:1762
 msgid "The \"html\" input exceeds the maximum allowed size (%s)."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1784
+#: src/Actions/Abilities/AbilitiesApi.php:1795
 msgid "Your role is not allowed to change SEO settings."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1803
+#: src/Actions/Abilities/AbilitiesApi.php:1814
 msgid "Your role is not allowed to read these SEO settings."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1829
+#: src/Actions/Abilities/AbilitiesApi.php:1840
 msgid "The provided term does not exist."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1836
+#: src/Actions/Abilities/AbilitiesApi.php:1847
 msgid "You are not allowed to edit this term."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:1843
+#: src/Actions/Abilities/AbilitiesApi.php:1854
 msgid "The SEO metadata of this taxonomy cannot be edited: it is not public, or its SEO metabox is disabled."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2136
+#: src/Actions/Abilities/AbilitiesApi.php:2147
 msgid "The SEOPress action could not be completed."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2149
+#: src/Actions/Abilities/AbilitiesApi.php:2160
 msgid "The SEOPress action returned an error."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2202
+#: src/Actions/Abilities/AbilitiesApi.php:2213
 msgid "Your role is not allowed to read the content analysis."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2228
+#: src/Actions/Abilities/AbilitiesApi.php:2239
 msgid "Post types to scan. Defaults to every public post type. Unknown or non-public post types are ignored."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2234
+#: src/Actions/Abilities/AbilitiesApi.php:2245
 msgid "How many posts to return per page. Defaults to 20."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2264
+#: src/Actions/Abilities/AbilitiesApi.php:2275
 msgid "The post ID."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2268
+#: src/Actions/Abilities/AbilitiesApi.php:2279
 msgid "The post title."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2275
+#: src/Actions/Abilities/AbilitiesApi.php:2286
 msgid "The custom SEO title, empty when the global template applies. Left out when the role of the current user is blocked from the SEO metabox and the content analysis."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2279
+#: src/Actions/Abilities/AbilitiesApi.php:2290
 msgid "The custom meta description, empty when the global template applies. Left out when the role of the current user is blocked from the SEO metabox and the content analysis."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2295
+#: src/Actions/Abilities/AbilitiesApi.php:2306
 msgid "How many posts match across every page, counting only the statuses this user may read."
 msgstr ""
 
-#: src/Actions/Abilities/AbilitiesApi.php:2733
+#: src/Actions/Abilities/AbilitiesApi.php:2744
 msgid "Result code (\"success\" on success)."
 msgstr ""
 
@@ -2629,7 +2638,7 @@ msgid "Site"
 msgstr ""
 
 #: src/Actions/Abilities/McpOauthConsent.php:793
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Client"
 msgstr ""
 
@@ -2670,7 +2679,7 @@ msgid "No tool is exposed on this site right now, so this connection would be ab
 msgstr ""
 
 #: src/Actions/Abilities/McpOauthConsent.php:881
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "reads only"
 msgstr ""
 
@@ -3184,8 +3193,8 @@ msgid "Exposure is off, so the endpoint refuses every request. Turn on \"%s\" un
 msgstr ""
 
 #: src/Actions/Abilities/McpSettingsData.php:1632
-#: src/Data/CommandPaletteIndex.php:327
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: src/Data/CommandPaletteIndex.php:328
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Expose abilities to AI agents and external tools"
 msgstr ""
 
@@ -3343,7 +3352,7 @@ msgstr ""
 
 #. translators: 1: number of checks the page passes, 2: number of checks that ran.
 #: src/Actions/Admin/ManageColumn.php:77
-#: public/admin/settings/tab-content-analysis.71dd01e8c8a845b080db.js:2
+#: public/admin/settings/tab-content-analysis.7f937ec8ecc1b639b382.js:2
 msgid "%1$s of %2$s check passed"
 msgid_plural "%1$s of %2$s checks passed"
 msgstr[0] ""
@@ -3388,18 +3397,18 @@ msgid "Outbound links"
 msgstr ""
 
 #: src/Actions/Admin/ManageColumn.php:201
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Score"
 msgstr ""
 
 #: src/Actions/Admin/ManageColumn.php:204
 #: src/Services/I18nUniversalMetabox.php:889
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Schema"
 msgstr ""
 
 #: src/Actions/Admin/ManageColumn.php:207
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Freeze date"
 msgstr ""
 
@@ -3654,7 +3663,7 @@ msgstr ""
 msgid "Manage your SEO from your AI assistant: Claude, ChatGPT, Cursor or any MCP client."
 msgstr ""
 
-#: src/Actions/Admin/ModuleMetabox.php:579
+#: src/Actions/Admin/ModuleMetabox.php:585
 msgid "The SEO editor is a sidebar of the block editor now, whose toolbar button shows no text."
 msgstr ""
 
@@ -3853,7 +3862,7 @@ msgstr ""
 #: src/Actions/Api/Options/AnalyticsSettings.php:114
 #: src/Actions/Api/Options/IndexingSettings.php:100
 #: src/Actions/Api/Options/ProSettings.php:108
-#: src/Actions/Api/Options/SitemapsSettings.php:107
+#: src/Actions/Api/Options/SitemapsSettings.php:106
 #: src/Actions/Api/Options/SocialSettings.php:100
 #: src/Actions/Api/Options/TitlesSettings.php:108
 #: public/admin/settings.js:1
@@ -4070,62 +4079,66 @@ msgid "XML Sitemap › HTML Sitemap"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:124
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Enable XML Sitemap"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:125
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Enable XML Image Sitemap"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:127
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Enable Author Sitemap"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:128
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
+msgid "Maximum URLs per sitemap"
+msgstr ""
+
+#: src/Data/CommandPaletteIndex.php:129
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Enable HTML Sitemap"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:129
+#: src/Data/CommandPaletteIndex.php:130
 msgid "Post types in sitemap"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:129
+#: src/Data/CommandPaletteIndex.php:130
 msgid "XML Sitemap › Post Types"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:130
+#: src/Data/CommandPaletteIndex.php:131
 msgid "Taxonomies in sitemap"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:130
+#: src/Data/CommandPaletteIndex.php:131
 msgid "XML Sitemap › Taxonomies"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:131
+#: src/Data/CommandPaletteIndex.php:132
 msgid "HTML sitemap mapping"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:132
+#: src/Data/CommandPaletteIndex.php:133
 msgid "Exclude posts from HTML sitemap"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:133
+#: src/Data/CommandPaletteIndex.php:134
 msgid "HTML sitemap order by"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:134
+#: src/Data/CommandPaletteIndex.php:135
 msgid "HTML sitemap order"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:135
+#: src/Data/CommandPaletteIndex.php:136
 msgid "Show date in HTML sitemap"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:148
 #: src/Data/CommandPaletteIndex.php:149
 #: src/Data/CommandPaletteIndex.php:150
 #: src/Data/CommandPaletteIndex.php:151
@@ -4139,287 +4152,287 @@ msgstr ""
 #: src/Data/CommandPaletteIndex.php:159
 #: src/Data/CommandPaletteIndex.php:160
 #: src/Data/CommandPaletteIndex.php:161
+#: src/Data/CommandPaletteIndex.php:162
 msgid "Social › Knowledge Graph"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:164
 #: src/Data/CommandPaletteIndex.php:165
 #: src/Data/CommandPaletteIndex.php:166
 #: src/Data/CommandPaletteIndex.php:167
 #: src/Data/CommandPaletteIndex.php:168
 #: src/Data/CommandPaletteIndex.php:169
 #: src/Data/CommandPaletteIndex.php:170
+#: src/Data/CommandPaletteIndex.php:171
 msgid "Social › Your accounts"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:173
+#: src/Data/CommandPaletteIndex.php:174
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Enable Open Graph Data"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:173
 #: src/Data/CommandPaletteIndex.php:174
 #: src/Data/CommandPaletteIndex.php:175
 #: src/Data/CommandPaletteIndex.php:176
+#: src/Data/CommandPaletteIndex.php:177
 msgid "Social › Facebook"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:174
+#: src/Data/CommandPaletteIndex.php:175
 msgid "Default Open Graph image"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:175
+#: src/Data/CommandPaletteIndex.php:176
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Facebook App ID"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:176
+#: src/Data/CommandPaletteIndex.php:177
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Facebook Admin ID"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:179
+#: src/Data/CommandPaletteIndex.php:180
 #: public/admin/settings/876.1adffab7f094cb8ac8c7.js:1
 msgid "Enable X Cards"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:179
 #: src/Data/CommandPaletteIndex.php:180
 #: src/Data/CommandPaletteIndex.php:181
 #: src/Data/CommandPaletteIndex.php:182
+#: src/Data/CommandPaletteIndex.php:183
 msgid "Social › X / Twitter"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:180
+#: src/Data/CommandPaletteIndex.php:181
 msgid "Use Open Graph as Twitter fallback"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:181
+#: src/Data/CommandPaletteIndex.php:182
 msgid "Default X Card image"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:182
+#: src/Data/CommandPaletteIndex.php:183
 msgid "X Card image size"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:185
+#: src/Data/CommandPaletteIndex.php:186
 msgid "LinkedIn image size"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:185
+#: src/Data/CommandPaletteIndex.php:186
 msgid "Social › LinkedIn"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:198
+#: src/Data/CommandPaletteIndex.php:199
 #: public/admin/settings/891.8316a238c6f25edb7104.js:1
 msgid "Enable Google Analytics tracking"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:198
 #: src/Data/CommandPaletteIndex.php:199
 #: src/Data/CommandPaletteIndex.php:200
-#: src/Data/CommandPaletteIndex.php:205
+#: src/Data/CommandPaletteIndex.php:201
+#: src/Data/CommandPaletteIndex.php:206
 msgid "Analytics › Google Analytics"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:199
+#: src/Data/CommandPaletteIndex.php:200
 msgid "Google Analytics measurement ID (GA4)"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:200
+#: src/Data/CommandPaletteIndex.php:201
 msgid "Google Ads conversion ID"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:203
+#: src/Data/CommandPaletteIndex.php:204
 #: public/admin/settings/891.8316a238c6f25edb7104.js:1
 msgid "Analytics tracking opt-in"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:203
 #: src/Data/CommandPaletteIndex.php:204
-#: src/Data/CommandPaletteIndex.php:206
-#: src/Data/CommandPaletteIndex.php:234
+#: src/Data/CommandPaletteIndex.php:205
+#: src/Data/CommandPaletteIndex.php:207
 #: src/Data/CommandPaletteIndex.php:235
+#: src/Data/CommandPaletteIndex.php:236
 msgid "Analytics › Cookie banner"
-msgstr ""
-
-#: src/Data/CommandPaletteIndex.php:204
-#: public/admin/settings/891.8316a238c6f25edb7104.js:1
-msgid "Load tracking before consent"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:205
 #: public/admin/settings/891.8316a238c6f25edb7104.js:1
-msgid "Exclude user roles from tracking"
+msgid "Load tracking before consent"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:206
+#: public/admin/settings/891.8316a238c6f25edb7104.js:1
+msgid "Exclude user roles from tracking"
+msgstr ""
+
+#: src/Data/CommandPaletteIndex.php:207
 msgid "Hold back embeds until consent"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:209
+#: src/Data/CommandPaletteIndex.php:210
 msgid "Custom dimension — author"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:209
 #: src/Data/CommandPaletteIndex.php:210
 #: src/Data/CommandPaletteIndex.php:211
 #: src/Data/CommandPaletteIndex.php:212
 #: src/Data/CommandPaletteIndex.php:213
+#: src/Data/CommandPaletteIndex.php:214
 msgid "Analytics › Custom dimensions"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:210
+#: src/Data/CommandPaletteIndex.php:211
 msgid "Custom dimension — category"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:211
+#: src/Data/CommandPaletteIndex.php:212
 msgid "Custom dimension — tag"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:212
+#: src/Data/CommandPaletteIndex.php:213
 msgid "Custom dimension — post type"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:213
+#: src/Data/CommandPaletteIndex.php:214
 msgid "Custom dimension — logged-in user"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:216
+#: src/Data/CommandPaletteIndex.php:217
 msgid "External link tracking"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:216
 #: src/Data/CommandPaletteIndex.php:217
 #: src/Data/CommandPaletteIndex.php:218
 #: src/Data/CommandPaletteIndex.php:219
+#: src/Data/CommandPaletteIndex.php:220
 msgid "Analytics › Events"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:217
+#: src/Data/CommandPaletteIndex.php:218
 msgid "Download tracking"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:218
+#: src/Data/CommandPaletteIndex.php:219
 msgid "Affiliate link tracking"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:219
+#: src/Data/CommandPaletteIndex.php:220
 msgid "Phone number tracking"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:222
+#: src/Data/CommandPaletteIndex.php:223
 #: public/admin/settings/891.8316a238c6f25edb7104.js:1
 msgid "Enable Matomo tracking"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:222
 #: src/Data/CommandPaletteIndex.php:223
 #: src/Data/CommandPaletteIndex.php:224
 #: src/Data/CommandPaletteIndex.php:225
 #: src/Data/CommandPaletteIndex.php:226
 #: src/Data/CommandPaletteIndex.php:227
+#: src/Data/CommandPaletteIndex.php:228
 msgid "Analytics › Matomo"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:223
+#: src/Data/CommandPaletteIndex.php:224
 msgid "Self-hosted Matomo"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:224
+#: src/Data/CommandPaletteIndex.php:225
 msgid "Matomo URL"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:225
+#: src/Data/CommandPaletteIndex.php:226
 msgid "Matomo site ID"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:226
+#: src/Data/CommandPaletteIndex.php:227
 msgid "Disable Matomo cookies"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:227
+#: src/Data/CommandPaletteIndex.php:228
 msgid "Respect Do Not Track (Matomo)"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:230
+#: src/Data/CommandPaletteIndex.php:231
 #: public/admin/settings/891.8316a238c6f25edb7104.js:1
 msgid "Enable Microsoft Clarity"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:230
 #: src/Data/CommandPaletteIndex.php:231
+#: src/Data/CommandPaletteIndex.php:232
 msgid "Analytics › Clarity"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:231
+#: src/Data/CommandPaletteIndex.php:232
 #: public/admin/settings/891.8316a238c6f25edb7104.js:1
 msgid "Clarity project ID"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:234
+#: src/Data/CommandPaletteIndex.php:235
 msgid "Cookie banner message"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:235
+#: src/Data/CommandPaletteIndex.php:236
 msgid "Cookie banner position"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:238
+#: src/Data/CommandPaletteIndex.php:239
 msgid "Other tracking code (head)"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:238
 #: src/Data/CommandPaletteIndex.php:239
 #: src/Data/CommandPaletteIndex.php:240
+#: src/Data/CommandPaletteIndex.php:241
 msgid "Analytics › Tracking code"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:239
+#: src/Data/CommandPaletteIndex.php:240
 msgid "Other tracking code (body)"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:240
+#: src/Data/CommandPaletteIndex.php:241
 msgid "Other tracking code (footer)"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:252
+#: src/Data/CommandPaletteIndex.php:253
 msgid "Automate URL submission to search engines"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:252
 #: src/Data/CommandPaletteIndex.php:253
 #: src/Data/CommandPaletteIndex.php:254
+#: src/Data/CommandPaletteIndex.php:255
 msgid "Instant Indexing › General"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:253
+#: src/Data/CommandPaletteIndex.php:254
 msgid "Google Indexing action type"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:254
+#: src/Data/CommandPaletteIndex.php:255
 msgid "Manual URL batch submission"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:255
+#: src/Data/CommandPaletteIndex.php:256
 msgid "Google Indexing API key (JSON)"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:255
 #: src/Data/CommandPaletteIndex.php:256
+#: src/Data/CommandPaletteIndex.php:257
 msgid "Instant Indexing › Settings"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:256
+#: src/Data/CommandPaletteIndex.php:257
 msgid "Bing / IndexNow API key"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:274
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: src/Data/CommandPaletteIndex.php:275
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Redirect attachment pages"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:274
 #: src/Data/CommandPaletteIndex.php:275
 #: src/Data/CommandPaletteIndex.php:276
 #: src/Data/CommandPaletteIndex.php:277
@@ -4429,64 +4442,64 @@ msgstr ""
 #: src/Data/CommandPaletteIndex.php:281
 #: src/Data/CommandPaletteIndex.php:282
 #: src/Data/CommandPaletteIndex.php:283
+#: src/Data/CommandPaletteIndex.php:284
 msgid "Advanced › Image SEO"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:275
+#: src/Data/CommandPaletteIndex.php:276
 msgid "Redirect attachments to file URL"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:276
+#: src/Data/CommandPaletteIndex.php:277
 msgid "Clean media filenames on upload"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:277
+#: src/Data/CommandPaletteIndex.php:278
 msgid "Auto-fill image title"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:278
+#: src/Data/CommandPaletteIndex.php:279
 msgid "Auto-fill image alt"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:279
+#: src/Data/CommandPaletteIndex.php:280
 msgid "Image alt from target keywords"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:280
+#: src/Data/CommandPaletteIndex.php:281
 msgid "Image alt custom text"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:281
+#: src/Data/CommandPaletteIndex.php:282
 msgid "Auto-fill image caption"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:282
+#: src/Data/CommandPaletteIndex.php:283
 msgid "Auto-fill image description"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:283
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: src/Data/CommandPaletteIndex.php:284
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Taxonomy description editor"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:286
+#: src/Data/CommandPaletteIndex.php:287
 msgid "SEO metabox permissions"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:286
 #: src/Data/CommandPaletteIndex.php:287
+#: src/Data/CommandPaletteIndex.php:288
 msgid "Advanced › Security"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:287
+#: src/Data/CommandPaletteIndex.php:288
 msgid "Content analysis permissions"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:290
+#: src/Data/CommandPaletteIndex.php:291
 msgid "Remove SEOPress from admin bar"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:290
 #: src/Data/CommandPaletteIndex.php:291
 #: src/Data/CommandPaletteIndex.php:292
 #: src/Data/CommandPaletteIndex.php:293
@@ -4499,62 +4512,62 @@ msgstr ""
 #: src/Data/CommandPaletteIndex.php:300
 #: src/Data/CommandPaletteIndex.php:301
 #: src/Data/CommandPaletteIndex.php:302
+#: src/Data/CommandPaletteIndex.php:303
 msgid "Advanced › Appearance"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:291
+#: src/Data/CommandPaletteIndex.php:292
 msgid "Hide admin bar notifications counter"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:292
+#: src/Data/CommandPaletteIndex.php:293
 msgid "Hide SEO beacon on frontend"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:293
-msgid "Content analysis metabox"
-msgstr ""
-
 #: src/Data/CommandPaletteIndex.php:294
-msgid "Show title column in post lists"
+msgid "Disable content analysis"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:295
-msgid "Show meta description column"
+msgid "Show title column in post lists"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:296
-msgid "Show SEO score column"
+msgid "Show meta description column"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:297
-msgid "Show noindex column"
+msgid "Show SEO score column"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:298
-msgid "Show nofollow column"
+msgid "Show noindex column"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:299
-msgid "Show canonical column"
+msgid "Show nofollow column"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:300
-msgid "Show redirect column"
+msgid "Show canonical column"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:301
-msgid "Show target keywords column"
+msgid "Show redirect column"
 msgstr ""
 
 #: src/Data/CommandPaletteIndex.php:302
+msgid "Show target keywords column"
+msgstr ""
+
+#: src/Data/CommandPaletteIndex.php:303
 msgid "Freeze modified date option"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:305
+#: src/Data/CommandPaletteIndex.php:306
 msgid "Remove WP generator meta tag"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:305
 #: src/Data/CommandPaletteIndex.php:306
 #: src/Data/CommandPaletteIndex.php:307
 #: src/Data/CommandPaletteIndex.php:308
@@ -4577,121 +4590,122 @@ msgstr ""
 #: src/Data/CommandPaletteIndex.php:325
 #: src/Data/CommandPaletteIndex.php:326
 #: src/Data/CommandPaletteIndex.php:327
+#: src/Data/CommandPaletteIndex.php:328
 msgid "Advanced › Advanced"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:306
+#: src/Data/CommandPaletteIndex.php:307
 msgid "Remove shortlink tag"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:307
+#: src/Data/CommandPaletteIndex.php:308
 msgid "Remove Windows Live Writer tag"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:308
+#: src/Data/CommandPaletteIndex.php:309
 msgid "Remove RSD tag"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:309
+#: src/Data/CommandPaletteIndex.php:310
 msgid "Remove X-Pingback header"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:310
+#: src/Data/CommandPaletteIndex.php:311
 msgid "Disable oEmbed"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:311
+#: src/Data/CommandPaletteIndex.php:312
 msgid "Remove X-Powered-By header"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:312
+#: src/Data/CommandPaletteIndex.php:313
 msgid "Remove hentry microformat"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:313
+#: src/Data/CommandPaletteIndex.php:314
 msgid "Disable emoji scripts"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:314
+#: src/Data/CommandPaletteIndex.php:315
 msgid "Remove /category/ from URLs"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:315
+#: src/Data/CommandPaletteIndex.php:316
 msgid "Remove /product-category/ from URLs"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:316
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: src/Data/CommandPaletteIndex.php:317
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove ?replytocom"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:317
+#: src/Data/CommandPaletteIndex.php:318
 msgid "Remove website field from comments"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:318
+#: src/Data/CommandPaletteIndex.php:319
 msgid "Add rel=\"noreferrer\" to comment links"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:319
+#: src/Data/CommandPaletteIndex.php:320
 msgid "Single @graph structured data output"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:320
+#: src/Data/CommandPaletteIndex.php:321
 msgid "Google Search Console verification"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:321
+#: src/Data/CommandPaletteIndex.php:322
 msgid "Bing Webmaster verification"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:322
+#: src/Data/CommandPaletteIndex.php:323
 msgid "Yandex verification"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:323
+#: src/Data/CommandPaletteIndex.php:324
 msgid "Baidu verification"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:324
+#: src/Data/CommandPaletteIndex.php:325
 msgid "Pinterest verification"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:325
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: src/Data/CommandPaletteIndex.php:326
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Facebook domain verification"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:326
+#: src/Data/CommandPaletteIndex.php:327
 msgid "Seznam verification"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:339
+#: src/Data/CommandPaletteIndex.php:340
 msgid "Export settings (JSON)"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:339
 #: src/Data/CommandPaletteIndex.php:340
+#: src/Data/CommandPaletteIndex.php:341
 msgid "Tools › Settings"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:340
+#: src/Data/CommandPaletteIndex.php:341
 msgid "Import settings (JSON)"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:341
+#: src/Data/CommandPaletteIndex.php:342
 msgid "Import from Yoast / Rank Math / AIOSEO / SEOFramework"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:341
+#: src/Data/CommandPaletteIndex.php:342
 msgid "Tools › Plugins"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:342
+#: src/Data/CommandPaletteIndex.php:343
 msgid "Reset all SEOPress settings"
 msgstr ""
 
-#: src/Data/CommandPaletteIndex.php:342
+#: src/Data/CommandPaletteIndex.php:343
 msgid "Tools › Reset"
 msgstr ""
 
@@ -4895,8 +4909,43 @@ msgstr ""
 msgid "Vietnamese đồng"
 msgstr ""
 
+#. translators: %s: the value set for the post type or taxonomy, e.g. "Allow"
+#: src/Helpers/Metas/AiPreferences.php:475
+msgid "Default (%s)"
+msgstr ""
+
+#: src/Helpers/Metas/AiPreferences.php:498
+msgid "Allow"
+msgstr ""
+
+#: src/Helpers/Metas/AiPreferences.php:499
+#: public/admin/settings.js:1
+msgid "Do not allow"
+msgstr ""
+
+#: src/Helpers/Metas/AiPreferences.php:503
+#: public/admin/settings.js:1
+msgid "Only in Microsoft services"
+msgstr ""
+
+#: src/Helpers/Metas/AiPreferences.php:518
+msgid "Use this page to ground AI answers (Bing)"
+msgstr ""
+
+#: src/Helpers/Metas/AiPreferences.php:519
+msgid "Use this page to train AI models (Bing)"
+msgstr ""
+
+#: src/Helpers/Metas/AiPreferences.php:531
+msgid "Whether Microsoft may use this page as a source for AI-generated answers (Copilot, AI answers in Bing, Microsoft 365). \"Only in Microsoft services\" keeps it out of the grounding services Microsoft sells to other companies. Adds a \"Bingbot\" meta tag with ai-grounding:disallow or ai-grounding:disallowextended. It does not remove the page from Bing search results."
+msgstr ""
+
+#: src/Helpers/Metas/AiPreferences.php:534
+msgid "Whether Microsoft may use this page to train generative AI models. Adds a \"Bingbot\" meta tag with ai-training:disallow. \"Allow\" overrides a robots.txt rule for this page. It does not remove the page from Bing search results."
+msgstr ""
+
 #: src/Helpers/Metas/PrimaryTerm.php:625
-#: src/Helpers/Metas/RobotSettings.php:231
+#: src/Helpers/Metas/RobotSettings.php:260
 #: public/editor/primary-category-select/index.js:4
 msgid "Select a primary category"
 msgstr ""
@@ -4941,26 +4990,26 @@ msgstr ""
 msgid "Noindex"
 msgstr ""
 
-#: src/Helpers/Metas/RobotSettings.php:194
+#: src/Helpers/Metas/RobotSettings.php:221
 #: src/Helpers/Metas/TermRobotSettings.php:49
 msgid "Do not follow links for this page (nofollow)"
 msgstr ""
 
-#: src/Helpers/Metas/RobotSettings.php:202
+#: src/Helpers/Metas/RobotSettings.php:229
 #: src/Helpers/Metas/TermRobotSettings.php:50
 msgid "Do not display a description in search results for this page (nosnippet)"
 msgstr ""
 
-#: src/Helpers/Metas/RobotSettings.php:210
+#: src/Helpers/Metas/RobotSettings.php:237
 #: src/Helpers/Metas/TermRobotSettings.php:51
 msgid "Do not index images for this page (noimageindex)"
 msgstr ""
 
-#: src/Helpers/Metas/RobotSettings.php:243
+#: src/Helpers/Metas/RobotSettings.php:272
 msgid "Freeze the last modified date (recommended for minor updates)"
 msgstr ""
 
-#: src/Helpers/Metas/RobotSettings.php:244
+#: src/Helpers/Metas/RobotSettings.php:273
 msgid "Prevent the last modified date from being updated on save. Recommended for minor updates like typos or formatting."
 msgstr ""
 
@@ -7662,7 +7711,7 @@ msgid "Author Nickname"
 msgstr ""
 
 #: src/Tags/AuthorUrl.php:23
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Author URL"
 msgstr ""
 
@@ -8347,13 +8396,33 @@ msgid "Robots directives"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "noindex"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "nofollow"
+msgstr ""
+
+#: public/admin/settings.js:1
+msgid "Allow (default)"
+msgstr ""
+
+#: public/admin/settings.js:1
+msgid "AI training (Bing)"
+msgstr ""
+
+#: public/admin/settings.js:1
+msgid "Whether Microsoft may use these pages to train generative AI models. \"Do not allow\" adds a \"Bingbot\" meta tag with ai-training:disallow. It does not remove the pages from Bing search results. Each page can override this setting in its SEO metabox."
+msgstr ""
+
+#: public/admin/settings.js:1
+msgid "AI grounding (Bing)"
+msgstr ""
+
+#: public/admin/settings.js:1
+msgid "Whether Microsoft may use these pages as a source for AI-generated answers (Copilot, AI answers in Bing, Microsoft 365). \"Only in Microsoft services\" keeps them out of the grounding services Microsoft sells to other companies. It does not remove the pages from Bing search results. Each page can override this setting in its SEO metabox."
 msgstr ""
 
 #: public/admin/settings.js:1
@@ -8417,12 +8486,12 @@ msgid "Click to hide any SEO metaboxes / columns / bulk actions for this post ty
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Why are some post types missing?"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Only post types registered with the <code>public => true</code> and <code>show_ui => true</code> arguments are listed above."
 msgstr ""
 
@@ -8460,7 +8529,7 @@ msgid "You only have one author on your site? Check this option to avoid duplica
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Author"
 msgstr ""
 
@@ -8481,7 +8550,7 @@ msgid "Example: https://example.com/2025/01/01/"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 #: public/admin/settings/684.f0c129ca31f6bc7d121c.js:1
 msgid "Date"
 msgstr ""
@@ -8535,12 +8604,12 @@ msgid "Disable the SEO metabox for this taxonomy."
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Why are some taxonomies missing?"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Only taxonomies registered with the <code>public => true</code> and <code>show_ui => true</code> arguments are listed above."
 msgstr ""
 
@@ -8645,7 +8714,7 @@ msgid "Home"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 #: public/admin/wizard/index.js:1
 msgid "Post Types"
 msgstr ""
@@ -8656,7 +8725,7 @@ msgid "Archives"
 msgstr ""
 
 #: public/admin/settings.js:1
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 #: public/admin/settings/684.f0c129ca31f6bc7d121c.js:1
 #: public/admin/wizard/index.js:1
 msgid "Taxonomies"
@@ -8886,1245 +8955,1257 @@ msgstr ""
 msgid "Action completed successfully."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Images can generate a lot of traffic to your site. Make sure to always add alternative texts, optimize their file size, filename etc."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Redirect attachment pages to post parent (or homepage if none)"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Redirect to file URL"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Redirect attachment pages to their file URL (https://www.example.com/my-image-file.jpg)"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "If this option is checked, it will take precedence over the redirection of attachments to the post's parent."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Cleaning media filename"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "When upload a media, remove accents, spaces, capital letters... and force UTF-8 encoding"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Image Title"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "When uploading an image file, automatically set the title based on the filename"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "We use the product title for WooCommerce products."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Image Alt text"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "When uploading an image file, automatically set the alternative text based on the filename"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Alt from target keywords"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Use the target keywords if not alternative text set for the image"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "This setting will be applied to images without any alt text only on frontend. This setting is retroactive. If you turn it off, alt texts that were previously empty will be empty again."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Alt on inserted images"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Apply the alt text defined in your media library for already inserted images"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "By default, WordPress does not update image alt texts entered from the media library after they are inserted into the content of a post, page, or post type. By checking this box, this will be done when the page loads on the fly as long as this option remains active."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Image Caption"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "When uploading an image file, automatically set the caption based on the filename"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Image Description"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "When uploading an image file, automatically set the description based on the filename"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Advanced SEO options for advanced users."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Crawling Optimization"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Clean your source code to improve performance and your crawl budget."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Add TINYMCE editor to term description"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove %s"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Strip <strong>%s</strong> from category URLs"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Flush permalinks after changing this setting."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Strip <strong>%s</strong> from WooCommerce category URLs"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Make sure no two URLs collide after enabling this option to prevent conflicts."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove ?replytocom link in source code and replace it with a simple anchor"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove noreferrer"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove noreferrer link attribute in source code"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Useful for affiliate links (e.g. Amazon)."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "WP Generator meta tag"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove WordPress meta generator in source code"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove hentry"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove hentry post class to prevent Google from seeing this as structured data (schema)"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove comment author URL in comments if the website is filled from profile page"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Website field"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove website field from comment form to reduce spam"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Comment form links"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Prevent search engines to follow / index the link to the comments form"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "WP Shortlink"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove WordPress shortlink meta tag in source code"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Windows Live Writer"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove Windows Live Writer meta tag in source code"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "RSD"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove Really Simple Discovery meta tag in source code"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "WordPress Site Health feature will return a HTTPS warning if you enable this option. This is a false positive of course."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "oEmbed"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove oEmbed links in source code"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "This will prevent other blogs to embed one of your posts on their site."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "If this checkbox is checked, <strong>LinkedIn</strong> will no longer be able to parse this JSON feed and use the post thumbnail when sharing links on LinkedIn. This has an impact on conversion."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "X-Pingback"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove X-Pingback from HTTP headers"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "This will disable pingbacks/trackbacks and increase security (DDOS)."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "X-Powered-By"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove X-Powered-By from HTTP headers"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "By default, WordPress uses this to display your PHP version."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Emoji"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove Emoji scripts in your source code to speed up your site performance"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Only older web browsers will not see your emojis."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Structured data"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Choose how your schemas are printed in your source code."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Single @graph output"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Merge the WebSite and Knowledge Graph schemas into a single @graph"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Search engines read every JSON-LD block on a page and resolve references across them, so this changes the presentation of your structured data, not its meaning."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Your other schemas, such as Local Business, breadcrumbs, products and the ones you add to your posts, keep their own script tag for now."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Other schemas, such as the FAQ block, keep their own script tag for now."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Filters that change the final markup of a single block, such as <code>%1$s</code>, can still remove it but no longer replace it once the blocks are merged. Use <code>%2$s</code> instead."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Search engines validation"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Easily validate your site with search engines webmaster tools."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Google site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Enter Google meta value site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "If your site is already verified in <strong>Google Search Console</strong>, you can leave this field empty."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Bing site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Enter Bing meta value site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "If your site is already verified in <strong>Bing Webmaster tools</strong>, you can leave this field empty."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Pinterest site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Enter Pinterest meta value site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Yandex site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Enter Yandex meta value site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Baidu site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Enter Baidu meta value site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Seznam.cz site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Enter Seznam meta value site verification"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Enter Facebook domain verification meta value"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Verify your domain with <strong>Facebook Business Manager</strong> to unlock additional features."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Modified Date"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Global freeze"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Freeze the last modified date for all posts by default"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "When enabled, the modified date will not be updated on save unless overridden per post."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Abilities API"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Expose SEO abilities to the WordPress Abilities API so AI agents and external tools can read and manage your SEO data."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Allow registered SEO abilities to be discovered and executed through the REST API and MCP clients"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Disabled by default. User permissions are always enforced. Requires WordPress 6.9 or newer. Leave off if you do not use AI agents or external automation tools."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "When enabled, abilities become reachable on the /wp-abilities/v1/ endpoint, and to any MCP server running on this site, for users allowed to perform the underlying action."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "The MCP tab has the server URL, ready-to-paste settings for each AI client, the list of tools your client would see, and the checks that say whether this site is ready."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "SEO content"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "SEO title"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Meta desc."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Keyword"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Content analysis score"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "\"Good\" or \"Should be improved\"."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Indexing & canonical"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "noindex status"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "nofollow status"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Redirections"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Redirection enabled"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Redirect on"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Links & schema"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Inbound links count"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Inbound"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Outbound links count"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Outbound"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Manual schemas set on posts."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Freeze modified date status"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Customize the plugin to fit your needs."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Metaboxes"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Edit your SEO metadata directly from your favorite page builder."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "SEO beacon on frontend"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Hide the SEO beacon on the frontend"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "By default, logged-in users with edit rights see a floating SEO beacon on singular pages. Enable this to hide it on the frontend (the metabox stays available in the editor)."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
+msgid "Disable the content analysis for every user, administrators included"
+msgstr ""
+
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
+msgid "The SEO metabox no longer shows the content analysis and no longer loads the rendered page to analyze it. Inspect URL, Internal Linking and Indexing history stay available. The content analysis score column is removed from the post lists. Titles, metas, social, redirections and schemas stay editable."
+msgstr ""
+
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Admin bar"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "The admin bar appears on the top of your pages when logged in to your WP admin."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "SEO in admin bar"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove SEO from Admin Bar in backend and frontend"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Notifications counter"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove the number of SEO notifications to review shown next to SEO in the Admin Bar"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Noindex in admin bar"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Remove noindex item from Admin Bar in frontend"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "SEO Dashboard"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Click the dedicated icon from the toolbar to customize the SEO dashboard."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Columns"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Choose which SEO columns appear in your post & page lists."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Preview"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Search Console"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "No SEO column selected."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Control access to SEO settings and metaboxes by user roles."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "SEO metaboxes: blocked roles"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Checked roles cannot edit SEO metaboxes. A user is blocked when any of their roles is checked, not only the one shown on their profile. Administrators are never blocked."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Hook to filter structured data types metabox call by post type"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Content Analysis: blocked roles"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Checked roles cannot edit Content Analysis. A user is blocked when any of their roles is checked, not only the one shown on their profile. Administrators are never blocked."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "SEO settings pages: allowed roles"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Check a user role to <strong>ALLOW</strong> it to edit a specific settings page."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Run the readiness checks"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Running the checks…"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copied"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Copy"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Diagnostics"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "What this site can and cannot do right now. Each amber or red line says what to change. A blue line is expected for the way this site is set up."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Open the Application Passwords screen on your profile"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Name"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Creating…"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Create an Application Password"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "The name this password is listed under on your profile, so you can revoke it later."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copy the Application Password"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "The configurations below are written for the account \"%s\". You can review and revoke your Application Passwords at any time."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Manage Application Passwords"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Connect an AI client to this site"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "It will see your %d SEOPress tool and act with your own WordPress permissions, never more. Pick your client below."
 msgid_plural "It will see your %d SEOPress tools and act with your own WordPress permissions, never more. Pick your client below."
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "%s is connected to this site"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "%d AI client is connected to this site"
 msgid_plural "%d AI clients are connected to this site"
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "reads and changes"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "last used %s"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "%d tool available."
 msgid_plural "%d tools available."
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Step %d:"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copy the configuration for %s"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "How it signs in:"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copy the second configuration for %s"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copy the Base64 command"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copy the PowerShell Base64 command"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "What the client shows:"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copy the %s address"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "This connection could not be revoked."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Approved for"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Connected"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Last used"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Actions"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "No longer valid"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Reading only"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Reading and changing"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Issued for %s, which is no longer this site's address. The endpoint refuses it. Revoke it."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Revoking…"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Revoke"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "No AI client is connected to your account over OAuth right now."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Tool name"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "What it does"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Access"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Served"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Reads only"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Can change data"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Serve %s to AI clients"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "The MCP checks could not be run."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Connect an AI client to this site with the Model Context Protocol."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "The client then sees your SEO abilities as tools and can use whichever ones your WordPress account is allowed to use."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "No API key is needed here: the client works with your own ChatGPT, Claude or Cursor plan. An API key with API credits is only needed by the AI generation features, and a ChatGPT or Claude subscription does not include API credits."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Exposure is off, so this endpoint refuses every request. Turn on \"Expose abilities to AI agents and external tools\", then save."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Take me to that setting"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Running the MCP checks…"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Connection"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "The address to give your AI client, and the two steps to get it talking to this site."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "MCP server URL"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copy the MCP server URL"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Permalinks are set to Plain on this site, so this is the query string form of the URL. Copy it exactly as it is."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Troubleshooting"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "When a client fails to connect although the checks above are green, start from the message it shows."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Connected clients"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Which AI clients hold a token for your account right now, and how to cut one off."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Every client listed here holds a token that acts as your WordPress account, and can do exactly what your account can do. Revoking one cuts it off immediately."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Discovery documents"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "These two addresses are how a client finds out where to sign in. If a connector fails to connect, open them in a browser: both must answer with JSON."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copy the protected resource metadata URL"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Copy the authorization server metadata URL"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Exposed tools"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Every SEOPress ability an AI client can see, and whether it reads or changes data."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "%d ability is served as a tool right now. An AI client sees nothing else."
 msgid_plural "%d abilities are served as tools right now. An AI client sees nothing else."
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "No ability is served right now. Turn exposure on in the Advanced tab, then run the checks again."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Other plugins' abilities"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Also serve abilities registered by other plugins"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Off by default. SEOPress only serves its own abilities, so turning on the SEO tools cannot hand an AI client another plugin's tools by accident. Save the page, then run the checks again to see the updated list."
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Turning that on would add %d tool from another plugin, listed below. Read it before you save: some of them change or delete data."
 msgid_plural "Turning that on would add %d tools from other plugins, listed below. Read them before you save: some of them change or delete data."
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Image SEO"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Appearance"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "Security"
 msgstr ""
 
-#: public/admin/settings/251.1e5e603ca7926ca461bd.js:1
+#: public/admin/settings/251.52fc5ecb8dbcf48379aa.js:1
 msgid "MCP"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Fixing…"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Flush permalinks"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Fix it"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "The test could not be completed. Please try again."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Done. Re-testing…"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "The fix could not be applied."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Sitemap health check"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Run a quick diagnostic to catch the most common sitemap problems before search engines do."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Testing…"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Test my sitemap"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Your XML sitemap looks healthy."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Your XML sitemap works, but some points need attention."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "We found issues with your XML sitemap."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "errors"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "warnings"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "passed"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Tested %1$s · %2$d ms"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Create XML and HTML sitemaps to help search engines crawl your content efficiently. Submit the URL below to Google Search Console, Bing Webmaster Tools and others."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Copied!"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "View"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Guide to enable XML Sitemaps"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Enable Image Sitemap"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Includes standard images, image galleries, featured images and WooCommerce product images. They are listed under their page in the sitemap."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Image sitemap guide"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Author archive must also be enabled in Titles & Metas → Archives."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
+msgid "Number of URLs in each post type, taxonomy and author sitemap. Default: 1000, maximum: 50000. Lower it if a sitemap runs out of memory or times out on a large site."
+msgstr ""
+
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Guide to enable a HTML Sitemap"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Your server uses NGINX. If XML Sitemaps don't work properly, you need to add this rule to your configuration."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "NGINX rewrite rules"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Contact your webhost for help and send them these rules."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "About XML sitemaps"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "A sitemap is a file listing the <strong>pages, images, videos and the relationships between them</strong>. Search engines like Google read it to crawl your site more efficiently."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "The XML sitemap is an <strong>exploration aid</strong>. Not having one will <strong>not prevent engines from indexing your content</strong> — use meta robots for that."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "<strong>Noindex content</strong> and pages with a custom canonical URL are excluded from the sitemap."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "If you disable this feature globally (using the toggle at the top of the page), the <strong>native WordPress XML sitemap</strong> takes over."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Blank sitemap?"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "404 error?"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "HTML error? Exclude XML and XSL from caching plugins."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Add your XML sitemaps to Google Search Console (video)"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Choose which post types appear in your XML and HTML sitemaps."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Show in sitemap"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Including the <strong>attachment</strong> post type is rarely useful and can flood your sitemap with media URLs."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Choose which taxonomies appear in your XML and HTML sitemaps. Empty terms (with no associated posts) are excluded automatically to prevent 404 errors."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Create an HTML Sitemap for your visitors and boost your SEO."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Limited to 1,000 posts per post type. You can change the order and sorting criteria below."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Guide to enable a HTML Sitemap - new window"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "How to use the HTML Sitemap?"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Block Editor"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Add the HTML sitemap block using the <strong>Block Editor</strong>."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Shortcode"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "You can also use this shortcode in your content (post, page, post type...):"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "To include specific custom post types, use the CPT attribute:"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "To display only categories and/or product categories, use the terms_only attribute:"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "For advanced usage, you can also use the filters listed in the documentation."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Other"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Dynamically display the sitemap by entering an ID to the first field below."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Post / page IDs to display the sitemap"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Search by title or enter an ID…"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Enter a post, page or custom post type ID(s) to display the sitemap."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Exclude posts / pages"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Exclude some Posts, Pages, Custom Post Types or Terms IDs."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Sort order"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "DESC (descending order from highest to lowest values (3, 2, 1; c, b, a))"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "ASC (ascending order from lowest to highest values (1, 2, 3; a, b, c))"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Order by"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Default (date)"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Modified date"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Post ID"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Menu order"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Disable publication date display"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Disable date after each post, page, post type?"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Disable hierarchy"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Do not display posts and products by categories / product categories?"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Disable post type archive links"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Do not display post type archive links"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "Only post types registered with the <code>is_archive</code> argument set to <code>true</code> will be displayed."
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 #: public/admin/settings/684.f0c129ca31f6bc7d121c.js:1
 #: public/admin/wizard/index.js:1
 msgid "General"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "HTML Sitemap"
 msgstr ""
 
-#: public/admin/settings/385.2314ff85c61a37f2a236.js:1
+#: public/admin/settings/385.9325916a3d2af64d17f1.js:1
 msgid "XML / HTML Sitemap"
 msgstr ""
 
@@ -11887,7 +11968,7 @@ msgstr ""
 msgid "Custom Tracking"
 msgstr ""
 
-#: public/admin/settings/tab-advanced.858078e31a3153875e6f.js:2
+#: public/admin/settings/tab-advanced.bf147675709b6360be51.js:2
 msgid "Clear date"
 msgstr ""
 
@@ -11951,40 +12032,40 @@ msgstr ""
 msgid "Not available"
 msgstr ""
 
-#: public/admin/settings/tab-redirection.5a1c3f7bbe5405769d7d.js:2
+#: public/admin/settings/tab-redirection.e43c699d2b93497c6813.js:2
 msgid "Test failed."
 msgstr ""
 
-#: public/admin/settings/tab-redirection.5a1c3f7bbe5405769d7d.js:2
+#: public/admin/settings/tab-redirection.e43c699d2b93497c6813.js:2
 msgid "Save your changes before testing. Checks that the saved destination URL is reachable. Open it in a new tab to test the redirection live in your browser."
 msgstr ""
 
-#: public/admin/settings/tab-redirection.5a1c3f7bbe5405769d7d.js:2
+#: public/admin/settings/tab-redirection.e43c699d2b93497c6813.js:2
 msgid "This redirection returns HTTP %s (no destination to test)."
 msgstr ""
 
-#: public/admin/settings/tab-redirection.5a1c3f7bbe5405769d7d.js:2
+#: public/admin/settings/tab-redirection.e43c699d2b93497c6813.js:2
 msgid "HTTP status: %s"
 msgstr ""
 
-#: public/admin/settings/tab-redirection.5a1c3f7bbe5405769d7d.js:2
+#: public/admin/settings/tab-redirection.e43c699d2b93497c6813.js:2
 msgid "Open redirection in a new tab"
 msgstr ""
 
-#: public/admin/settings/tab-social.505a6b61ec902d98798e.js:2
-#: public/admin/settings/tab-title-description.db15407142a4f417080c.js:2
+#: public/admin/settings/tab-social.4a387ffb4f86a5092f1c.js:2
+#: public/admin/settings/tab-title-description.3f5cac69ad9df70e85c4.js:2
 msgid "Generation failed. Please try again."
 msgstr ""
 
-#: public/admin/settings/tab-social.505a6b61ec902d98798e.js:2
+#: public/admin/settings/tab-social.4a387ffb4f86a5092f1c.js:2
 msgid "Clear image"
 msgstr ""
 
-#: public/admin/settings/tab-video-sitemap.242fb2b064d0aabad981.js:2
+#: public/admin/settings/tab-video-sitemap.0f9780019012f3b18f2c.js:2
 msgid "Video %d"
 msgstr ""
 
-#: public/admin/settings/tab-video-sitemap.242fb2b064d0aabad981.js:2
+#: public/admin/settings/tab-video-sitemap.0f9780019012f3b18f2c.js:2
 msgid "New video"
 msgstr ""
 

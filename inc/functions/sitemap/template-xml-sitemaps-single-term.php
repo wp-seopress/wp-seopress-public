@@ -115,8 +115,8 @@ function seopress_xml_sitemap_single_term() {
 	$offset = preg_match_all( '/\d+/', $offset, $matches );
 	$offset = end( $matches[0] );
 
-	// Max posts per paginated sitemap.
-	$max = 1000;
+	// Max terms per paginated sitemap: the "Maximum URLs per sitemap" setting, then the filter.
+	$max = seopress_get_service( 'SitemapOption' )->getMaxUrlsPerSitemap();
 	$max = apply_filters( 'seopress_sitemaps_max_terms_per_sitemap', $max );
 
 	if ( isset( $offset ) && absint( $offset ) && '' != $offset && 0 != $offset ) {

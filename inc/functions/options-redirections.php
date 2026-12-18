@@ -164,6 +164,34 @@ function seopress_redirections_value() {
 }
 
 /**
+ * Whether the post being viewed, or the posts page, has its own redirection
+ * enabled with a destination.
+ *
+ * On other archives, global $post is only the first post listed, and its
+ * redirection must not apply to the archive.
+ *
+ * @since 10.5.2
+ *
+ * @return bool
+ */
+function seopress_redirections_post_has_own_target() {
+	$post_id = 0;
+	if ( is_singular() ) {
+		global $post;
+		$post_id = $post ? (int) $post->ID : 0;
+	} elseif ( is_home() ) {
+		$post_id = (int) get_option( 'page_for_posts' );
+	}
+
+	if ( $post_id <= 0 ) {
+		return false;
+	}
+
+	return 'yes' === get_post_meta( $post_id, '_seopress_redirections_enabled', true )
+		&& '' !== (string) get_post_meta( $post_id, '_seopress_redirections_value', true );
+}
+
+/**
  * Redirections Hook
  *
  * @return void
@@ -191,8 +219,14 @@ function seopress_redirections_hook() {
 		}
 	} elseif ( seopress_redirections_enabled() === 'yes' ) { // Post.
 		if ( seopress_redirections_logged_status() === $meta_value_by_logged_in || seopress_redirections_logged_status() === 'both' || empty( seopress_redirections_logged_status() ) ) {
-			if ( seopress_redirections_type() && seopress_redirections_value() != '' ) {
-				wp_redirect( seopress_redirections_value(), seopress_redirections_type() );
+			$redirection_type = seopress_redirections_type();
+			if ( empty( $redirection_type ) && seopress_redirections_post_has_own_target() ) {
+				// No stored type: the metabox shows 301, so redirect with 301.
+				// The Block Editor saved such posts without a type (#2503).
+				$redirection_type = 301;
+			}
+			if ( $redirection_type && seopress_redirections_value() != '' ) {
+				wp_redirect( seopress_redirections_value(), $redirection_type );
 				exit();
 			}
 		}
